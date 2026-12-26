@@ -6,7 +6,7 @@
   "updatedAt": "2026-12-26",
   "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/latest",
   "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases",
-  "apkReady": false,
+  "apkReady": true,
   "summary": "타임아웃 복구·알림 안정성 개선 및 국내 공항 한글명 보완",
   "notes": [
     "느린 외부 API 조회 중 타임아웃(25초→50초)으로 등록 실패 표시되던 문제 수정 및 자동 복구 확인 추가",
