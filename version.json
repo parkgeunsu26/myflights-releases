@@ -1,21 +1,43 @@
 {
-  "latestVersionCode": 28,
-  "latestVersionName": "1.20.3",
-  "minVersionCode": 28,
+  "latestVersionCode": 30,
+  "latestVersionName": "1.22.0",
+  "minVersionCode": 30,
   "forceUpdate": true,
   "updatedAt": "2026-12-26",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.20.3/MY_FLIGHTS_v1.20.3.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/latest",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.22.0/MY_FLIGHTS_v1.22.0.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.0",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.0",
   "apkReady": true,
-  "summary": "인앱 업데이트 안내 추가 및 대규모 코드 리팩토링·안정성 개선",
+  "summary": "Android 16 Live Updates · 남은 비행시간 · 정식 환승 시스템 · 멀티선택 일괄 삭제",
   "notes": [
-    "앱 내 선택/강제 업데이트 팝업 및 GitHub Pages 다운로드 페이지 연동",
-    "거대 파일 3종(도메인 로직·상세·목록) 모듈 분리 리팩토링으로 안정성·유지보수성 강화",
-    "addFlight 타임아웃(25초→50초) 확대 및 자동 1회 복구 확인",
-    "FCM 토큰 회전 유실 방지·단계별 알림 분리·상시 알림 문구 잘림 해소",
-    "국내 공항 4곳(사천·원주·군산·강릉) 한글명·좌표 추가"
+    "Android 16 Live Updates (Notification.ProgressStyle): 상태바 알약 칩, 잠금화면 Now Bar, 알림창 최상단 고정, 구간별 진행바(정시 파랑 / 지연 빨강), 우측 항공사 로고",
+    "남은 비행시간 카운트다운: 비행 경과 대신 착륙·도착까지 남은 시간 표시",
+    "정식 환승(Connection) 시스템: 자동/수동 묶기·풀기, 실시간 환승 시간·터미널 이동, 4단계 위험도(여유/보통/촉박/위험), 수하물 재위탁·입국심사 토글(+30분), 환승 위험 푸시 알림 & 환승 대기 창 Live Update 연동",
+    "롱프레스 멀티선택 & 일괄 삭제: 카드 꾹 눌러 다중 선택, 확인 다이얼로그, 역순 안전 삭제, 2편 선택 시 환승 묶기/풀기 연동"
   ],
   "history": [
+    {
+      "versionName": "1.22.0",
+      "versionCode": 30,
+      "date": "2026-12-26",
+      "changes": [
+        "롱프레스 멀티선택 & 일괄 삭제 — 상단/하단 선택 바, 확인 다이얼로그, 역순 안전 삭제(시트 행 밀림 방지)",
+        "정확히 2편 선택 시 환승 묶기/풀기 연동 · 1편 선택 시 수정·옵션 바로 열기",
+        "삭제된 항공편의 로컬 환승 오버라이드·환승 위험 알림 상태·상시 알림 자동 정리",
+        "FlightMultiSelectLogicTest 추가 — 단위 테스트 55/55 통과"
+      ]
+    },
+    {
+      "versionName": "1.21.0",
+      "versionCode": 29,
+      "date": "2026-12-26",
+      "changes": [
+        "Android 16 Live Updates(Notification.ProgressStyle) — 상태바 알약 칩, 잠금화면 Now Bar, 알림창 최상단 고정, 구간별 진행바, 우측 항공사 로고",
+        "남은 비행시간 카운트다운으로 전환(비행 경과 제거)",
+        "정식 환승(Connection) 시스템 — 구버전 단순 합치기·나누기 대체, 자동/수동 묶기·풀기, 4단계 위험도, 수하물 재위탁·입국심사 토글(+30분)",
+        "환승 위험 푸시 알림 & 환승 대기 창 Live Update 연동 — 단위 테스트 50/50 통과"
+      ]
+    },
     {
       "versionName": "1.20.3",
       "versionCode": 28,
