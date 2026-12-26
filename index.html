@@ -517,11 +517,275 @@
     border-bottom: 1px solid var(--border-strong);
   }
 
+  /* ---------- portfolio / tech stack (처음 설치하기 탭 전용) ---------- */
+  .portfolio {
+    --pf-gold: #c27a00;
+    --pf-gold-soft: rgba(232, 164, 0, 0.14);
+    --pf-gold-border: rgba(206, 144, 14, 0.36);
+    --pf-green: #0b8f55;
+    --pf-green-soft: rgba(18, 161, 96, 0.12);
+    --pf-violet: #5b4bd6;
+    --pf-violet-soft: rgba(99, 83, 217, 0.12);
+    --pf-line: rgba(15, 45, 95, 0.30);
+    --pf-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --arch-gap: 10px;
+    margin-top: 30px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .portfolio {
+      --pf-gold: #ffcb52;
+      --pf-gold-soft: rgba(255, 203, 82, 0.14);
+      --pf-gold-border: rgba(255, 203, 82, 0.38);
+      --pf-green: #55dba0;
+      --pf-green-soft: rgba(85, 219, 160, 0.13);
+      --pf-violet: #aca2ff;
+      --pf-violet-soft: rgba(172, 162, 255, 0.14);
+      --pf-line: rgba(120, 170, 255, 0.44);
+    }
+  }
+  .pf-sep { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; }
+  .pf-sep::before, .pf-sep::after { content: ""; flex: 1; height: 1px; }
+  .pf-sep::before { background: linear-gradient(90deg, transparent, var(--border-strong)); }
+  .pf-sep::after { background: linear-gradient(90deg, var(--border-strong), transparent); }
+  .pf-sep span {
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-family: var(--pf-mono);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em;
+    color: var(--text-3);
+  }
+  .pf-head { text-align: center; margin: 0 0 18px; }
+  .pf-title {
+    margin: 0;
+    font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35;
+    color: var(--title);
+  }
+  .pf-title small {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0;
+    color: var(--sky-strong);
+  }
+  .pf-sub {
+    margin: 10px auto 0;
+    max-width: 430px;
+    font-size: 13.5px; font-weight: 500; line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  /* --- 한눈에 보는 숫자 --- */
+  .pf-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pf-stat {
+    position: relative;
+    padding: 14px 14px 13px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .pf-stat::before {
+    content: "";
+    position: absolute; left: 0; top: 0; width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--stat-c, var(--sky)), transparent 88%);
+  }
+  .pf-stat.is-sky { --stat-c: var(--sky); }
+  .pf-stat.is-gold { --stat-c: var(--pf-gold); }
+  .pf-stat.is-green { --stat-c: var(--pf-green); }
+  .pf-stat.is-violet { --stat-c: var(--pf-violet); }
+  .pf-stat-label { margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--text-3); }
+  .pf-stat-value {
+    margin: 3px 0 0;
+    font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+    color: var(--stat-c, var(--title));
+    font-variant-numeric: tabular-nums;
+  }
+  .pf-stat-value span { margin-left: 2px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .pf-stat-desc { margin: 7px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--text-2); }
+
+  .pf-block-title {
+    display: flex; align-items: center; gap: 7px;
+    margin: 26px 2px 10px;
+    font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em;
+    color: var(--title);
+  }
+  .pf-block-title .ico { font-size: 15px; line-height: 1; }
+
+  .pf-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin-bottom: 10px;
+  }
+
+  /* --- 아키텍처 다이어그램 --- */
+  .arch { display: grid; gap: 24px; }
+  .arch-lane {
+    position: relative;
+    padding: 25px 10px 12px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .arch-lane-tag {
+    position: absolute; top: -10px; left: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--sky-soft-border);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
+    color: var(--sky-strong);
+  }
+  .arch-lane-tag.is-push { color: var(--pf-gold); border-color: var(--pf-gold-border); }
+  .arch-node {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+  .arch-node.is-hero { border-color: var(--sky-soft-border); }
+  .arch-node.is-accent { border-color: var(--pf-gold-border); }
+  .arch-ico {
+    flex: 0 0 auto;
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    background: var(--surface-3);
+    font-size: 16px;
+  }
+  .arch-node.is-hero .arch-ico { background: var(--sky-soft); }
+  .arch-node.is-accent .arch-ico { background: var(--pf-gold-soft); }
+  .arch-name { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.35; color: var(--title); }
+  .arch-name span { font-weight: 700; color: var(--text-2); }
+  .arch-meta { margin: 2px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--text-3); }
+  .arch-link { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0 8px; }
+  .arch-link .arrow {
+    position: relative; display: block;
+    width: 2px; height: 15px;
+    border-radius: 2px;
+    background: var(--pf-line);
+  }
+  .arch-link .arrow::after {
+    content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%);
+    border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--pf-line);
+  }
+  .arch-link.is-bidi .arrow::before {
+    content: ""; position: absolute; left: 50%; top: -4px; transform: translateX(-50%);
+    border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 5px solid var(--pf-line);
+  }
+  .arch-link em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--text-3); }
+  .arch-fork { position: relative; height: 28px; }
+  .fork-stem { position: absolute; left: 50%; top: 0; width: 2px; height: 12px; transform: translateX(-50%); background: var(--pf-line); }
+  .fork-bar {
+    position: absolute; left: calc(25% - var(--arch-gap) / 4); right: calc(25% - var(--arch-gap) / 4);
+    top: 12px; height: 2px; background: var(--pf-line);
+  }
+  .fork-drop { position: absolute; top: 12px; width: 2px; height: 10px; background: var(--pf-line); }
+  .fork-drop::after {
+    content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%);
+    border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--pf-line);
+  }
+  .fork-drop.is-left { left: calc(25% - var(--arch-gap) / 4 - 1px); }
+  .fork-drop.is-right { right: calc(25% - var(--arch-gap) / 4 - 1px); }
+  .arch-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--arch-gap); }
+  .arch-node.is-compact { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 11px 11px; }
+  .arch-node.is-compact .arch-ico { width: 26px; height: 26px; font-size: 14px; border-radius: 8px; }
+  .arch-node.is-compact .arch-name { font-size: 12.5px; line-height: 1.3; }
+  .arch-node.is-compact .arch-meta { margin-top: 2px; font-size: 10.5px; line-height: 1.4; word-break: break-word; }
+  .arch-outputs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .arch-out {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--pf-gold-border);
+    box-shadow: var(--shadow-sm);
+    font-size: 12px; font-weight: 800;
+    color: var(--title);
+    white-space: nowrap;
+  }
+
+  /* --- 기술 스택 배지 --- */
+  .pf-stack { padding: 16px 16px 17px; }
+  .cat-android { --cat: var(--sky-strong); --cat-soft: var(--sky-soft); }
+  .cat-push { --cat: var(--pf-gold); --cat-soft: var(--pf-gold-soft); }
+  .cat-backend { --cat: var(--pf-green); --cat-soft: var(--pf-green-soft); }
+  .cat-data { --cat: var(--pf-violet); --cat-soft: var(--pf-violet-soft); }
+  .pf-stack-head { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+  .pf-stack-ico {
+    flex: 0 0 auto;
+    width: 30px; height: 30px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    background: var(--cat-soft);
+    font-size: 15px;
+  }
+  .pf-stack-name { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--title); }
+  .pf-stack-count {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--cat-soft);
+    font-family: var(--pf-mono);
+    font-size: 11px; font-weight: 800;
+    color: var(--cat);
+    font-variant-numeric: tabular-nums;
+  }
+  .pf-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pf-badge {
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-family: var(--pf-mono);
+    font-size: 11.5px; font-weight: 700; line-height: 1.35;
+    color: var(--text);
+  }
+
+  /* --- 핵심 엔지니어링 하이라이트 --- */
+  .pf-hl-grid { display: grid; gap: 10px; }
+  .pf-hl {
+    padding: 15px 15px 14px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .pf-hl-head { display: flex; align-items: baseline; gap: 8px; }
+  .pf-hl-no {
+    flex: 0 0 auto;
+    font-family: var(--pf-mono);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+    color: var(--sky-strong);
+  }
+  .pf-hl-title { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--title); }
+  .pf-hl-desc { margin: 7px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-2); }
+  .pf-hl-quote {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    font-size: 12px; line-height: 1.5; font-weight: 600;
+    color: var(--text-2);
+  }
+  .pf-hl-quote b { color: var(--sky-strong); font-weight: 800; }
+  .pf-sign { margin: 16px 4px 0; text-align: center; font-size: 12.5px; line-height: 1.6; color: var(--text-3); }
+
   @media (min-width: 720px) {
     .wrap { padding-top: 44px; }
     .card { padding: 24px; }
     h1 { font-size: 30px; }
     .latest-version { font-size: 38px; }
+    .pf-title { font-size: 23px; }
+    .pf-hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -622,6 +886,245 @@
         </li>
       </ol>
     </article>
+
+    <!-- ============ 개발자 포트폴리오: 기술 스택 & 아키텍처 (처음 설치하기 탭 전용) ============ -->
+    <section class="portfolio" id="tech-stack" aria-labelledby="pf-title">
+
+      <div class="pf-sep" aria-hidden="true"><span>APP SPEC SHEET</span></div>
+
+      <header class="pf-head">
+        <h2 class="pf-title" id="pf-title">🛠️ 어떻게 만들었나요?<small>(Tech Stack &amp; Architecture)</small></h2>
+        <p class="pf-sub">서버비 $0로 굴러가는 풀스택 항공편 추적기 — 박근수가 직접 깎은 기술 명세서</p>
+      </header>
+
+      <!-- 1) 한눈에 보는 숫자 -->
+      <div class="pf-stats" role="list" aria-label="한눈에 보는 숫자">
+        <div class="pf-stat is-gold" role="listitem">
+          <p class="pf-stat-label">서버 비용</p>
+          <p class="pf-stat-value">$0<span>/ 월</span></p>
+          <p class="pf-stat-desc">Firebase Spark · Apps Script · GitHub Pages</p>
+        </div>
+        <div class="pf-stat is-sky" role="listitem">
+          <p class="pf-stat-label">운항 단계</p>
+          <p class="pf-stat-value">14<span>단계</span></p>
+          <p class="pf-stat-desc">체크인~운항종료 + 오프라인 예측</p>
+        </div>
+        <div class="pf-stat is-green" role="listitem">
+          <p class="pf-stat-label">멀티유저</p>
+          <p class="pf-stat-value">5<span>슬롯</span></p>
+          <p class="pf-stat-desc">개인별 일정·토큰 분리</p>
+        </div>
+        <div class="pf-stat is-violet" role="listitem">
+          <p class="pf-stat-label">항공 데이터</p>
+          <p class="pf-stat-value">4<span>중 소스</span></p>
+          <p class="pf-stat-desc">IIAC·KAC · ADS-B · AeroDataBox · AeroAPI</p>
+        </div>
+      </div>
+
+      <!-- 2) 아키텍처 흐름 -->
+      <h3 class="pf-block-title"><span class="ico" aria-hidden="true">🧭</span> 아키텍처 흐름</h3>
+      <article class="pf-card">
+        <div class="arch" role="img" aria-label="Android 앱이 Apps Script API를 거쳐 Google Sheets와 공공·ADS-B·항공 API를 조회하고, Apps Script 1분 트리거가 FCM v1을 통해 딩동 알림, 상시 고정 알림, 홈 위젯으로 푸시하는 구조">
+
+          <div class="arch-lane">
+            <span class="arch-lane-tag">데이터 흐름</span>
+
+            <div class="arch-node is-hero">
+              <span class="arch-ico" aria-hidden="true">📱</span>
+              <div>
+                <p class="arch-name">Android 앱</p>
+                <p class="arch-meta">Kotlin · Jetpack Compose</p>
+              </div>
+            </div>
+
+            <div class="arch-link is-bidi" aria-hidden="true">
+              <i class="arrow"></i>
+              <em>HTTPS · JSON</em>
+            </div>
+
+            <div class="arch-node is-hero">
+              <span class="arch-ico" aria-hidden="true">⚙️</span>
+              <div>
+                <p class="arch-name">Apps Script API</p>
+                <p class="arch-meta">JavaScript · 토큰 검증 · 데이터 병합</p>
+              </div>
+            </div>
+
+            <div class="arch-fork" aria-hidden="true">
+              <i class="fork-stem"></i>
+              <i class="fork-bar"></i>
+              <i class="fork-drop is-left"></i>
+              <i class="fork-drop is-right"></i>
+            </div>
+
+            <div class="arch-pair">
+              <div class="arch-node is-compact">
+                <span class="arch-ico" aria-hidden="true">🗄️</span>
+                <div>
+                  <p class="arch-name">Google Sheets</p>
+                  <p class="arch-meta">DB · 5슬롯 분리</p>
+                </div>
+              </div>
+              <div class="arch-node is-compact">
+                <span class="arch-ico" aria-hidden="true">🛰️</span>
+                <div>
+                  <p class="arch-name">공공·ADS-B·항공 API</p>
+                  <p class="arch-meta">IIAC·KAC · adsb.lol · AeroDataBox · AeroAPI</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-lane">
+            <span class="arch-lane-tag is-push">1분 푸시 파이프라인</span>
+
+            <div class="arch-node">
+              <span class="arch-ico" aria-hidden="true">⏱️</span>
+              <div>
+                <p class="arch-name">Apps Script 1분 트리거</p>
+                <p class="arch-meta">매분 운항 상태 점검 · 단계 변화 감지</p>
+              </div>
+            </div>
+
+            <div class="arch-link" aria-hidden="true">
+              <i class="arrow"></i>
+            </div>
+
+            <div class="arch-node is-accent">
+              <span class="arch-ico" aria-hidden="true">📡</span>
+              <div>
+                <p class="arch-name">FCM v1 <span>(data-only)</span></p>
+                <p class="arch-meta">HIGH priority · 앱이 등록한 기기 토큰으로 발송</p>
+              </div>
+            </div>
+
+            <div class="arch-link" aria-hidden="true">
+              <i class="arrow"></i>
+            </div>
+
+            <div class="arch-outputs">
+              <span class="arch-out"><span aria-hidden="true">🔔</span> 딩동 알림</span>
+              <span class="arch-out"><span aria-hidden="true">📌</span> 상시 고정 알림</span>
+              <span class="arch-out"><span aria-hidden="true">🧩</span> 홈 위젯</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3) 기술 스택 배지 -->
+      <h3 class="pf-block-title"><span class="ico" aria-hidden="true">🧱</span> 기술 스택</h3>
+
+      <article class="pf-card pf-stack cat-android">
+        <div class="pf-stack-head">
+          <span class="pf-stack-ico" aria-hidden="true">🤖</span>
+          <h4 class="pf-stack-name">Android App</h4>
+          <span class="pf-stack-count">13</span>
+        </div>
+        <ul class="pf-badges">
+          <li class="pf-badge">Kotlin</li>
+          <li class="pf-badge">Jetpack Compose</li>
+          <li class="pf-badge">Material 3</li>
+          <li class="pf-badge">Room</li>
+          <li class="pf-badge">DataStore</li>
+          <li class="pf-badge">WorkManager</li>
+          <li class="pf-badge">Jetpack Glance</li>
+          <li class="pf-badge">Retrofit</li>
+          <li class="pf-badge">OkHttp</li>
+          <li class="pf-badge">Coil (SVG)</li>
+          <li class="pf-badge">Keystore (AES/GCM)</li>
+          <li class="pf-badge">R8</li>
+          <li class="pf-badge">Pretendard</li>
+        </ul>
+      </article>
+
+      <article class="pf-card pf-stack cat-push">
+        <div class="pf-stack-head">
+          <span class="pf-stack-ico" aria-hidden="true">📡</span>
+          <h4 class="pf-stack-name">Push &amp; Live Tracking</h4>
+          <span class="pf-stack-count">4</span>
+        </div>
+        <ul class="pf-badges">
+          <li class="pf-badge">Firebase Cloud Messaging (v1)</li>
+          <li class="pf-badge">data-only HIGH Priority</li>
+          <li class="pf-badge">OS Native Chronometer</li>
+          <li class="pf-badge">Custom Notification Sound</li>
+        </ul>
+      </article>
+
+      <article class="pf-card pf-stack cat-backend">
+        <div class="pf-stack-head">
+          <span class="pf-stack-ico" aria-hidden="true">⚙️</span>
+          <h4 class="pf-stack-name">Backend &amp; Database</h4>
+          <span class="pf-stack-count">5</span>
+        </div>
+        <ul class="pf-badges">
+          <li class="pf-badge">Google Apps Script (JavaScript)</li>
+          <li class="pf-badge">Google Sheets</li>
+          <li class="pf-badge">Parallel fetchAll</li>
+          <li class="pf-badge">Quota Circuit Breaker</li>
+          <li class="pf-badge">Multi-key Failover</li>
+        </ul>
+      </article>
+
+      <article class="pf-card pf-stack cat-data">
+        <div class="pf-stack-head">
+          <span class="pf-stack-ico" aria-hidden="true">🛰️</span>
+          <h4 class="pf-stack-name">Data &amp; Distribution</h4>
+          <span class="pf-stack-count">8</span>
+        </div>
+        <ul class="pf-badges">
+          <li class="pf-badge">IIAC · KAC 공공 API</li>
+          <li class="pf-badge">ADS-B (adsb.lol · adsb.fi)</li>
+          <li class="pf-badge">AeroDataBox</li>
+          <li class="pf-badge">AeroAPI</li>
+          <li class="pf-badge">GitHub Pages</li>
+          <li class="pf-badge">GitHub Releases</li>
+          <li class="pf-badge">SemVer</li>
+          <li class="pf-badge">In-app Force Update</li>
+        </ul>
+      </article>
+
+      <!-- 4) 핵심 엔지니어링 하이라이트 -->
+      <h3 class="pf-block-title"><span class="ico" aria-hidden="true">⚡</span> 핵심 엔지니어링 하이라이트</h3>
+
+      <div class="pf-hl-grid">
+        <div class="pf-hl">
+          <div class="pf-hl-head">
+            <span class="pf-hl-no">01</span>
+            <h4 class="pf-hl-title">🛬 무중단 실시간 &amp; 오프라인</h4>
+          </div>
+          <p class="pf-hl-desc">온라인에선 60초 ADS-B 추적, 비행기 모드에선 로컬 예측으로 이어 달리기.</p>
+          <p class="pf-hl-quote"><b>박근수 가라사대</b> — “비행기 모드라고 앱까지 비행기 모드일 순 없다.”</p>
+        </div>
+        <div class="pf-hl">
+          <div class="pf-hl-head">
+            <span class="pf-hl-no">02</span>
+            <h4 class="pf-hl-title">🗓️ 날짜 혼선·오탐 이중 방어</h4>
+          </div>
+          <p class="pf-hl-desc">UTC ±6시간 엄격 매칭 + 다구간 선택 UI로 같은 편명 다른 날짜 덮어쓰기 원천 차단.</p>
+          <p class="pf-hl-quote"><b>박근수 가라사대</b> — “같은 편명, 다른 날짜. 덮어쓰기 사고는 미연에 차단.”</p>
+        </div>
+        <div class="pf-hl">
+          <div class="pf-hl-head">
+            <span class="pf-hl-no">03</span>
+            <h4 class="pf-hl-title">🔔 알람 절대 사수</h4>
+          </div>
+          <p class="pf-hl-desc">FCM data-only + 동기 타임아웃 + 단계별 ID 분리 + 실패 시 쿨다운 즉시 재시도.</p>
+          <p class="pf-hl-quote"><b>박근수 가라사대</b> — “알람은 약속이다. 안 울리면 그건 알람이 아니다.”</p>
+        </div>
+        <div class="pf-hl">
+          <div class="pf-hl-head">
+            <span class="pf-hl-no">04</span>
+            <h4 class="pf-hl-title">🔐 보안 &amp; 배포 자동화</h4>
+          </div>
+          <p class="pf-hl-desc">Keystore AES/GCM 암호화, 로그 토큰 마스킹, 서버비 0원 GitHub Pages 인앱 업데이트/강제 업데이트.</p>
+          <p class="pf-hl-quote"><b>박근수 가라사대</b> — “서버비는 0원, 할 일은 하나도 빠짐없이.”</p>
+        </div>
+      </div>
+
+      <p class="pf-sign">— 박근수 가라사대, “밤새 깎아 만든 앱이니 알람 하나는 제대로 울려야 한다.”</p>
+
+    </section>
 
   </section>
 
