@@ -1,20 +1,30 @@
 {
-  "latestVersionCode": 35,
-  "latestVersionName": "1.22.5",
-  "minVersionCode": 35,
+  "latestVersionCode": 37,
+  "latestVersionName": "1.24.0",
+  "minVersionCode": 37,
   "forceUpdate": true,
   "updatedAt": "2026-12-26",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.22.5/MY_FLIGHTS_v1.22.5.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.5",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.5",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.24.0/MY_FLIGHTS_v1.24.0.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.24.0",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.24.0",
   "apkReady": true,
-  "summary": "도착 예정 시각·지연 표시 전 화면 통일",
+  "summary": "새 위젯 3종·미리보기·투명도 조절 · 도착 타임라인 오류 수정",
   "notes": [
-    "늦게 출발한 비행기가 이제 목록·상단 요약·상세·알림·위젯 어디서나 예전 정시 대신 바뀐 도착 예정 시각으로 표시돼요.",
-    "원래 도착 시각은 취소선으로, 바뀐 시각과 몇 분 지연됐는지는 한눈에 띄게 보여드려요.",
-    "아직 출발 전인 비행기는 기존 예정 시각을 그대로 깔끔하게 유지합니다."
+    "홈 화면 위젯이 4×1·4×2에 더해 2×2·2×1·1×2까지 총 5종으로 늘었고, 위젯 고를 때도 빈 흰 네모 대신 실제 비행 카드 미리보기가 보여요.",
+    "앱 상단 더보기 메뉴에서 위젯 배경 투명도(0%~100%)를 내 맘대로 조절할 수 있어요. 글씨와 로고는 항상 또렷하게 유지됩니다.",
+    "비행기가 아직 하늘에 있는데 상세 타임라인에 옛날 시각이나 이미 지난 착륙 시각이 뜨던 오류를 바로잡았어요."
   ],
   "history": [
+    {
+      "versionName": "1.24.0",
+      "versionCode": 37,
+      "date": "2026-12-26",
+      "changes": [
+        "홈 화면 위젯이 4×1·4×2에 더해 2×2·2×1·1×2까지 총 5종으로 늘었고, 위젯 고를 때도 빈 흰 네모 대신 실제 비행 카드 미리보기가 보여요.",
+        "앱 상단 더보기 메뉴에서 위젯 배경 투명도(0%~100%)를 내 맘대로 조절할 수 있어요. 글씨와 로고는 항상 또렷하게 유지됩니다.",
+        "비행기가 아직 하늘에 있는데 상세 타임라인에 옛날 시각이나 이미 지난 착륙 시각이 뜨던 오류를 바로잡았어요."
+      ]
+    },
     {
       "versionName": "1.22.5",
       "versionCode": 35,
