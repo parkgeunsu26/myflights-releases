@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef5ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071224" media="(prefers-color-scheme: dark)">
+<meta name="description" content="MY FLIGHTS 앱 설치 및 업데이트 안내 — 박근수가 직접 깎아 만든 실시간 항공편 추적 앱">
+<title>MY FLIGHTS · 설치 &amp; 업데이트</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f4fb5'/%3E%3Cpath d='M50 36v-5l-18-11V10a3 3 0 0 0-6 0v10L8 31v5l18-5.5V44l-5 3.5V50l8-2 8 2v-2.5L32 44v-13.5L50 36z' fill='%23fff' transform='rotate(45 32 32)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f1f6ff;
+    --bg-top: #dbeaff;
+    --bg-bottom: #f8fbff;
+    --surface: #ffffff;
+    --surface-2: #f4f8ff;
+    --surface-3: #eaf2ff;
+    --border: rgba(15, 45, 95, 0.10);
+    --border-strong: rgba(15, 45, 95, 0.16);
+    --text: #0d1c38;
+    --text-2: #3f5275;
+    --text-3: #7688a6;
+    --title: #0b1d3d;
+    --navy: #0b1d3d;
+    --navy-2: #153668;
+    --sky: #2a96ff;
+    --sky-strong: #1574e0;
+    --sky-soft: #e6f2ff;
+    --sky-soft-border: rgba(42, 150, 255, 0.26);
+    --tab-shell: rgba(255, 255, 255, 0.78);
+    --tab-active-bg: linear-gradient(135deg, #17396f 0%, #0b1d3d 100%);
+    --tab-active-fg: #ffffff;
+    --shadow: 0 16px 38px rgba(11, 39, 92, 0.10);
+    --shadow-sm: 0 5px 16px rgba(11, 39, 92, 0.08);
+    --btn-bg: linear-gradient(135deg, #3aa4ff 0%, #1a7ff0 55%, #0f62cf 100%);
+    --btn-shadow: 0 12px 26px rgba(22, 119, 232, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    --btn-off-bg: #e7edf7;
+    --btn-off-fg: #7d8daa;
+    --err-bg: #fff4ec;
+    --err-border: rgba(226, 120, 40, 0.28);
+    --err-fg: #8a4210;
+    --logo-bg: linear-gradient(140deg, #36a3ff 0%, #1257c4 55%, #0b1d3d 100%);
+    --focus: #2a96ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #060f1f;
+      --bg-top: #0d2148;
+      --bg-bottom: #071224;
+      --surface: #0e1d38;
+      --surface-2: #122444;
+      --surface-3: #172c52;
+      --border: rgba(120, 170, 255, 0.14);
+      --border-strong: rgba(120, 170, 255, 0.24);
+      --text: #e9f2ff;
+      --text-2: #b3c4df;
+      --text-3: #8197ba;
+      --title: #f4f9ff;
+      --navy: #0b1d3d;
+      --navy-2: #17396f;
+      --sky: #4aa7ff;
+      --sky-strong: #6bb8ff;
+      --sky-soft: rgba(74, 167, 255, 0.14);
+      --sky-soft-border: rgba(74, 167, 255, 0.32);
+      --tab-shell: rgba(16, 32, 62, 0.82);
+      --tab-active-bg: linear-gradient(135deg, #3ea5ff 0%, #2683f2 100%);
+      --tab-active-fg: #04152e;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+      --btn-bg: linear-gradient(135deg, #46a9ff 0%, #1f85f3 55%, #1568d6 100%);
+      --btn-shadow: 0 12px 28px rgba(15, 98, 207, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      --btn-off-bg: rgba(255, 255, 255, 0.07);
+      --btn-off-fg: #7e93b5;
+      --err-bg: rgba(226, 120, 40, 0.12);
+      --err-border: rgba(240, 150, 80, 0.35);
+      --err-fg: #ffc38f;
+      --logo-bg: linear-gradient(140deg, #3ea5ff 0%, #1459c8 55%, #0a1a36 100%);
+      --focus: #5bb0ff;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background:
+      radial-gradient(820px 460px at 50% -160px, var(--bg-top), transparent 72%),
+      linear-gradient(180deg, var(--bg-bottom) 0%, var(--bg) 46%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  a { color: inherit; }
+  button { font: inherit; }
+
+  .wrap {
+    width: min(100% - 32px, 560px);
+    margin: 0 auto;
+    padding: 26px 0 calc(44px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0 22px;
+    text-align: center;
+  }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .logo {
+    width: 54px; height: 54px;
+    border-radius: 17px;
+    display: grid; place-items: center;
+    background: var(--logo-bg);
+    color: #fff;
+    box-shadow: 0 12px 26px rgba(20, 95, 210, 0.34);
+    flex: 0 0 auto;
+  }
+  .logo svg { width: 30px; height: 30px; transform: rotate(45deg); }
+  .brand-text { text-align: left; }
+  .eyebrow {
+    margin: 0;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--sky-strong);
+  }
+  h1 {
+    margin: 1px 0 0;
+    font-size: 27px; font-weight: 800; letter-spacing: 0.06em; line-height: 1.1;
+    color: var(--title);
+  }
+  .hero-sub {
+    margin: 0;
+    font-size: 14px; font-weight: 500;
+    color: var(--text-2);
+  }
+
+  /* ---------- tabs ---------- */
+  .tabs {
+    position: sticky; top: 10px; z-index: 20;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 5px;
+    border-radius: 18px;
+    background: var(--tab-shell);
+    border: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    backdrop-filter: blur(16px) saturate(1.3);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .tab {
+    appearance: none; border: 0; background: transparent;
+    padding: 12px 8px;
+    border-radius: 13px;
+    font-size: 15px; font-weight: 700; line-height: 1.2;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] {
+    color: var(--tab-active-fg);
+    background: var(--tab-active-bg);
+    box-shadow: 0 7px 16px rgba(11, 29, 61, 0.26);
+  }
+  .tab:active { transform: scale(0.985); }
+  .tab:focus-visible, .link-btn:focus-visible, .btn:focus-visible, .retry-btn:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 2px;
+  }
+
+  /* ---------- error banner ---------- */
+  .error-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--err-bg);
+    border: 1px solid var(--err-border);
+    color: var(--err-fg);
+    font-size: 13.5px; font-weight: 600; line-height: 1.45;
+  }
+  .error-banner[hidden] { display: none; }
+  .error-banner p { margin: 0; }
+  .retry-btn {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 1px solid var(--err-border);
+    background: transparent;
+    color: inherit;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer;
+  }
+  .retry-btn:disabled { opacity: 0.5; cursor: default; }
+
+  /* ---------- panels & cards ---------- */
+  .panel[hidden] { display: none; }
+  .panel { animation: rise 0.26s ease both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 14px;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
+    color: var(--title);
+  }
+  .section-title::before {
+    content: "";
+    width: 4px; height: 15px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #4aa7ff, #1574e0);
+    flex: 0 0 auto;
+  }
+
+  /* ---------- intro (install) ---------- */
+  .intro-card { display: flex; align-items: center; gap: 14px; }
+  .intro-mark {
+    flex: 0 0 auto;
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    display: grid; place-items: center;
+    background: var(--sky-soft);
+    color: var(--sky-strong);
+  }
+  .intro-mark svg { width: 24px; height: 24px; }
+  .intro-title {
+    margin: 0;
+    font-size: 15.5px; font-weight: 800; line-height: 1.45;
+    color: var(--title);
+  }
+  .intro-sub {
+    margin: 5px 0 0;
+    font-size: 13px; line-height: 1.5;
+    color: var(--text-3);
+  }
+
+  /* ---------- download block ---------- */
+  .download-block { text-align: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%;
+    min-height: 58px;
+    padding: 15px 18px;
+    border: 0;
+    border-radius: 16px;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.18s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
+  .btn-primary {
+    color: #fff;
+    background: var(--btn-bg);
+    box-shadow: var(--btn-shadow);
+  }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-primary:active { transform: translateY(1px) scale(0.995); }
+  .btn-primary:disabled,
+  .btn-primary[disabled] {
+    background: var(--btn-off-bg);
+    color: var(--btn-off-fg);
+    box-shadow: none;
+    cursor: not-allowed;
+    filter: none;
+    transform: none;
+  }
+  .btn[hidden] { display: none; }
+  .download-note {
+    margin: 11px 4px 0;
+    font-size: 13px; line-height: 1.5;
+    color: var(--text-3);
+  }
+  .download-note[hidden] { display: none; }
+  .version-chip {
+    display: inline-block;
+    margin: 12px 0 0;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12.5px; font-weight: 700;
+    color: var(--text-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .version-chip[hidden] { display: none; }
+
+  /* ---------- notice box ---------- */
+  .notice {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-top: 18px;
+    padding: 14px 15px;
+    border-radius: 16px;
+    background: var(--sky-soft);
+    border: 1px solid var(--sky-soft-border);
+    font-size: 14.5px; font-weight: 700; line-height: 1.55;
+    color: var(--text);
+  }
+  .notice svg { flex: 0 0 auto; width: 21px; height: 21px; margin-top: 1px; color: var(--sky-strong); }
+  .notice b { color: var(--sky-strong); font-weight: 800; }
+
+  /* ---------- steps ---------- */
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step {
+    position: relative;
+    display: grid; grid-template-columns: 34px 1fr; gap: 12px;
+    padding-bottom: 18px;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute; left: 16px; top: 36px; bottom: 4px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--border-strong);
+  }
+  .step-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 14.5px; font-weight: 800;
+    color: #fff;
+    background: linear-gradient(140deg, #42a6ff, #1574e0);
+    box-shadow: 0 5px 12px rgba(21, 116, 224, 0.32);
+    position: relative; z-index: 1;
+  }
+  .step-title {
+    margin: 4px 0 0;
+    font-size: 15px; font-weight: 800; line-height: 1.45;
+    color: var(--title);
+  }
+  .step-desc {
+    margin: 4px 0 0;
+    font-size: 13.5px; line-height: 1.55;
+    color: var(--text-2);
+  }
+  .inline-chip {
+    display: inline;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 0.94em; font-weight: 700;
+    color: var(--title);
+    white-space: nowrap;
+  }
+
+  /* ---------- latest (update) ---------- */
+  .latest-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .badge-latest {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
+    color: #fff;
+    background: linear-gradient(135deg, #37a3ff, #1b7ff0);
+    box-shadow: 0 4px 10px rgba(27, 127, 240, 0.32);
+  }
+  .latest-date {
+    font-size: 13px; font-weight: 600;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .latest-title-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 10px; }
+  .latest-version {
+    margin: 0;
+    font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
+    color: var(--title);
+    font-variant-numeric: tabular-nums;
+  }
+  .latest-code {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--sky-soft);
+    font-size: 12.5px; font-weight: 700;
+    color: var(--sky-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .latest-code[hidden] { display: none; }
+  .latest-summary {
+    margin: 10px 0 16px;
+    font-size: 16px; font-weight: 700; line-height: 1.5;
+    color: var(--text);
+  }
+
+  /* ---------- notes list ---------- */
+  .notes {
+    list-style: none;
+    display: grid; gap: 9px;
+    margin: 0 0 18px;
+    padding: 0;
+  }
+  .notes[hidden] { display: none; }
+  .notes li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14.5px; line-height: 1.6;
+    color: var(--text-2);
+  }
+  .notes li::before {
+    content: "";
+    position: absolute; left: 2px; top: 0.64em;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sky);
+  }
+  .notes-tight { margin: 0; gap: 7px; }
+  .notes-tight li { font-size: 13.5px; }
+
+  /* ---------- history accordion ---------- */
+  .history-list { display: grid; gap: 10px; }
+  .history-list:empty { display: none; }
+  .history-item {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .history-item summary {
+    list-style: none;
+    display: flex; align-items: center; gap: 8px;
+    padding: 13px 14px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .history-item summary::-webkit-details-marker { display: none; }
+  .history-item summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 15px; }
+  .h-ver {
+    font-size: 15px; font-weight: 800;
+    color: var(--title);
+    font-variant-numeric: tabular-nums;
+  }
+  .h-code {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--sky-soft);
+    font-size: 11.5px; font-weight: 700;
+    color: var(--sky-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .h-date {
+    margin-left: auto;
+    font-size: 12.5px; font-weight: 600;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .h-chevron {
+    flex: 0 0 auto;
+    width: 19px; height: 19px;
+    color: var(--text-3);
+    transition: transform 0.2s ease;
+  }
+  .history-item[open] .h-chevron { transform: rotate(180deg); }
+  .history-body {
+    padding: 12px 14px 14px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .empty-text {
+    margin: 0;
+    font-size: 13.5px; line-height: 1.55;
+    color: var(--text-3);
+  }
+  .empty-text[hidden] { display: none; }
+
+  /* ---------- switch link & footer ---------- */
+  .switch-line { margin: 6px 0 0; text-align: center; }
+  .link-btn {
+    appearance: none; border: 0; background: transparent;
+    padding: 10px 8px;
+    font-size: 14.5px; font-weight: 700;
+    color: var(--sky-strong);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12.5px; line-height: 1.7;
+    color: var(--text-3);
+  }
+  .footer p { margin: 0; }
+  .footer a {
+    font-weight: 700;
+    color: var(--text-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  @media (min-width: 720px) {
+    .wrap { padding-top: 44px; }
+    .card { padding: 24px; }
+    h1 { font-size: 30px; }
+    .latest-version { font-size: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      </div>
+      <div class="brand-text">
+        <p class="eyebrow">내 항공 탑승정보</p>
+        <h1>MY FLIGHTS</h1>
+      </div>
+    </div>
+    <p class="hero-sub">박근수가 직접 깎아 만든 실시간 항공편 추적 앱</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="설치 및 업데이트 안내">
+    <button class="tab" type="button" role="tab" id="tab-install" data-tab="install" aria-controls="panel-install" aria-selected="true">처음 설치하기</button>
+    <button class="tab" type="button" role="tab" id="tab-update" data-tab="update" aria-controls="panel-update" aria-selected="false" tabindex="-1">업데이트</button>
+  </nav>
+
+  <div class="error-banner" id="error-banner" role="status" hidden>
+    <p>최신 버전 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+    <button class="retry-btn" type="button" id="retry-btn">다시 시도</button>
+  </div>
+
+  <!-- ======================= 처음 설치하기 ======================= -->
+  <section class="panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install">
+
+    <article class="card intro-card">
+      <div class="intro-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      </div>
+      <div class="intro-text">
+        <p class="intro-title">실시간 항공편 추적 · 게이트/수하물/착륙 딩동 알림 · 상시 고정 알림 · 위젯</p>
+        <p class="intro-sub">공항에서 두리번거리지 말라고 박근수가 직접 깎아 만든 앱이에요.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="download-block">
+        <a class="btn btn-primary" data-download-link href="https://github.com/parkgeunsu26/myflights-releases/releases/latest" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <span data-download-label>APK 다운로드</span>
+        </a>
+        <button class="btn btn-primary" type="button" data-download-disabled disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <span data-download-label>APK 다운로드</span>
+        </button>
+        <p class="download-note" data-download-note>최신 APK가 곧 업로드돼요 — 박근수가 막 구워서 여기 올려둘 예정이에요.</p>
+      </div>
+      <p class="version-chip" id="install-latest" hidden></p>
+    </article>
+
+    <article class="card">
+      <h2 class="section-title">설치 순서 (5분이면 끝나요, 진짜로)</h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <p class="step-title">APK 다운로드</p>
+            <p class="step-desc">위의 파란 버튼을 누르면 설치 파일(APK)이 내려받아져요.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <p class="step-title">파일 열어 설치</p>
+            <p class="step-desc">다운로드 알림을 누르거나, 파일 관리자에서 방금 받은 APK를 열어요.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <p class="step-title">"출처를 알 수 없는 앱 설치" 허용</p>
+            <p class="step-desc">바이러스 아니고 박근수가 만든 거예요. 믿고 허용!</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <p class="step-title"><code class="inline-chip">"박근수님한테 받은 토큰값"</code> 입력해 로그인</p>
+            <p class="step-desc">아무나 못 들어오는 VIP(?) 전용 문이에요. 받은 토큰만 넣으면 바로 입장!</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div>
+            <p class="step-title">알림 허용 &amp; 배터리 <code class="inline-chip">"제한 없음"</code> 권장</p>
+            <p class="step-desc">박근수가 가라사대… 배터리 "제한 없음"으로 풀어줘야 착륙 알림이 제때 딩동 울려요!</p>
+          </div>
+        </li>
+      </ol>
+    </article>
+
+  </section>
+
+  <!-- ======================= 업데이트 ======================= -->
+  <section class="panel" id="panel-update" role="tabpanel" aria-labelledby="tab-update" hidden>
+
+    <article class="card latest-card">
+      <div class="latest-head">
+        <span class="badge-latest">LATEST</span>
+        <time class="latest-date" id="latest-date" hidden></time>
+      </div>
+      <div class="latest-title-row">
+        <h2 class="latest-version" id="latest-version">MY FLIGHTS</h2>
+        <span class="latest-code" id="latest-code" hidden></span>
+      </div>
+      <p class="latest-summary" id="latest-summary">최신 버전 정보를 불러오는 중…</p>
+      <ul class="notes" id="latest-notes" hidden></ul>
+
+      <div class="download-block">
+        <a class="btn btn-primary" data-download-link href="https://github.com/parkgeunsu26/myflights-releases/releases/latest" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <span data-download-label>APK 다운로드</span>
+        </a>
+        <button class="btn btn-primary" type="button" data-download-disabled disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <span data-download-label>APK 다운로드</span>
+        </button>
+        <p class="download-note" data-download-note>최신 APK가 곧 업로드돼요 — 박근수가 막 구워서 여기 올려둘 예정이에요.</p>
+      </div>
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        <span><b>기존 앱 지우지 마세요!</b> 그대로 덮어설치하면 로그인·일정·설정이 찰떡같이 유지돼요.</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2 class="section-title">지금까지 고친 것들 (박근수의 밤샘 기록)</h2>
+      <div class="history-list" id="history-list"></div>
+      <p class="empty-text" id="history-empty">업데이트 기록을 불러오는 중…</p>
+    </article>
+
+    <p class="switch-line">
+      <button class="link-btn" type="button" data-goto="install">처음 설치 안내 보기 →</button>
+    </p>
+
+  </section>
+
+  <footer class="footer">
+    <p>MY FLIGHTS · 박근수가 직접 깎아 만든 내 항공 탑승정보</p>
+    <p><a href="https://github.com/parkgeunsu26/myflights-releases/releases" data-release-link target="_blank" rel="noopener">GitHub Releases ↗</a></p>
+  </footer>
+
+  <noscript>
+    <p class="card">최신 버전 정보를 보려면 JavaScript를 켜 주세요.</p>
+  </noscript>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var VERSION_URL = 'version.json';
+  var DEFAULT_DOWNLOAD_URL = 'https://github.com/parkgeunsu26/myflights-releases/releases/latest';
+  var DEFAULT_RELEASE_URL = 'https://github.com/parkgeunsu26/myflights-releases/releases';
+  var NOTE_NOT_READY = '최신 APK가 곧 업로드돼요 — 박근수가 막 구워서 여기 올려둘 예정이에요.';
+  var NOTE_FALLBACK = '최신 APK 정보를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.';
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function toText(v) { return v == null ? '' : String(v); }
+  function clearNode(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
+  function setText(sel, text) { var el = $(sel); if (el) el.textContent = text; }
+  function hide(sel) { var el = $(sel); if (el) el.hidden = true; }
+  function show(sel) { var el = $(sel); if (el) el.hidden = false; }
+
+  function formatDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(toText(s));
+    if (!m) return toText(s);
+    return m[1] + '.' + m[2] + '.' + m[3];
+  }
+
+  /* ------------------------------------------------------------------
+     탭 전환 ( ?mode=update → 업데이트 / ?mode=install 또는 없음 → 처음 설치하기 )
+  ------------------------------------------------------------------ */
+  var tablist = $('.tabs');
+  var tabs = $$('.tab');
+  var panels = { install: $('#panel-install'), update: $('#panel-update') };
+  var currentMode = null;
+
+  function readMode() {
+    var m = null;
+    try { m = new URLSearchParams(window.location.search).get('mode'); } catch (e) { m = null; }
+    return m === 'update' ? 'update' : 'install';
+  }
+
+  function setTab(mode, syncUrl) {
+    if (mode !== 'update') mode = 'install';
+    var changed = currentMode !== null && currentMode !== mode;
+    currentMode = mode;
+
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === mode;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(panels).forEach(function (k) {
+      if (panels[k]) panels[k].hidden = (k !== mode);
+    });
+    if (syncUrl) {
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('mode', mode);
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+    if (changed) window.scrollTo(0, 0);
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { setTab(t.getAttribute('data-tab'), true); });
+  });
+
+  if (tablist) {
+    tablist.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var next = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next >= 0) {
+        e.preventDefault();
+        tabs[next].focus();
+        setTab(tabs[next].getAttribute('data-tab'), true);
+      }
+    });
+  }
+
+  $$('[data-goto]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setTab(btn.getAttribute('data-goto'), true); });
+  });
+
+  window.addEventListener('popstate', function () { setTab(readMode(), false); });
+
+  /* ------------------------------------------------------------------
+     다운로드 버튼 (apkReady 에 따라 활성/대기)
+  ------------------------------------------------------------------ */
+  function setDownload(ready, versionName, url) {
+    var href = url || DEFAULT_DOWNLOAD_URL;
+    $$('[data-download-link]').forEach(function (a) {
+      if (ready) {
+        a.href = href;
+        var label = $('[data-download-label]', a);
+        var text = 'APK 다운로드' + (versionName ? ' (v' + versionName + ')' : '');
+        if (label) label.textContent = text; else a.textContent = text;
+        a.hidden = false;
+      } else {
+        a.hidden = true;
+      }
+    });
+    $$('[data-download-disabled]').forEach(function (b) {
+      b.hidden = ready;
+      b.disabled = true;
+    });
+    $$('[data-download-note]').forEach(function (p) { p.hidden = ready; });
+  }
+
+  /* ------------------------------------------------------------------
+     렌더링
+  ------------------------------------------------------------------ */
+  function makeNoteList(items, cls) {
+    var ul = document.createElement('ul');
+    ul.className = cls || 'notes';
+    items.forEach(function (text) {
+      var li = document.createElement('li');
+      li.textContent = toText(text);
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function makeChevron() {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'h-chevron');
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', 'M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z');
+    path.setAttribute('fill', 'currentColor');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function renderFallback() {
+    show('#error-banner');
+
+    setText('#latest-version', 'MY FLIGHTS');
+    hide('#latest-code');
+    hide('#latest-date');
+    setText('#latest-summary', '최신 버전 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+    var notesEl = $('#latest-notes');
+    if (notesEl) { clearNode(notesEl); notesEl.hidden = true; }
+
+    setDownload(false, '', '');
+    $$('[data-download-note]').forEach(function (p) { p.textContent = NOTE_FALLBACK; });
+
+    var chip = $('#install-latest');
+    if (chip) chip.hidden = true;
+
+    var list = $('#history-list');
+    if (list) clearNode(list);
+    var empty = $('#history-empty');
+    if (empty) {
+      empty.hidden = false;
+      empty.textContent = '업데이트 기록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
+    }
+
+    $$('[data-release-link]').forEach(function (a) { a.href = DEFAULT_RELEASE_URL; });
+  }
+
+  function renderVersion(data) {
+    data = (data && typeof data === 'object') ? data : {};
+    hide('#error-banner');
+
+    var name = toText(data.latestVersionName).trim();
+    var code = (typeof data.latestVersionCode === 'number' && isFinite(data.latestVersionCode)) ? data.latestVersionCode : null;
+    var date = toText(data.updatedAt).trim();
+    var summary = toText(data.summary).trim();
+    var notes = Array.isArray(data.notes) ? data.notes.filter(function (n) { return toText(n).trim() !== ''; }) : [];
+    var history = Array.isArray(data.history) ? data.history : [];
+    var ready = data.apkReady === true;
+    var downloadUrl = toText(data.downloadUrl).trim() || DEFAULT_DOWNLOAD_URL;
+    var releaseUrl = toText(data.releasePageUrl).trim() || DEFAULT_RELEASE_URL;
+
+    /* 최신 버전 카드 */
+    setText('#latest-version', name ? 'v' + name : 'MY FLIGHTS');
+
+    var codeEl = $('#latest-code');
+    if (codeEl) {
+      if (code !== null) { codeEl.textContent = '빌드 ' + code; codeEl.hidden = false; }
+      else codeEl.hidden = true;
+    }
+
+    var dateEl = $('#latest-date');
+    if (dateEl) {
+      if (date) {
+        dateEl.textContent = formatDate(date);
+        dateEl.setAttribute('datetime', date);
+        dateEl.hidden = false;
+      } else dateEl.hidden = true;
+    }
+
+    setText('#latest-summary', summary || '이번 업데이트 한 줄 요약은 아직 준비 중이에요.');
+
+    var notesEl = $('#latest-notes');
+    if (notesEl) {
+      clearNode(notesEl);
+      notes.forEach(function (n) {
+        var li = document.createElement('li');
+        li.textContent = toText(n);
+        notesEl.appendChild(li);
+      });
+      notesEl.hidden = notes.length === 0;
+    }
+
+    /* 다운로드 버튼 (모든 탭 공통) */
+    setDownload(ready, name, downloadUrl);
+    $$('[data-download-note]').forEach(function (p) { p.textContent = NOTE_NOT_READY; });
+
+    /* 처음 설치 탭: 최신 버전 칩 */
+    var chip = $('#install-latest');
+    if (chip) {
+      if (name) {
+        chip.textContent = '최신 버전 v' + name + (date ? ' · ' + formatDate(date) : '');
+        chip.hidden = false;
+      } else chip.hidden = true;
+    }
+
+    /* 지난 업데이트 기록 */
+    var list = $('#history-list');
+    var empty = $('#history-empty');
+    if (list) {
+      clearNode(list);
+      var count = 0;
+      history.forEach(function (item, idx) {
+        if (!item || typeof item !== 'object') return;
+        count += 1;
+
+        var details = document.createElement('details');
+        details.className = 'history-item';
+        if (idx === 0) details.open = true;
+
+        var summaryEl = document.createElement('summary');
+        var ver = document.createElement('span');
+        ver.className = 'h-ver';
+        ver.textContent = item.versionName ? 'v' + toText(item.versionName) : '업데이트';
+        summaryEl.appendChild(ver);
+
+        if (item.versionCode != null && item.versionCode !== '') {
+          var codeSpan = document.createElement('span');
+          codeSpan.className = 'h-code';
+          codeSpan.textContent = '빌드 ' + toText(item.versionCode);
+          summaryEl.appendChild(codeSpan);
+        }
+
+        var dateSpan = document.createElement('span');
+        dateSpan.className = 'h-date';
+        dateSpan.textContent = formatDate(item.date);
+        summaryEl.appendChild(dateSpan);
+        summaryEl.appendChild(makeChevron());
+
+        var body = document.createElement('div');
+        body.className = 'history-body';
+        var changes = Array.isArray(item.changes) ? item.changes.filter(function (c) { return toText(c).trim() !== ''; }) : [];
+        if (changes.length) {
+          body.appendChild(makeNoteList(changes, 'notes notes-tight'));
+        } else {
+          var p = document.createElement('p');
+          p.className = 'empty-text';
+          p.textContent = '세부 변경 기록은 없는 버전이에요.';
+          body.appendChild(p);
+        }
+
+        details.appendChild(summaryEl);
+        details.appendChild(body);
+        list.appendChild(details);
+      });
+
+      if (empty) {
+        empty.hidden = count > 0;
+        if (count === 0) empty.textContent = '아직 기록이 없어요. 박근수가 아직 밤을 안 샌 모양이에요.';
+      }
+    }
+
+    $$('[data-release-link]').forEach(function (a) { a.href = releaseUrl; });
+  }
+
+  /* ------------------------------------------------------------------
+     version.json 불러오기 (캐시 방지용 timestamp)
+  ------------------------------------------------------------------ */
+  var loading = false;
+  var retryBtn = $('#retry-btn');
+
+  function loadVersion() {
+    if (loading) return;
+    loading = true;
+    if (retryBtn) retryBtn.disabled = true;
+
+    fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) { renderVersion(data); })
+      .catch(function () { renderFallback(); })
+      .then(function () {
+        loading = false;
+        if (retryBtn) retryBtn.disabled = false;
+      });
+  }
+
+  if (retryBtn) retryBtn.addEventListener('click', loadVersion);
+
+  setTab(readMode(), false);
+  loadVersion();
+})();
+</script>
+</body>
+</html>
