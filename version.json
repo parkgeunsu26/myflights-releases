@@ -1,21 +1,44 @@
 {
-  "latestVersionCode": 30,
-  "latestVersionName": "1.22.0",
-  "minVersionCode": 30,
+  "latestVersionCode": 32,
+  "latestVersionName": "1.22.2",
+  "minVersionCode": 32,
   "forceUpdate": true,
   "updatedAt": "2026-12-26",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.22.0/MY_FLIGHTS_v1.22.0.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.0",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.0",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.22.2/MY_FLIGHTS_v1.22.2.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.2",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.2",
   "apkReady": true,
-  "summary": "Android 16 Live Updates · 남은 비행시간 · 정식 환승 시스템 · 멀티선택 일괄 삭제",
+  "summary": "중복 문구 원천 차단 · 투명 심볼 항공사 로고 · One UI 8 Live Updates 보강 · 자동 업데이트/푸시 안정화",
   "notes": [
-    "Android 16 Live Updates (Notification.ProgressStyle): 상태바 알약 칩, 잠금화면 Now Bar, 알림창 최상단 고정, 구간별 진행바(정시 파랑 / 지연 빨강), 우측 항공사 로고",
-    "남은 비행시간 카운트다운: 비행 경과 대신 착륙·도착까지 남은 시간 표시",
-    "정식 환승(Connection) 시스템: 자동/수동 묶기·풀기, 실시간 환승 시간·터미널 이동, 4단계 위험도(여유/보통/촉박/위험), 수하물 재위탁·입국심사 토글(+30분), 환승 위험 푸시 알림 & 환승 대기 창 Live Update 연동",
-    "롱프레스 멀티선택 & 일괄 삭제: 카드 꾹 눌러 다중 선택, 확인 다이얼로그, 역순 안전 삭제, 2편 선택 시 환승 묶기/풀기 연동"
+    "중복 문구 근본 수정 (FlightPhraseSanitizer): \"출발 출발 임박\", \"출발까지 곧 출발\", \"터미널 1터미널\" 등 전역 중복 문구 원천 차단 — \"탑승마감 · 출발대기\" 등 자연스러운 표기",
+    "Flyby식 투명 배경 항공사 심볼 로고: 국적사 10개 투명 벡터 심볼 번들(대한항공 태극 심볼 등 흰 박스 제거)",
+    "One UI 8 / Android 16 Live Updates & Now Bar 보강: IMPORTANCE_DEFAULT 무음 채널, 고대비 비행기 트래커, OS 프로모션 진단 로그",
+    "독립 앱 업데이트 체크 (checkAppUpdate): 실행/복귀 시 즉시 확인(90초 쿨다운, 재로그인 불필요)",
+    "FCM 토큰 유실 방지: 앱 버전 업데이트 후 1회 강제 재등록 + 1시간 재검증 주기"
   ],
   "history": [
+    {
+      "versionName": "1.22.2",
+      "versionCode": 32,
+      "date": "2026-12-26",
+      "changes": [
+        "One UI 8 / Android 16 Live Updates & Now Bar 프로모션 보강 — IMPORTANCE_DEFAULT 무음 채널, 고대비 비행기 트래커, OS 프로모션 진단 로그(Logcat)",
+        "독립 앱 업데이트 체크 checkAppUpdate() — 실행/복귀(ON_RESUME) 시 즉시 확인, 90초 쿨다운, 재로그인 없이 강제·선택 업데이트 모달 노출",
+        "FCM 토큰 유실 방지 — 앱 버전 업데이트 후 1회 강제 재등록 + 1시간 재검증 주기",
+        "AppSyncPolicyTest 추가 — 단위 테스트 64/64 통과"
+      ]
+    },
+    {
+      "versionName": "1.22.1",
+      "versionCode": 31,
+      "date": "2026-12-26",
+      "changes": [
+        "중복 문구 근본 수정 — FlightPhraseSanitizer로 \"출발 출발 임박\", \"출발까지 곧 출발\", \"터미널 1터미널\" 등 전역 중복 문구 원천 차단",
+        "Flyby/byAir 스타일 투명 배경 항공사 심볼 로고 — 국적사 10개(KE·OZ·7C·LJ·TW·ZE·BX·RS·WE·YP) 투명 벡터 심볼 번들, 흰 박스 제거",
+        "외항사는 투명 정사각 심볼을 투명 캔버스에 직접 렌더링 + 다크 모드 명도 보정",
+        "FlightPhraseSanitizerTest 추가 — 단위 테스트 61/61 통과"
+      ]
+    },
     {
       "versionName": "1.22.0",
       "versionCode": 30,
