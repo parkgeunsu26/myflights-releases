@@ -1,20 +1,30 @@
 {
-  "latestVersionCode": 33,
-  "latestVersionName": "1.22.3",
-  "minVersionCode": 33,
+  "latestVersionCode": 34,
+  "latestVersionName": "1.22.4",
+  "minVersionCode": 34,
   "forceUpdate": true,
   "updatedAt": "2026-12-26",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.22.3/MY_FLIGHTS_v1.22.3.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.3",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.3",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.22.4/MY_FLIGHTS_v1.22.4.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.4",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.4",
   "apkReady": true,
-  "summary": "항공편 상태 표시 오류 수정 · 상단 제목 잘림 개선",
+  "summary": "지연 출발 시 시간·지도 정확도 개선 · 공식 로고 복구 · 알림 제목 정리",
   "notes": [
-    "탑승이 마감됐거나 비행기가 이동 중인데도 예전 \"탑승중\" 표시가 같이 뜨던 오류를 고쳤어요.",
-    "상세 화면 맨 위 노선 제목(예: KE1342 · CJU → GMP)이 잘리지 않고 한눈에 보이도록 정리했어요.",
-    "같은 문제가 다시 생기지 않도록 점검을 강화해 더욱 안정적으로 바꿨어요."
+    "늦게 출발한 비행기도 실제 출발 시각을 기준으로 남은 시간, 도착 예정, 지도 위치를 맞게 계산해요. 이제 방금 뜬 비행기를 곧 도착한다고 우기지 않습니다.",
+    "알림에 이상하게 그려지던 로고를 치우고, 앱 상단에서 보던 공식 항공사 로고를 그대로 쓰도록 바꿨어요.",
+    "알림 제목 옆에 엉뚱한 숫자가 붙어 겹치던 문제와 상세·알림 남은 시간 차이를 깔끔하게 정리했어요."
   ],
   "history": [
+    {
+      "versionName": "1.22.4",
+      "versionCode": 34,
+      "date": "2026-12-26",
+      "changes": [
+        "늦게 출발한 비행기도 실제 출발 시각을 기준으로 남은 시간, 도착 예정, 지도 위치를 맞게 계산해요. 이제 방금 뜬 비행기를 곧 도착한다고 우기지 않습니다.",
+        "알림에 이상하게 그려지던 로고를 치우고, 앱 상단에서 보던 공식 항공사 로고를 그대로 쓰도록 바꿨어요.",
+        "알림 제목 옆에 엉뚱한 숫자가 붙어 겹치던 문제와 상세·알림 남은 시간 차이를 깔끔하게 정리했어요."
+      ]
+    },
     {
       "versionName": "1.22.3",
       "versionCode": 33,
