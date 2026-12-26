@@ -1,25 +1,50 @@
 {
-  "latestVersionCode": 21,
-  "latestVersionName": "1.19.1",
-  "minVersionCode": 1,
-  "forceUpdate": false,
+  "latestVersionCode": 28,
+  "latestVersionName": "1.20.3",
+  "minVersionCode": 28,
+  "forceUpdate": true,
   "updatedAt": "2026-12-26",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/latest",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases",
-  "apkReady": false,
-  "summary": "타임아웃 복구·알림 안정성 개선 및 국내 공항 한글명 보완",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.20.3/MY_FLIGHTS_v1.20.3.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/latest",
+  "apkReady": true,
+  "summary": "인앱 업데이트 안내 추가 및 대규모 코드 리팩토링·안정성 개선",
   "notes": [
-    "느린 외부 API 조회 중 타임아웃(25초→50초)으로 등록 실패 표시되던 문제 수정 및 자동 복구 확인 추가",
-    "FCM 토큰 회전 유실 방지 및 단계별 운항 알림(이륙·착륙·운항종료) 개별 보존",
-    "상시 고정 알림 문구 잘림·중복 터미널 표기 정리",
-    "푸시 알림 탭 시 이전 화면으로 돌아가던 딥링크 버그 수정"
+    "앱 내 선택/강제 업데이트 팝업 및 GitHub Pages 다운로드 페이지 연동",
+    "거대 파일 3종(도메인 로직·상세·목록) 모듈 분리 리팩토링으로 안정성·유지보수성 강화",
+    "addFlight 타임아웃(25초→50초) 확대 및 자동 1회 복구 확인",
+    "FCM 토큰 회전 유실 방지·단계별 알림 분리·상시 알림 문구 잘림 해소",
+    "국내 공항 4곳(사천·원주·군산·강릉) 한글명·좌표 추가"
   ],
   "history": [
+    {
+      "versionName": "1.20.3",
+      "versionCode": 28,
+      "date": "2026-12-26",
+      "changes": ["FlightListScreen.kt(2,380줄) → 5개 섹션 파일 분리 리팩토링"]
+    },
+    {
+      "versionName": "1.20.2",
+      "versionCode": 27,
+      "date": "2026-12-26",
+      "changes": ["FlightDetailScreen.kt(2,210줄) → 5개 섹션 파일 분리 리팩토링"]
+    },
+    {
+      "versionName": "1.20.1",
+      "versionCode": 26,
+      "date": "2026-12-26",
+      "changes": ["FlightDomainLogic.kt(1,496줄) → 파사드 + 5개 헬퍼 파일 분리 리팩토링"]
+    },
+    {
+      "versionName": "1.20.0",
+      "versionCode": 25,
+      "date": "2026-12-26",
+      "changes": ["Apps Script v83 연동 인앱 선택/강제 업데이트 모달 추가", "DataStore 버전 숨김 및 GitHub Pages 연결"]
+    },
     {
       "versionName": "1.19.1",
       "versionCode": 21,
       "date": "2026-12-26",
-      "changes": ["addFlight 타임아웃 25초→50초 확대 및 타임아웃 시 1회 자동 복구 조회"]
+      "changes": ["addFlight 타임아웃 25초→50초 확대 및 타임아웃 시 1회 자동 복구 조회", "국내 공항 4곳(사천·원주·군산·강릉) 한글명·좌표 추가"]
     },
     {
       "versionName": "1.19",
