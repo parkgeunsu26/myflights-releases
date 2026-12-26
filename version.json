@@ -1,20 +1,30 @@
 {
-  "latestVersionCode": 34,
-  "latestVersionName": "1.22.4",
-  "minVersionCode": 34,
+  "latestVersionCode": 35,
+  "latestVersionName": "1.22.5",
+  "minVersionCode": 35,
   "forceUpdate": true,
   "updatedAt": "2026-12-26",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.22.4/MY_FLIGHTS_v1.22.4.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.4",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.4",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.22.5/MY_FLIGHTS_v1.22.5.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.5",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.22.5",
   "apkReady": true,
-  "summary": "지연 출발 시 시간·지도 정확도 개선 · 공식 로고 복구 · 알림 제목 정리",
+  "summary": "도착 예정 시각·지연 표시 전 화면 통일",
   "notes": [
-    "늦게 출발한 비행기도 실제 출발 시각을 기준으로 남은 시간, 도착 예정, 지도 위치를 맞게 계산해요. 이제 방금 뜬 비행기를 곧 도착한다고 우기지 않습니다.",
-    "알림에 이상하게 그려지던 로고를 치우고, 앱 상단에서 보던 공식 항공사 로고를 그대로 쓰도록 바꿨어요.",
-    "알림 제목 옆에 엉뚱한 숫자가 붙어 겹치던 문제와 상세·알림 남은 시간 차이를 깔끔하게 정리했어요."
+    "늦게 출발한 비행기가 이제 목록·상단 요약·상세·알림·위젯 어디서나 예전 정시 대신 바뀐 도착 예정 시각으로 표시돼요.",
+    "원래 도착 시각은 취소선으로, 바뀐 시각과 몇 분 지연됐는지는 한눈에 띄게 보여드려요.",
+    "아직 출발 전인 비행기는 기존 예정 시각을 그대로 깔끔하게 유지합니다."
   ],
   "history": [
+    {
+      "versionName": "1.22.5",
+      "versionCode": 35,
+      "date": "2026-12-26",
+      "changes": [
+        "늦게 출발한 비행기가 이제 목록·상단 요약·상세·알림·위젯 어디서나 예전 정시 대신 바뀐 도착 예정 시각으로 표시돼요.",
+        "원래 도착 시각은 취소선으로, 바뀐 시각과 몇 분 지연됐는지는 한눈에 띄게 보여드려요.",
+        "아직 출발 전인 비행기는 기존 예정 시각을 그대로 깔끔하게 유지합니다."
+      ]
+    },
     {
       "versionName": "1.22.4",
       "versionCode": 34,
