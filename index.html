@@ -274,6 +274,23 @@
     -webkit-tap-highlight-color: transparent;
   }
   .btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
+  /* 버튼 2단 문구: 1줄 "APK 다운로드" + 2줄 "v1.29.8 · 4.52 MB" (둘 다 줄바꿈 금지) */
+  .btn-text {
+    display: inline-flex; flex-direction: column; align-items: center;
+    gap: 2px;
+    min-width: 0;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .btn-main { white-space: nowrap; }
+  .btn-sub {
+    font-size: 12.5px; font-weight: 600; letter-spacing: 0;
+    line-height: 1.2;
+    opacity: 0.92;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .btn-sub[hidden] { display: none; }
   .btn-primary {
     color: #fff;
     background: var(--btn-bg);
@@ -835,11 +852,17 @@
       <div class="download-block">
         <a class="btn btn-primary" data-download-link href="https://github.com/parkgeunsu26/myflights-releases/releases/latest" target="_blank" rel="noopener" hidden>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-          <span data-download-label>APK 다운로드</span>
+          <span class="btn-text">
+            <span class="btn-main" data-download-label>APK 다운로드</span>
+            <span class="btn-sub" data-download-sub hidden></span>
+          </span>
         </a>
         <button class="btn btn-primary" type="button" data-download-disabled disabled>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-          <span data-download-label>APK 다운로드</span>
+          <span class="btn-text">
+            <span class="btn-main" data-download-label>APK 다운로드</span>
+            <span class="btn-sub" data-download-sub hidden></span>
+          </span>
         </button>
         <p class="download-note" data-download-note>최신 APK가 곧 업로드돼요 — 박근수가 막 구워서 여기 올려둘 예정이에요.</p>
       </div>
@@ -1146,11 +1169,17 @@
       <div class="download-block">
         <a class="btn btn-primary" data-download-link href="https://github.com/parkgeunsu26/myflights-releases/releases/latest" target="_blank" rel="noopener" hidden>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-          <span data-download-label>APK 다운로드</span>
+          <span class="btn-text">
+            <span class="btn-main" data-download-label>APK 다운로드</span>
+            <span class="btn-sub" data-download-sub hidden></span>
+          </span>
         </a>
         <button class="btn btn-primary" type="button" data-download-disabled disabled>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-          <span data-download-label>APK 다운로드</span>
+          <span class="btn-text">
+            <span class="btn-main" data-download-label>APK 다운로드</span>
+            <span class="btn-sub" data-download-sub hidden></span>
+          </span>
         </button>
         <p class="download-note" data-download-note>최신 APK가 곧 업로드돼요 — 박근수가 막 구워서 여기 올려둘 예정이에요.</p>
       </div>
@@ -1282,22 +1311,33 @@
     return (n / (1024 * 1024)).toFixed(2) + ' MB';
   }
 
+  function setDownloadText(btn, subText) {
+    // 1줄은 항상 "APK 다운로드", 2줄은 "v1.29.8 · 4.52 MB"(용량 없으면 "v1.29.8"만, 버전도 없으면 2줄 숨김)
+    var main = $('[data-download-label]', btn);
+    if (main) main.textContent = 'APK 다운로드';
+    var sub = $('[data-download-sub]', btn);
+    if (sub) {
+      sub.textContent = subText || '';
+      sub.hidden = !subText;
+    }
+  }
+
   function setDownload(ready, versionName, url, sizeBytes) {
     var href = url || DEFAULT_DOWNLOAD_URL;
     var sizeLabel = formatApkSize(sizeBytes);
-    // 버튼 문구: 용량이 있으면 "APK 다운로드 (v1.29.7 · 4.52 MB)", 없으면 기존처럼 "(v1.29.7)"로 폴백 (모든 탭 공통)
-    var text = 'APK 다운로드' + (versionName ? ' (v' + versionName + (sizeLabel ? ' · ' + sizeLabel : '') + ')' : '');
+    // 버튼 2단 문구: 1줄 "APK 다운로드" + 2줄 "v1.29.8 · 4.52 MB" (모든 탭 공통)
+    var subText = versionName ? ('v' + versionName + (sizeLabel ? ' · ' + sizeLabel : '')) : '';
     $$('[data-download-link]').forEach(function (a) {
       if (ready) {
         a.href = href;
-        var label = $('[data-download-label]', a);
-        if (label) label.textContent = text; else a.textContent = text;
+        setDownloadText(a, subText);
         a.hidden = false;
       } else {
         a.hidden = true;
       }
     });
     $$('[data-download-disabled]').forEach(function (b) {
+      setDownloadText(b, subText);
       b.hidden = ready;
       b.disabled = true;
     });
