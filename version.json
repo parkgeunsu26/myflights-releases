@@ -1,23 +1,33 @@
 {
-  "latestVersionCode": 54,
-  "latestVersionName": "1.29.12",
-  "minVersionCode": 54,
+  "latestVersionCode": 55,
+  "latestVersionName": "1.29.13",
+  "minVersionCode": 55,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.12/MY_FLIGHTS_v1.29.12.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.12",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.12",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.13/MY_FLIGHTS_v1.29.13.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.13",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.13",
   "apkReady": true,
-  "sha256": "a9ed07bdf2817846ce4166be8982d0292d2951ff36280e3d23df28a27d92b17e",
-  "sizeBytes": 4742330,
-  "summary": "위젯 5종이 훨씬 선명하고 꽉 차게 바뀌었어요! 환승 여유 문구와 운항 변경 배너도 깔끔하게 다듬었어요.",
+  "sha256": "85bd7d065ea7925cef957e1c06023871b15c473fbd189cf28965120877839537",
+  "sizeBytes": 4742334,
+  "summary": "위젯 투명도 변경 시 모양이 깨지던 오류와 배경 반투명 문제를 해결했어요! 지연 편 출발·도착 시각도 정확히 맞췄어요.",
   "notes": [
-    "홈 화면 위젯 5종을 진한 딥 네이비 기본 배경(95%)으로 통일하고, 여백·정렬·연결선·항공사 로고를 프리뷰처럼 깔끔하게 다듬었어요.",
-    "출발 전(탑승중)에 4×2 위젯 진행 바가 이미 60% 날아간 것처럼 보이던 오류를 고쳐 이제 출발 전엔 0%에서 대기해요.",
-    "환승 카드의 총 간격 문구를 '환승 여유'로 명확히 구분하고, 노란 운항 변경 배너에도 실제 보정된 도착 시각이 보이게 고쳤어요."
+    "위젯 투명도를 바꿀 때 5종 위젯이 모두 4×1 가로 모양으로 덮어씌워지던 심각한 오류를 완전히 고쳤어요.",
+    "위젯 투명도 100%에서 진하고 선명한 딥 네이비 배경이 그대로 나오도록 고치고, 4×2 위젯 비행기 아이콘 겹침도 정리했어요.",
+    "지연 출발 편에서 옛 시각이 실제 푸시백으로 오인되거나 도착 시각이 과거 값으로 뜨던 오류를 막아 위젯과 타임라인이 항상 정확해요."
   ],
   "history": [
+    {
+      "versionName": "1.29.13",
+      "versionCode": 55,
+      "date": "2026-12-27",
+      "changes": [
+        "위젯 투명도를 바꿀 때 5종 위젯이 모두 4×1 가로 모양으로 덮어씌워지던 심각한 오류를 완전히 고쳤어요.",
+        "위젯 투명도 100%에서 진하고 선명한 딥 네이비 배경이 그대로 나오도록 고치고, 4×2 위젯 비행기 아이콘 겹침도 정리했어요.",
+        "지연 출발 편에서 옛 시각이 실제 푸시백으로 오인되거나 도착 시각이 과거 값으로 뜨던 오류를 막아 위젯과 타임라인이 항상 정확해요."
+      ]
+    },
     {
       "versionName": "1.29.12",
       "versionCode": 54,
