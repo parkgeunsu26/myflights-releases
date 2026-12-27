@@ -1,24 +1,33 @@
 {
-  "latestVersionCode": 47,
-  "latestVersionName": "1.29.5",
-  "minVersionCode": 47,
+  "latestVersionCode": 49,
+  "latestVersionName": "1.29.7",
+  "minVersionCode": 49,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.5/MY_FLIGHTS_v1.29.5.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.5",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.5",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.7/MY_FLIGHTS_v1.29.7.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.7",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.7",
   "apkReady": true,
-  "sha256": "18c396cc3d3907bedbfd989080cde1dabd9a5a6922022f10e0b9aade3db956bd",
+  "sha256": "a6fdc4f83a73f3eb2ed7ec07b1ceb39bc30207bbb0dfd9e12fa671fa023d64d8",
   "sizeBytes": 4742190,
-  "summary": "변경 알림과 상세 타임라인이 한결 깔끔해졌어요! 지연 출발 택싱 표시·알림 거절 원인까지 싹 고쳤습니다.",
+  "summary": "환승 시간을 '탑승 마감' 기준으로 싹 통일했어요! 환승 종료 알림도 딱 필요한 5줄로 깔끔해졌습니다.",
   "notes": [
-    "출발·도착 시간이 바뀌면 알림 문구를 \"기존보다 N분 빨라졌어요/늦어졌어요\"로 깔끔하게 통일했어요.",
-    "상세 타임라인 표시를 정리했어요. \"체크인 중\", \"마감 예정/마감\"이 한눈에 들어오고, 헷갈리게 하던 내부 수하물 코드는 치웠어요.",
-    "지연 출발할 때 택싱(활주로 이동) 시간이 부풀려지던 오류를 수정했어요.",
-    "알림 발송이 거절되던 원인(origin 호환)을 해결해서 이제 푸시가 훨씬 잘 도착해요!"
+    "모든 환승 남은 시간(상세·목록·Live Update·알림)을 헷갈리는 출발 시각 대신 실제 '탑승 마감' 시각 단일 기준으로 통일했어요.",
+    "환승편이 있는 운항 종료 알림을 딱 필요한 5줄로 줄였어요. 수하물 벨트·날짜·중복 문구는 빼고 편명·게이트·남은 시간만 깔끔하게 보여 줘요.",
+    "환승편 게이트가 아직 정해지지 않았을 때는 '(공항 내 전광판 확인)'으로 친절하게 안내해요."
   ],
   "history": [
+    {
+      "versionName": "1.29.7",
+      "versionCode": 49,
+      "date": "2026-12-27",
+      "changes": [
+        "모든 환승 남은 시간(상세·목록·Live Update·알림)을 헷갈리는 출발 시각 대신 실제 '탑승 마감' 시각 단일 기준으로 통일했어요.",
+        "환승편이 있는 운항 종료 알림을 딱 필요한 5줄로 줄였어요. 수하물 벨트·날짜·중복 문구는 빼고 편명·게이트·남은 시간만 깔끔하게 보여 줘요.",
+        "환승편 게이트가 아직 정해지지 않았을 때는 '(공항 내 전광판 확인)'으로 친절하게 안내해요."
+      ]
+    },
     {
       "versionName": "1.29.5",
       "versionCode": 47,

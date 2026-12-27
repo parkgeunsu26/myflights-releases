@@ -1275,13 +1275,22 @@
   /* ------------------------------------------------------------------
      다운로드 버튼 (apkReady 에 따라 활성/대기)
   ------------------------------------------------------------------ */
-  function setDownload(ready, versionName, url) {
+  function formatApkSize(sizeBytes) {
+    // version.json 의 sizeBytes(바이트)를 "4.52 MB" 형태로 바꾼다. 값이 없거나 이상하면 빈 문자열.
+    var n = (typeof sizeBytes === 'number') ? sizeBytes : (typeof sizeBytes === 'string' && sizeBytes.trim() !== '' ? Number(sizeBytes) : NaN);
+    if (!isFinite(n) || n <= 0) return '';
+    return (n / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function setDownload(ready, versionName, url, sizeBytes) {
     var href = url || DEFAULT_DOWNLOAD_URL;
+    var sizeLabel = formatApkSize(sizeBytes);
+    // 버튼 문구: 용량이 있으면 "APK 다운로드 (v1.29.7 · 4.52 MB)", 없으면 기존처럼 "(v1.29.7)"로 폴백 (모든 탭 공통)
+    var text = 'APK 다운로드' + (versionName ? ' (v' + versionName + (sizeLabel ? ' · ' + sizeLabel : '') + ')' : '');
     $$('[data-download-link]').forEach(function (a) {
       if (ready) {
         a.href = href;
         var label = $('[data-download-label]', a);
-        var text = 'APK 다운로드' + (versionName ? ' (v' + versionName + ')' : '');
         if (label) label.textContent = text; else a.textContent = text;
         a.hidden = false;
       } else {
@@ -1395,7 +1404,7 @@
     }
 
     /* 다운로드 버튼 (모든 탭 공통) */
-    setDownload(ready, name, downloadUrl);
+    setDownload(ready, name, downloadUrl, data.sizeBytes);
     $$('[data-download-note]').forEach(function (p) { p.textContent = NOTE_NOT_READY; });
 
     /* 처음 설치 탭: 최신 버전 칩 */
