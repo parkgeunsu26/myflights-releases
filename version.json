@@ -1,31 +1,33 @@
 {
-  "latestVersionCode": 62,
-  "latestVersionName": "1.29.20",
-  "minVersionCode": 62,
+  "latestVersionCode": 63,
+  "latestVersionName": "1.29.21",
+  "minVersionCode": 63,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.20/MY_FLIGHTS_v1.29.20.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.20",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.20",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.21/MY_FLIGHTS_v1.29.21.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.21",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.21",
   "apkReady": true,
-  "sha256": "ba11b981347d1028cada1a44e2354e5c71c9641d4147e67a9cb435db0fa39be6",
-  "sizeBytes": 4791718,
-  "summary": "항공편 삭제가 누르는 즉시 반영될 만큼 훨씬 빨라졌어요. 출발·도착 시각 변경 알림도 이제 실제 바뀐 시각으로 정확하게 알려줘요.",
+  "sha256": "f81fe3251d52e29db10d014288617973f166d10bcd10a8921b4d030c6dad7ad1",
+  "sizeBytes": 4791722,
+  "summary": "출발도 안 한 비행기가 '착륙완료'로 잘못 바뀌던 문제를 고쳤어요. 시각 변경 알림도 실제 바뀐 시각으로 정확하게 알려주고, 항공편 삭제는 누르는 즉시 반영될 만큼 빨라졌어요.",
   "notes": [
+    "출발도 안 한 비행기나 지연된 편이 '착륙완료'로 잘못 바뀌던 문제를 고쳤어요. 이제 실제로 도착 공항 근처에 내려앉았고 출발한 이력이 있을 때만 착륙완료로 표시돼요.",
+    "출발·도착 시각이 바뀌었을 때 '19:35 → 19:35'처럼 같은 시각이 두 번 보이거나 분수가 안 맞던 알림을 고쳐, 이제 '20:30 → 19:35 · 55분 빨라졌어요'처럼 정확하게 알려줘요.",
     "항공편을 지우면 이제 로딩을 기다리지 않고 누르는 즉시 목록에서 사라져요. 여러 편을 한 번에 지워도 한 번의 요청으로 처리해 훨씬 빨라요.",
-    "삭제가 실패한 항공편은 원래 자리와 환승 연결 그대로 자동으로 되돌려 놓아요.",
-    "출발·도착 시각이 바뀌었을 때 '19:35 → 19:35'처럼 같은 시각이 두 번 보이거나 분수가 안 맞던 알림을 고쳐, 이제 '20:30 → 19:35 · 55분 빨라졌어요'처럼 정확하게 알려줘요."
+    "삭제가 실패한 항공편은 원래 자리와 환승 연결 그대로 자동으로 되돌려 놓아요."
   ],
   "history": [
     {
-      "versionName": "1.29.20",
-      "versionCode": 62,
+      "versionName": "1.29.21",
+      "versionCode": 63,
       "date": "2026-12-27",
       "changes": [
+        "출발도 안 한 비행기나 지연된 편이 '착륙완료'로 잘못 바뀌던 문제를 고쳤어요. 이제 실제로 도착 공항 근처에 내려앉았고 출발한 이력이 있을 때만 착륙완료로 표시돼요.",
+        "출발·도착 시각이 바뀌었을 때 '19:35 → 19:35'처럼 같은 시각이 두 번 보이거나 분수가 안 맞던 알림을 고쳐, 이제 '20:30 → 19:35 · 55분 빨라졌어요'처럼 정확하게 알려줘요.",
         "항공편을 지우면 이제 로딩을 기다리지 않고 누르는 즉시 목록에서 사라져요. 여러 편을 한 번에 지워도 한 번의 요청으로 처리해 훨씬 빨라요.",
-        "삭제가 실패한 항공편은 원래 자리와 환승 연결 그대로 자동으로 되돌려 놓아요.",
-        "출발·도착 시각이 바뀌었을 때 '19:35 → 19:35'처럼 같은 시각이 두 번 보이거나 분수가 안 맞던 알림을 고쳐, 이제 '20:30 → 19:35 · 55분 빨라졌어요'처럼 정확하게 알려줘요."
+        "삭제가 실패한 항공편은 원래 자리와 환승 연결 그대로 자동으로 되돌려 놓아요."
       ]
     },
     {
