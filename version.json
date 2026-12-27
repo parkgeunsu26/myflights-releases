@@ -1,24 +1,48 @@
 {
-  "latestVersionCode": 57,
-  "latestVersionName": "1.29.15",
-  "minVersionCode": 57,
+  "latestVersionCode": 60,
+  "latestVersionName": "1.29.18",
+  "minVersionCode": 60,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.15/MY_FLIGHTS_v1.29.15.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.15",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.15",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.18/MY_FLIGHTS_v1.29.18.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.18",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.18",
   "apkReady": true,
-  "sha256": "4a6129fff1c842741a6539081a7928f8331ed4f8384eda7e8dc4b4149af00bff",
-  "sizeBytes": 4742390,
-  "summary": "위젯 글자가 훨씬 시원해지고 투명도도 바로 반영돼요! 속도 칩·환승 상태·이륙 전 타임라인·변경 배너도 싹 다듬었어요.",
+  "sha256": "a2757974fdd2ceb9be6514857598fb247bc244e8b2d3bf357c37cf295761fbfd",
+  "sizeBytes": 4775338,
+  "summary": "편명을 몰라도 출발·도착 공항과 날짜로 찾는 노선으로 찾기 탭이 새로 생겼어요! 시간대별(새벽 포함) 0초 필터와 공동운항 칩 선택까지 바로 써요.",
   "notes": [
-    "홈 화면 위젯 5종 글자 크기를 전체적으로 키워 멀리서도 시각과 편명이 한눈에 잘 보여요.",
-    "이제 위젯을 지웠다 다시 넣지 않아도 투명도를 바꾸면 5종 모두 즉시 반영돼요.",
-    "상세 화면 속도 칩 잘림을 고치고, 환승 카드에도 현재 탑승 상태(탑승중·탑승마감·이륙대기 등)를 같이 띄워줘요.",
-    "이륙 전 타임라인이 도착 단계로 넘어가던 오류와 노란 운항 변경 배너의 오래된 도착 시각 표시를 완전히 바로잡았어요."
+    "편명을 몰라도 출발·도착 공항과 날짜로 찾는 노선으로 찾기 탭을 추가했어요.",
+    "시간대별(새벽 포함) 0초 필터와 공동운항 칩 선택까지 바로 쓸 수 있어요."
   ],
   "history": [
+    {
+      "versionName": "1.29.18",
+      "versionCode": 60,
+      "date": "2026-12-27",
+      "changes": [
+        "편명을 몰라도 출발·도착 공항과 날짜로 찾는 노선으로 찾기 탭을 추가했어요.",
+        "시간대별(새벽 포함) 0초 필터와 공동운항 칩 선택까지 바로 쓸 수 있어요."
+      ]
+    },
+    {
+      "versionName": "1.29.17",
+      "versionCode": 59,
+      "date": "2026-12-27",
+      "changes": [
+        "홈 화면 위젯 5종 글씨를 더 크고 시원하게 키우고 내부 여백을 다듬었어요."
+      ]
+    },
+    {
+      "versionName": "1.29.16",
+      "versionCode": 58,
+      "date": "2026-12-27",
+      "changes": [
+        "비행 중엔 출발·도착을 접어 두고 운항중만 가운데 크게 보여 줘요.",
+        "착륙 후엔 진행 바 대신 터미널·게이트·수하물 수취대를 바로 강조해요."
+      ]
+    },
     {
       "versionName": "1.29.15",
       "versionCode": 57,
