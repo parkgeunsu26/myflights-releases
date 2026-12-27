@@ -1,23 +1,35 @@
 {
-  "latestVersionCode": 55,
-  "latestVersionName": "1.29.13",
-  "minVersionCode": 55,
+  "latestVersionCode": 57,
+  "latestVersionName": "1.29.15",
+  "minVersionCode": 57,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.13/MY_FLIGHTS_v1.29.13.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.13",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.13",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.15/MY_FLIGHTS_v1.29.15.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.15",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.15",
   "apkReady": true,
-  "sha256": "85bd7d065ea7925cef957e1c06023871b15c473fbd189cf28965120877839537",
-  "sizeBytes": 4742334,
-  "summary": "위젯 투명도 변경 시 모양이 깨지던 오류와 배경 반투명 문제를 해결했어요! 지연 편 출발·도착 시각도 정확히 맞췄어요.",
+  "sha256": "4a6129fff1c842741a6539081a7928f8331ed4f8384eda7e8dc4b4149af00bff",
+  "sizeBytes": 4742390,
+  "summary": "위젯 글자가 훨씬 시원해지고 투명도도 바로 반영돼요! 속도 칩·환승 상태·이륙 전 타임라인·변경 배너도 싹 다듬었어요.",
   "notes": [
-    "위젯 투명도를 바꿀 때 5종 위젯이 모두 4×1 가로 모양으로 덮어씌워지던 심각한 오류를 완전히 고쳤어요.",
-    "위젯 투명도 100%에서 진하고 선명한 딥 네이비 배경이 그대로 나오도록 고치고, 4×2 위젯 비행기 아이콘 겹침도 정리했어요.",
-    "지연 출발 편에서 옛 시각이 실제 푸시백으로 오인되거나 도착 시각이 과거 값으로 뜨던 오류를 막아 위젯과 타임라인이 항상 정확해요."
+    "홈 화면 위젯 5종 글자 크기를 전체적으로 키워 멀리서도 시각과 편명이 한눈에 잘 보여요.",
+    "이제 위젯을 지웠다 다시 넣지 않아도 투명도를 바꾸면 5종 모두 즉시 반영돼요.",
+    "상세 화면 속도 칩 잘림을 고치고, 환승 카드에도 현재 탑승 상태(탑승중·탑승마감·이륙대기 등)를 같이 띄워줘요.",
+    "이륙 전 타임라인이 도착 단계로 넘어가던 오류와 노란 운항 변경 배너의 오래된 도착 시각 표시를 완전히 바로잡았어요."
   ],
   "history": [
+    {
+      "versionName": "1.29.15",
+      "versionCode": 57,
+      "date": "2026-12-27",
+      "changes": [
+        "홈 화면 위젯 5종 글자 크기를 전체적으로 키워 멀리서도 시각과 편명이 한눈에 잘 보여요.",
+        "이제 위젯을 지웠다 다시 넣지 않아도 투명도를 바꾸면 5종 모두 즉시 반영돼요.",
+        "상세 화면 속도 칩 잘림을 고치고, 환승 카드에도 현재 탑승 상태(탑승중·탑승마감·이륙대기 등)를 같이 띄워줘요.",
+        "이륙 전 타임라인이 도착 단계로 넘어가던 오류와 노란 운항 변경 배너의 오래된 도착 시각 표시를 완전히 바로잡았어요."
+      ]
+    },
     {
       "versionName": "1.29.13",
       "versionCode": 55,
