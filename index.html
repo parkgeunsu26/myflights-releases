@@ -4,88 +4,197 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef5ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#071224" media="(prefers-color-scheme: dark)">
-<meta name="description" content="MY FLIGHTS 앱 설치 및 업데이트 안내 — 박근수가 직접 깎아 만든 실시간 항공편 추적 앱">
-<title>MY FLIGHTS · 설치 &amp; 업데이트</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f4fb5'/%3E%3Cpath d='M50 36v-5l-18-11V10a3 3 0 0 0-6 0v10L8 31v5l18-5.5V44l-5 3.5V50l8-2 8 2v-2.5L32 44v-13.5L50 36z' fill='%23fff' transform='rotate(45 32 32)'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#eef4ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050a16" media="(prefers-color-scheme: dark)">
+<meta name="description" content="MY FLIGHTS — 실시간 항공편 추적 앱. 지연·게이트·수하물 알림, 환승 여유 계산, 홈 위젯 5종, 오프라인 예측까지. 설치 안내와 베타 신청.">
+<title>MY FLIGHTS · 실시간 항공편 추적</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f7cf5'/%3E%3Cpath d='M50 36v-5l-18-11V10a3 3 0 0 0-6 0v10L8 31v5l18-5.5V44l-5 3.5V50l8-2 8 2v-2.5L32 44v-13.5L50 36z' fill='%23fff' transform='rotate(45 32 32)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+  /* 첫 페인트 전에 저장된 테마(data-theme)와 js 클래스를 먼저 반영해 테마 깜빡임을 막는다. */
+  (function () {
+    try {
+      var t = localStorage.getItem('mf_site_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    document.documentElement.className = (document.documentElement.className + ' js').trim();
+  })();
+</script>
 <style>
+  /* ==================================================================
+     MY FLIGHTS 2026 — 디자인 토큰 (라이트 / 다크 공통)
+     · 은은한 오로라·메쉬 그라데이션 배경 위에 반투명 글래스 카드
+     · 라이트: :root / 다크: prefers-color-scheme(수동 토글 없을 때) 또는 :root[data-theme="dark"]
+  ================================================================== */
   :root {
     color-scheme: light dark;
-    --bg: #f1f6ff;
-    --bg-top: #dbeaff;
-    --bg-bottom: #f8fbff;
-    --surface: #ffffff;
-    --surface-2: #f4f8ff;
-    --surface-3: #eaf2ff;
-    --border: rgba(15, 45, 95, 0.10);
-    --border-strong: rgba(15, 45, 95, 0.16);
-    --text: #0d1c38;
-    --text-2: #3f5275;
-    --text-3: #7688a6;
-    --title: #0b1d3d;
-    --navy: #0b1d3d;
-    --navy-2: #153668;
-    --sky: #2a96ff;
-    --sky-strong: #1574e0;
-    --sky-soft: #e6f2ff;
-    --sky-soft-border: rgba(42, 150, 255, 0.26);
-    --tab-shell: rgba(255, 255, 255, 0.78);
-    --tab-active-bg: linear-gradient(135deg, #17396f 0%, #0b1d3d 100%);
-    --tab-active-fg: #ffffff;
-    --shadow: 0 16px 38px rgba(11, 39, 92, 0.10);
-    --shadow-sm: 0 5px 16px rgba(11, 39, 92, 0.08);
-    --btn-bg: linear-gradient(135deg, #3aa4ff 0%, #1a7ff0 55%, #0f62cf 100%);
-    --btn-shadow: 0 12px 26px rgba(22, 119, 232, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    --btn-off-bg: #e7edf7;
-    --btn-off-fg: #7d8daa;
-    --err-bg: #fff4ec;
-    --err-border: rgba(226, 120, 40, 0.28);
-    --err-fg: #8a4210;
-    --logo-bg: linear-gradient(140deg, #36a3ff 0%, #1257c4 55%, #0b1d3d 100%);
-    --focus: #2a96ff;
+    --bg: #edf3fc;
+    --bg-2: #f9fbff;
+    --text: #0b1933;
+    --text-2: #43567a;
+    --text-3: #7284a2;
+    --title: #071327;
+
+    --glass: rgba(255, 255, 255, 0.66);
+    --glass-2: rgba(255, 255, 255, 0.46);
+    --glass-3: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.86);
+    --line: rgba(15, 45, 95, 0.10);
+    --line-2: rgba(15, 45, 95, 0.17);
+    --field-bg: rgba(255, 255, 255, 0.62);
+    --tab-shell: rgba(255, 255, 255, 0.60);
+
+    --accent: #1f7cf5;
+    --accent-2: #6658f5;
+    --accent-3: #0ea5a0;
+    --accent-soft: rgba(31, 124, 245, 0.12);
+    --accent-line: rgba(31, 124, 245, 0.28);
+    --grad: linear-gradient(135deg, #3aa0ff 0%, #1f7cf5 52%, #1459d6 100%);
+    --grad-text: linear-gradient(120deg, #1f7cf5 0%, #6658f5 55%, #0ea5a0 100%);
+
+    --good: #0f9a63;
+    --warn: #cf7a00;
+    --bad: #d93f52;
+    --err-bg: #fff2ec;
+    --err-border: rgba(220, 110, 40, 0.30);
+    --err-fg: #8a3f0d;
+
+    --shadow: 0 22px 60px rgba(25, 60, 120, 0.12), 0 2px 6px rgba(25, 60, 120, 0.05);
+    --shadow-sm: 0 8px 22px rgba(25, 60, 120, 0.09);
+    --img-shadow: 0 26px 60px rgba(10, 30, 70, 0.28);
+
+    --mesh-1: rgba(58, 160, 255, 0.34);
+    --mesh-2: rgba(124, 92, 255, 0.24);
+    --mesh-3: rgba(20, 190, 175, 0.20);
+    --board-bg: #0b1830;
+    --board-fg: #eaf2ff;
+    --focus: #1f7cf5;
+
+    /* 포트폴리오(기술 명세서) 전용 색 */
+    --pf-gold: #b26a00;
+    --pf-gold-soft: rgba(232, 164, 0, 0.14);
+    --pf-gold-border: rgba(206, 144, 14, 0.36);
+    --pf-green: #0b8f55;
+    --pf-green-soft: rgba(18, 161, 96, 0.12);
+    --pf-violet: #5b4bd6;
+    --pf-violet-soft: rgba(99, 83, 217, 0.12);
+    --pf-line: rgba(15, 45, 95, 0.28);
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #060f1f;
-      --bg-top: #0d2148;
-      --bg-bottom: #071224;
-      --surface: #0e1d38;
-      --surface-2: #122444;
-      --surface-3: #172c52;
-      --border: rgba(120, 170, 255, 0.14);
-      --border-strong: rgba(120, 170, 255, 0.24);
-      --text: #e9f2ff;
-      --text-2: #b3c4df;
-      --text-3: #8197ba;
-      --title: #f4f9ff;
-      --navy: #0b1d3d;
-      --navy-2: #17396f;
-      --sky: #4aa7ff;
-      --sky-strong: #6bb8ff;
-      --sky-soft: rgba(74, 167, 255, 0.14);
-      --sky-soft-border: rgba(74, 167, 255, 0.32);
-      --tab-shell: rgba(16, 32, 62, 0.82);
-      --tab-active-bg: linear-gradient(135deg, #3ea5ff 0%, #2683f2 100%);
-      --tab-active-fg: #04152e;
-      --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
-      --btn-bg: linear-gradient(135deg, #46a9ff 0%, #1f85f3 55%, #1568d6 100%);
-      --btn-shadow: 0 12px 28px rgba(15, 98, 207, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      --btn-off-bg: rgba(255, 255, 255, 0.07);
-      --btn-off-fg: #7e93b5;
+    :root:not([data-theme="light"]) {
+      --bg: #050a16;
+      --bg-2: #081226;
+      --text: #e9f1ff;
+      --text-2: #a9bbd9;
+      --text-3: #7a8eaf;
+      --title: #f4f8ff;
+
+      --glass: rgba(18, 30, 56, 0.58);
+      --glass-2: rgba(22, 36, 66, 0.46);
+      --glass-3: rgba(14, 24, 46, 0.86);
+      --glass-border: rgba(140, 180, 255, 0.16);
+      --line: rgba(130, 170, 255, 0.12);
+      --line-2: rgba(130, 170, 255, 0.22);
+      --field-bg: rgba(8, 16, 34, 0.52);
+      --tab-shell: rgba(16, 28, 54, 0.62);
+
+      --accent: #58a6ff;
+      --accent-2: #a78bfa;
+      --accent-3: #34d3c8;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --accent-line: rgba(88, 166, 255, 0.34);
+      --grad: linear-gradient(135deg, #4aa7ff 0%, #2a86f5 52%, #1a6ae0 100%);
+      --grad-text: linear-gradient(120deg, #6db6ff 0%, #b09cff 55%, #4fe0d4 100%);
+
+      --good: #4fd49a;
+      --warn: #ffc35c;
+      --bad: #ff7d90;
       --err-bg: rgba(226, 120, 40, 0.12);
       --err-border: rgba(240, 150, 80, 0.35);
       --err-fg: #ffc38f;
-      --logo-bg: linear-gradient(140deg, #3ea5ff 0%, #1459c8 55%, #0a1a36 100%);
+
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.36);
+      --img-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+
+      --mesh-1: rgba(45, 120, 255, 0.30);
+      --mesh-2: rgba(120, 80, 255, 0.24);
+      --mesh-3: rgba(20, 190, 175, 0.16);
+      --board-bg: #0a162b;
+      --board-fg: #eaf2ff;
       --focus: #5bb0ff;
+
+      --pf-gold: #ffcb52;
+      --pf-gold-soft: rgba(255, 203, 82, 0.14);
+      --pf-gold-border: rgba(255, 203, 82, 0.38);
+      --pf-green: #55dba0;
+      --pf-green-soft: rgba(85, 219, 160, 0.13);
+      --pf-violet: #aca2ff;
+      --pf-violet-soft: rgba(172, 162, 255, 0.14);
+      --pf-line: rgba(120, 170, 255, 0.44);
     }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #050a16;
+    --bg-2: #081226;
+    --text: #e9f1ff;
+    --text-2: #a9bbd9;
+    --text-3: #7a8eaf;
+    --title: #f4f8ff;
+
+    --glass: rgba(18, 30, 56, 0.58);
+    --glass-2: rgba(22, 36, 66, 0.46);
+    --glass-3: rgba(14, 24, 46, 0.86);
+    --glass-border: rgba(140, 180, 255, 0.16);
+    --line: rgba(130, 170, 255, 0.12);
+    --line-2: rgba(130, 170, 255, 0.22);
+    --field-bg: rgba(8, 16, 34, 0.52);
+    --tab-shell: rgba(16, 28, 54, 0.62);
+
+    --accent: #58a6ff;
+    --accent-2: #a78bfa;
+    --accent-3: #34d3c8;
+    --accent-soft: rgba(88, 166, 255, 0.14);
+    --accent-line: rgba(88, 166, 255, 0.34);
+    --grad: linear-gradient(135deg, #4aa7ff 0%, #2a86f5 52%, #1a6ae0 100%);
+    --grad-text: linear-gradient(120deg, #6db6ff 0%, #b09cff 55%, #4fe0d4 100%);
+
+    --good: #4fd49a;
+    --warn: #ffc35c;
+    --bad: #ff7d90;
+    --err-bg: rgba(226, 120, 40, 0.12);
+    --err-border: rgba(240, 150, 80, 0.35);
+    --err-fg: #ffc38f;
+
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.36);
+    --img-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+
+    --mesh-1: rgba(45, 120, 255, 0.30);
+    --mesh-2: rgba(120, 80, 255, 0.24);
+    --mesh-3: rgba(20, 190, 175, 0.16);
+    --board-bg: #0a162b;
+    --board-fg: #eaf2ff;
+    --focus: #5bb0ff;
+
+    --pf-gold: #ffcb52;
+    --pf-gold-soft: rgba(255, 203, 82, 0.14);
+    --pf-gold-border: rgba(255, 203, 82, 0.38);
+    --pf-green: #55dba0;
+    --pf-green-soft: rgba(85, 219, 160, 0.13);
+    --pf-violet: #aca2ff;
+    --pf-violet-soft: rgba(172, 162, 255, 0.14);
+    --pf-line: rgba(120, 170, 255, 0.44);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
     min-height: 100vh;
@@ -94,99 +203,135 @@
     font-size: 16px;
     line-height: 1.5;
     color: var(--text);
-    background:
-      radial-gradient(820px 460px at 50% -160px, var(--bg-top), transparent 72%),
-      linear-gradient(180deg, var(--bg-bottom) 0%, var(--bg) 46%);
+    background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 58%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     word-break: keep-all;
+    overflow-x: hidden;
   }
   a { color: inherit; }
   button { font: inherit; }
+  ::selection { background: var(--accent-soft); }
+
+  /* ---------- 오로라·메쉬 배경 ---------- */
+  .mesh { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .mesh .blob { position: absolute; border-radius: 50%; will-change: transform; animation: drift 26s ease-in-out infinite alternate; }
+  .mesh .b1 { width: 60vmax; height: 60vmax; left: -16vmax; top: -22vmax; background: radial-gradient(circle at 34% 34%, var(--mesh-1), transparent 68%); }
+  .mesh .b2 { width: 52vmax; height: 52vmax; right: -18vmax; top: 4vmax; background: radial-gradient(circle at 58% 42%, var(--mesh-2), transparent 68%); animation-duration: 32s; animation-direction: alternate-reverse; }
+  .mesh .b3 { width: 56vmax; height: 56vmax; left: 16vmax; bottom: -26vmax; background: radial-gradient(circle at 50% 50%, var(--mesh-3), transparent 68%); animation-duration: 38s; }
+  @keyframes drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(3vmax, 2vmax, 0) scale(1.06); }
+    100% { transform: translate3d(-2vmax, 3vmax, 0) scale(0.97); }
+  }
+  /* 은은한 상단 하이라이트 */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(900px 420px at 50% -160px, var(--glass-border), transparent 70%);
+    opacity: 0.35;
+  }
 
   .wrap {
-    width: min(100% - 32px, 560px);
+    width: min(100% - 28px, 1120px);
     margin: 0 auto;
-    padding: 26px 0 calc(44px + env(safe-area-inset-bottom));
+    padding: 20px 0 calc(46px + env(safe-area-inset-bottom));
   }
 
-  /* ---------- hero ---------- */
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 6px 0 22px;
-    text-align: center;
-  }
-  .brand { display: flex; align-items: center; gap: 13px; }
+  /* ---------- 헤더 ---------- */
+  .hero { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px 2px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .logo {
-    width: 54px; height: 54px;
-    border-radius: 17px;
+    width: 46px; height: 46px;
+    border-radius: 15px;
     display: grid; place-items: center;
-    background: var(--logo-bg);
+    background: var(--grad);
     color: #fff;
-    box-shadow: 0 12px 26px rgba(20, 95, 210, 0.34);
+    box-shadow: 0 12px 26px rgba(20, 95, 210, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     flex: 0 0 auto;
   }
-  .logo svg { width: 30px; height: 30px; transform: rotate(45deg); }
-  .brand-text { text-align: left; }
-  .eyebrow {
-    margin: 0;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
-    color: var(--sky-strong);
-  }
-  h1 {
-    margin: 1px 0 0;
-    font-size: 27px; font-weight: 800; letter-spacing: 0.06em; line-height: 1.1;
-    color: var(--title);
-  }
-  .hero-sub {
-    margin: 0;
-    font-size: 14px; font-weight: 500;
-    color: var(--text-2);
-  }
+  .logo svg { width: 26px; height: 26px; transform: rotate(45deg); }
+  .brand-text { text-align: left; min-width: 0; }
+  .eyebrow { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); }
+  h1 { margin: 2px 0 0; font-size: clamp(21px, 4vw, 25px); font-weight: 900; letter-spacing: 0.08em; line-height: 1.05; color: var(--title); }
+  .hero-sub { margin: 7px 2px 0; font-size: 13px; font-weight: 600; color: var(--text-3); }
 
-  /* ---------- tabs ---------- */
-  .tabs {
-    position: sticky; top: 10px; z-index: 20;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-    padding: 5px;
-    border-radius: 18px;
-    background: var(--tab-shell);
-    border: 1px solid var(--border);
-    -webkit-backdrop-filter: blur(16px) saturate(1.3);
-    backdrop-filter: blur(16px) saturate(1.3);
+  .theme-btn {
+    flex: 0 0 auto;
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-2);
+    color: var(--title);
     box-shadow: var(--shadow-sm);
-    margin-bottom: 16px;
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-btn:hover { background: var(--glass); }
+  .theme-btn:active { transform: scale(0.94); }
+  .theme-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .theme-btn svg { width: 20px; height: 20px; }
+  .theme-btn .i-sun { display: none; }
+  .theme-btn .i-moon { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; }
+    :root:not([data-theme="light"]) .theme-btn .i-moon { display: none; }
+  }
+  :root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+  :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+  :root[data-theme="light"] .theme-btn .i-sun { display: none; }
+  :root[data-theme="light"] .theme-btn .i-moon { display: block; }
+
+  /* ---------- 글래스 세그먼트 탭 4개 ---------- */
+  .tabs {
+    position: sticky; top: 10px; z-index: 30;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+    padding: 5px;
+    border-radius: 20px;
+    background: var(--tab-shell);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+    box-shadow: var(--shadow-sm);
+    margin: 16px 0 18px;
   }
   .tab {
     appearance: none; border: 0; background: transparent;
-    padding: 12px 8px;
-    border-radius: 13px;
-    font-size: 15px; font-weight: 700; line-height: 1.2;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 11px 3px;
+    border-radius: 15px;
+    font-size: clamp(10.5px, 2.9vw, 13.5px); font-weight: 800; letter-spacing: -0.01em;
     color: var(--text-2);
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
     -webkit-tap-highlight-color: transparent;
   }
   .tab:hover { color: var(--text); }
   .tab[aria-selected="true"] {
-    color: var(--tab-active-fg);
-    background: var(--tab-active-bg);
-    box-shadow: 0 7px 16px rgba(11, 29, 61, 0.26);
+    color: #fff;
+    background: var(--grad);
+    box-shadow: 0 8px 18px rgba(21, 100, 230, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
   .tab:active { transform: scale(0.985); }
-  .tab:focus-visible, .link-btn:focus-visible, .btn:focus-visible, .retry-btn:focus-visible {
-    outline: 3px solid var(--focus); outline-offset: 2px;
+  .tab[data-tab="beta"]::after {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-3); box-shadow: 0 0 0 3px rgba(20, 190, 175, 0.18);
+    flex: 0 0 auto;
   }
+  .tab[data-tab="beta"][aria-selected="true"]::after { background: #8ff3e8; box-shadow: none; }
+  .tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-  /* ---------- error banner ---------- */
+  /* ---------- 오류 배너 ---------- */
   .error-banner {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     padding: 12px 14px;
-    border-radius: 14px;
+    border-radius: 16px;
     background: var(--err-bg);
     border: 1px solid var(--err-border);
     color: var(--err-fg);
@@ -207,74 +352,58 @@
   }
   .retry-btn:disabled { opacity: 0.5; cursor: default; }
 
-  /* ---------- panels & cards ---------- */
+  /* ---------- 패널 공통 ---------- */
   .panel[hidden] { display: none; }
-  .panel { animation: rise 0.26s ease both; }
+  .panel { animation: rise 0.28s ease both; }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
+  .panel-narrow { max-width: 780px; margin-left: auto; margin-right: auto; }
+
+  /* ---------- 글래스 카드 ---------- */
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 22px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
     box-shadow: var(--shadow);
-    padding: 20px;
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    backdrop-filter: blur(20px) saturate(1.5);
+    padding: 22px;
     margin-bottom: 14px;
   }
   .section-title {
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px;
     margin: 0 0 14px;
-    font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
+    font-size: 16px; font-weight: 850; letter-spacing: -0.01em;
     color: var(--title);
   }
+  .section-title small { font-size: 12.5px; font-weight: 600; color: var(--text-3); }
   .section-title::before {
     content: "";
+    align-self: center;
     width: 4px; height: 15px;
     border-radius: 4px;
-    background: linear-gradient(180deg, #4aa7ff, #1574e0);
+    background: var(--grad);
     flex: 0 0 auto;
   }
 
-  /* ---------- intro (install) ---------- */
-  .intro-card { display: flex; align-items: center; gap: 14px; }
-  .intro-mark {
-    flex: 0 0 auto;
-    width: 46px; height: 46px;
-    border-radius: 14px;
-    display: grid; place-items: center;
-    background: var(--sky-soft);
-    color: var(--sky-strong);
-  }
-  .intro-mark svg { width: 24px; height: 24px; }
-  .intro-title {
-    margin: 0;
-    font-size: 15.5px; font-weight: 800; line-height: 1.45;
-    color: var(--title);
-  }
-  .intro-sub {
-    margin: 5px 0 0;
-    font-size: 13px; line-height: 1.5;
-    color: var(--text-3);
-  }
-
-  /* ---------- download block ---------- */
-  .download-block { text-align: center; }
+  /* ---------- 공통 버튼 ---------- */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     width: 100%;
     min-height: 58px;
     padding: 15px 18px;
     border: 0;
-    border-radius: 16px;
+    border-radius: 17px;
     font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.12s ease, filter 0.18s ease, box-shadow 0.2s ease;
+    transition: transform 0.12s ease, filter 0.18s ease, box-shadow 0.2s ease, background 0.18s ease;
     -webkit-tap-highlight-color: transparent;
   }
   .btn svg { width: 21px; height: 21px; flex: 0 0 auto; }
-  /* 버튼 2단 문구: 1줄 "APK 다운로드" + 2줄 "v1.29.8 · 4.52 MB" (둘 다 줄바꿈 금지) */
+  /* 버튼 2단 문구: 1줄 "APK 다운로드" + 2줄 "v1.29.13 · 4.52 MB" (둘 다 줄바꿈 금지) */
   .btn-text {
     display: inline-flex; flex-direction: column; align-items: center;
     gap: 2px;
@@ -293,25 +422,39 @@
   .btn-sub[hidden] { display: none; }
   .btn-primary {
     color: #fff;
-    background: var(--btn-bg);
-    box-shadow: var(--btn-shadow);
+    background: var(--grad);
+    box-shadow: 0 12px 26px rgba(22, 119, 232, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.26);
   }
   .btn-primary:hover { filter: brightness(1.05); }
   .btn-primary:active { transform: translateY(1px) scale(0.995); }
   .btn-primary:disabled,
   .btn-primary[disabled] {
-    background: var(--btn-off-bg);
-    color: var(--btn-off-fg);
+    background: var(--glass-2);
+    color: var(--text-3);
     box-shadow: none;
     cursor: not-allowed;
     filter: none;
     transform: none;
+    border: 1px solid var(--line);
   }
+  .btn-ghost {
+    color: var(--title);
+    background: var(--glass-2);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .btn-ghost:hover { background: var(--glass); }
+  .btn-ghost:active { transform: translateY(1px) scale(0.995); }
   .btn[hidden] { display: none; }
+  .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .btn-ghost svg { width: 18px; height: 18px; }
   .download-note {
     margin: 11px 4px 0;
     font-size: 13px; line-height: 1.5;
     color: var(--text-3);
+    text-align: center;
   }
   .download-note[hidden] { display: none; }
   .version-chip {
@@ -319,42 +462,448 @@
     margin: 12px 0 0;
     padding: 4px 11px;
     border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    background: var(--glass-2);
+    border: 1px solid var(--line);
     font-size: 12.5px; font-weight: 700;
     color: var(--text-2);
     font-variant-numeric: tabular-nums;
   }
   .version-chip[hidden] { display: none; }
 
-  /* ---------- notice box ---------- */
+  /* ==================================================================
+     소개(about) — 히어로 + 벤토 그리드
+  ================================================================== */
+  /* 라이트/다크 스크린샷 자동 전환 — 시스템 설정과 수동 토글(data-theme)을 모두 따라간다 */
+  .shot-img { display: block; width: 100%; height: auto; }
+  .shot-light { display: block; }
+  .shot-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .shot-light { display: none; }
+    :root:not([data-theme="light"]) .shot-dark { display: block; }
+  }
+  :root[data-theme="dark"] .shot-light { display: none; }
+  :root[data-theme="dark"] .shot-dark { display: block; }
+  :root[data-theme="light"] .shot-light { display: block; }
+  :root[data-theme="light"] .shot-dark { display: none; }
+
+  /* 히어로: 왼쪽 카피 + 오른쪽 실제 기기 스크린샷 폰 */
+  .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 26px;
+    align-items: center;
+    padding: 22px 6px 24px;
+  }
+  .about-hero-copy { min-width: 0; }
+  .about-hero-stage { position: relative; display: flex; justify-content: center; align-items: center; padding: 6px 0; min-width: 0; }
+  .hero-phone {
+    position: relative;
+    width: min(268px, 68vw);
+    padding: 9px;
+    border-radius: 44px;
+    background: linear-gradient(155deg, #2a3a5c 0%, #0a1426 44%, #1a2946 100%);
+    box-shadow: 0 36px 74px rgba(8, 25, 60, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .hero-phone .shot-img { border-radius: 35px; aspect-ratio: 720 / 1560; object-fit: cover; object-position: top center; background: #0a162b; }
+  .float-chip {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em;
+    color: var(--title);
+    background: var(--glass-3);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    white-space: nowrap;
+    animation: floaty 5.5s ease-in-out infinite alternate;
+  }
+  .float-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px rgba(17, 163, 106, 0.18); flex: 0 0 auto; }
+  .chip-1 { top: 9%; left: -2%; }
+  .chip-2 { bottom: 19%; right: -3%; animation-duration: 6.5s; animation-direction: alternate-reverse; }
+  .chip-3 { bottom: 2%; left: 0; animation-duration: 7.5s; }
+  @keyframes floaty { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+  @media (max-width: 1120px) {
+    .chip-1 { left: 0; }
+    .chip-2 { right: 0; }
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--glass-2);
+    border: 1px solid var(--glass-border);
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.10em;
+    color: var(--text-2);
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 0 4px rgba(20, 190, 175, 0.18); }
+  .about-headline {
+    margin: 16px 0 0;
+    font-size: clamp(29px, 5.4vw, 54px);
+    font-weight: 900;
+    letter-spacing: -0.038em;
+    line-height: 1.16;
+    color: var(--title);
+    word-break: keep-all;
+  }
+  .grad-text {
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .about-lead {
+    max-width: 640px;
+    margin: 16px 0 0;
+    font-size: clamp(14px, 1.8vw, 17px);
+    line-height: 1.65;
+    font-weight: 500;
+    color: var(--text-2);
+  }
+  .about-cta { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-top: 22px; }
+  .about-cta .btn { width: auto; flex: 0 1 auto; min-width: 220px; padding-left: 24px; padding-right: 24px; }
+  .about-meta { margin: 14px 0 0; font-size: 12.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+    text-align: left;
+  }
+  .tile {
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; gap: 12px;
+    min-height: 190px;
+    padding: 20px;
+    border-radius: 26px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    backdrop-filter: blur(20px) saturate(1.5);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .tile::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 95% at 100% 0%, var(--tile-glow, transparent), transparent 62%);
+    pointer-events: none;
+  }
+  .tile > * { position: relative; }
+  @media (hover: hover) {
+    .tile:hover { transform: translateY(-3px); box-shadow: 0 30px 70px rgba(25, 60, 130, 0.18); }
+  }
+  .tile-tracking { grid-column: span 7; grid-row: span 2; --tile-glow: rgba(58, 160, 255, 0.22); }
+  .tile-transfer { grid-column: span 5; --tile-glow: rgba(124, 92, 255, 0.18); }
+  .tile-widgets  { grid-column: span 5; --tile-glow: rgba(58, 160, 255, 0.15); }
+  .tile-offline  { grid-column: span 4; --tile-glow: rgba(20, 190, 175, 0.18); }
+  .tile-board    { grid-column: span 4; --tile-glow: rgba(245, 159, 11, 0.16); }
+  .tile-light    { grid-column: span 4; --tile-glow: rgba(17, 163, 106, 0.16); }
+
+  .tile-head { display: flex; flex-direction: column; gap: 8px; }
+  .tile-ico {
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 17px; line-height: 1;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
+  }
+  .tile-ico svg { width: 19px; height: 19px; }
+  .ico-violet { background: rgba(124, 92, 255, 0.14); color: var(--accent-2); border-color: rgba(124, 92, 255, 0.30); }
+  .ico-teal { background: rgba(20, 190, 175, 0.14); color: var(--accent-3); border-color: rgba(20, 190, 175, 0.32); }
+  .ico-amber { background: rgba(245, 159, 11, 0.15); color: var(--warn); border-color: rgba(245, 159, 11, 0.32); }
+  .ico-green { background: rgba(17, 163, 106, 0.14); color: var(--good); border-color: rgba(17, 163, 106, 0.30); }
+  .tile-title { margin: 0; font-size: clamp(17px, 1.9vw, 21px); font-weight: 850; letter-spacing: -0.022em; line-height: 1.3; color: var(--title); }
+  .tile-desc { margin: 0; font-size: 13.5px; line-height: 1.62; color: var(--text-2); }
+
+  /* --- 타일 1: 실제 스크린샷(지도·14단계) 폰 프레임 + 포인트 --- */
+  .tracking-body {
+    display: grid;
+    grid-template-columns: minmax(0, 196px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    flex: 1;
+  }
+  .tile-phone { margin: 0; min-width: 0; }
+  .tile-phone-screen {
+    border-radius: 28px;
+    padding: 5px;
+    background: linear-gradient(155deg, #2a3a5c 0%, #0a1426 44%, #1a2946 100%);
+    box-shadow: 0 20px 44px rgba(4, 18, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+  .tile-phone-screen .shot-img { border-radius: 23px; aspect-ratio: 720 / 1560; object-fit: cover; object-position: top center; background: #0a162b; }
+  .tile-tag {
+    position: absolute; top: 2px; right: 2px;
+    font-size: 9px; font-weight: 800; letter-spacing: 0.14em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--glass-3);
+    border: 1px solid var(--line);
+    color: var(--text-3);
+  }
+  .tracking-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; min-width: 0; }
+  .tracking-points li { padding: 10px 12px; border-radius: 14px; background: var(--glass-2); border: 1px solid var(--line); }
+  .tracking-points b { display: block; font-size: 13.5px; font-weight: 850; letter-spacing: -0.01em; color: var(--title); }
+  .tracking-points span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--text-3); }
+
+  /* --- 타일 2: 환승 여유 게이지 --- */
+  .meter-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .meter-seg {
+    text-align: center;
+    font-size: 11.5px; font-weight: 800;
+    padding: 9px 2px;
+    border-radius: 11px;
+    background: var(--glass-2);
+    border: 1px solid var(--line);
+    color: var(--text-3);
+    white-space: nowrap;
+  }
+  .seg-good { color: var(--good); }
+  .seg-ok { color: var(--accent); }
+  .seg-tight { color: var(--warn); }
+  .seg-risk { color: var(--bad); }
+  .meter-seg.is-on {
+    background: linear-gradient(135deg, #ffb020, #f08c00);
+    border-color: transparent;
+    color: #241400;
+    box-shadow: 0 8px 16px rgba(240, 140, 0, 0.30);
+  }
+  .meter-example { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--text-2); }
+  .meter-example b { color: var(--warn); font-weight: 800; }
+
+  /* --- 타일 3: 위젯 5종 --- */
+  .widgets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 46px 56px 42px;
+    gap: 8px;
+  }
+  .wd {
+    border-radius: 13px;
+    padding: 8px 10px;
+    background: var(--board-bg);
+    color: var(--board-fg);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 8px 18px rgba(4, 18, 42, 0.22);
+    display: flex; flex-direction: column; justify-content: center;
+    overflow: hidden;
+  }
+  .wd b { font-size: 11.5px; font-weight: 850; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wd span { font-size: 8.5px; font-weight: 700; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wd-42 { grid-column: 1 / span 4; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  .wd-42 b { font-size: 13px; }
+  .wd-42 .wd-bar { flex: 1 1 auto; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+  .wd-42 .wd-bar em { display: block; height: 100%; width: 62%; border-radius: 99px; background: var(--grad); }
+  .wd-22 { grid-column: 1 / span 2; }
+  .wd-22 b { font-size: 13px; }
+  .wd-22 span { font-size: 9.5px; font-variant-numeric: tabular-nums; }
+  .wd-21 { grid-column: 3 / span 1; }
+  .wd-12 { grid-column: 4 / span 1; grid-row: 2 / span 2; align-items: center; text-align: center; }
+  .wd-12 b { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .wd-41 { grid-column: 1 / span 3; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+
+  /* --- 타일 4: 오프라인 예측 --- */
+  .offline-visual { display: grid; gap: 10px; margin-top: auto; }
+  .off-chip {
+    justify-self: start;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px; font-weight: 800;
+    background: rgba(20, 190, 175, 0.14);
+    border: 1px solid rgba(20, 190, 175, 0.32);
+    color: var(--accent-3);
+  }
+  .off-chip::before { content: "✈"; }
+  .off-bar { height: 7px; border-radius: 99px; background: var(--glass-2); border: 1px solid var(--line); overflow: hidden; }
+  .off-bar i { display: block; height: 100%; width: 72%; border-radius: 99px; background: linear-gradient(90deg, var(--accent-3), var(--accent)); animation: pulsebar 2.6s ease-in-out infinite alternate; }
+  @keyframes pulsebar { from { width: 64%; } to { width: 78%; } }
+  .off-cap { font-size: 12px; font-weight: 700; color: var(--text-3); }
+
+  /* --- 타일 5: 공항 전광판 --- */
+  .flap { display: grid; gap: 6px; margin-top: auto; }
+  .flap-row {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: var(--board-bg);
+    background-image: linear-gradient(transparent 49%, rgba(0, 0, 0, 0.28) 50%, transparent 51%);
+    color: var(--board-fg);
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .flap-row b { font-weight: 800; white-space: nowrap; }
+  .flap-row b:last-child { color: #ffd27a; }
+  .flap-row b.is-delay { color: #ffb3bd; }
+
+  /* --- 타일 6: 초경량 --- */
+  .big-num { margin: 2px 0 0; font-size: clamp(40px, 5.2vw, 54px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; color: var(--title); font-variant-numeric: tabular-nums; }
+  .big-num small { margin-left: 4px; font-size: 0.34em; font-weight: 800; letter-spacing: 0; color: var(--text-3); }
+  .tile-foot { margin: auto 0 0; font-size: 12px; color: var(--text-3); }
+
+  /* --- 소개 하단 CTA --- */
+  .about-end {
+    margin-top: 16px;
+    padding: 26px 18px;
+    border-radius: 26px;
+    text-align: center;
+    background: var(--glass-2);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .about-end p { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--title); }
+  .about-end .about-cta { margin-top: 0; justify-content: center; }
+  .about-fb-note { margin: 16px 0 0 !important; font-size: 13px !important; font-weight: 600 !important; line-height: 1.6; color: var(--text-3) !important; }
+  .about-fb-note b { color: var(--accent); font-weight: 800; }
+
+  /* --- 실제 앱 화면 갤러리 (라이트/다크 자동 전환) --- */
+  .shots {
+    margin-top: 16px;
+    padding: 24px 18px 20px;
+    border-radius: 28px;
+    background: var(--glass-2);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+  .shots-head { text-align: center; margin-bottom: 18px; }
+  .shots-title { margin: 12px 0 0; font-size: clamp(20px, 2.8vw, 26px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; color: var(--title); }
+  .shots-sub { margin: 8px auto 0; max-width: 520px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
+  .shots-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .shot-card { margin: 0; min-width: 0; }
+  .shot-frame {
+    position: relative;
+    border-radius: 26px;
+    padding: 6px;
+    background: linear-gradient(155deg, #2a3a5c 0%, #0a1426 44%, #1a2946 100%);
+    box-shadow: 0 18px 40px rgba(6, 20, 50, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .shot-frame .shot-img { height: 500px; object-fit: cover; object-position: top center; border-radius: 20px; background: #0a162b; }
+  .shot-card figcaption { padding: 12px 4px 0; text-align: center; }
+  .shot-card b { display: block; font-size: 14px; font-weight: 850; letter-spacing: -0.01em; color: var(--title); }
+  .shot-card span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.5; color: var(--text-3); }
+
+  /* --- 베타 → 정식 버전 로드맵 --- */
+  .roadmap {
+    margin-top: 16px;
+    padding: 26px 18px 22px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    backdrop-filter: blur(20px) saturate(1.5);
+  }
+  .roadmap-head { text-align: center; }
+  .roadmap-title { margin: 14px 0 0; font-size: clamp(22px, 3.2vw, 32px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; color: var(--title); }
+  .roadmap-callout {
+    position: relative;
+    max-width: 760px;
+    margin: 16px auto 0;
+    padding: 15px 18px 15px 22px;
+    border-radius: 18px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    font-size: 15px; font-weight: 600; line-height: 1.65;
+    color: var(--text);
+    text-align: left;
+  }
+  .roadmap-callout::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 4px; border-radius: 4px; background: var(--grad); }
+  .roadmap-callout b { color: var(--accent); font-weight: 850; }
+  .roadmap-rule { max-width: 760px; margin: 12px auto 0; font-size: 12.5px; line-height: 1.65; color: var(--text-3); text-align: center; }
+  .roadmap-rule b { color: var(--text-2); font-weight: 800; }
+  .roadmap-rule .inline-btn { margin-left: 4px; }
+  .roadmap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .rm-card {
+    padding: 18px 16px;
+    border-radius: 20px;
+    background: var(--glass-2);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease;
+  }
+  @media (hover: hover) { .rm-card:hover { transform: translateY(-2px); } }
+  .rm-ico {
+    display: inline-grid; place-items: center;
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    font-size: 18px; line-height: 1;
+    background: var(--accent-soft); color: var(--accent);
+    border: 1px solid var(--accent-line);
+  }
+  .rm-card.is-violet .rm-ico { background: rgba(124, 92, 255, 0.14); color: var(--accent-2); border-color: rgba(124, 92, 255, 0.30); }
+  .rm-card.is-teal .rm-ico { background: rgba(20, 190, 175, 0.14); color: var(--accent-3); border-color: rgba(20, 190, 175, 0.32); }
+  .rm-card.is-amber .rm-ico { background: rgba(245, 159, 11, 0.15); color: var(--warn); border-color: rgba(245, 159, 11, 0.32); }
+  .rm-card.is-green .rm-ico { background: rgba(17, 163, 106, 0.14); color: var(--good); border-color: rgba(17, 163, 106, 0.30); }
+  .rm-card h4 { margin: 12px 0 0; font-size: 15px; font-weight: 850; letter-spacing: -0.015em; line-height: 1.4; color: var(--title); }
+  .rm-card p { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: var(--text-2); }
+  .rm-card p b { color: var(--title); font-weight: 800; }
+
+  /* 본문 속 인라인 버튼 (피드백 탭으로 이동 등) */
+  .inline-btn {
+    appearance: none; border: 1px solid var(--accent-line); background: var(--accent-soft);
+    color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .inline-btn:hover { filter: brightness(1.05); }
+  .inline-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* ==================================================================
+     처음 설치하기(install)
+  ================================================================== */
+  .intro-card { display: flex; align-items: center; gap: 14px; }
+  .intro-mark {
+    flex: 0 0 auto;
+    width: 48px; height: 48px;
+    border-radius: 15px;
+    display: grid; place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
+  }
+  .intro-mark svg { width: 24px; height: 24px; }
+  .intro-title { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.45; color: var(--title); }
+  .intro-sub { margin: 5px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-3); }
+  .download-block { text-align: center; }
+
+  /* 안내 박스 */
   .notice {
     display: flex; align-items: flex-start; gap: 10px;
     margin-top: 18px;
     padding: 14px 15px;
     border-radius: 16px;
-    background: var(--sky-soft);
-    border: 1px solid var(--sky-soft-border);
-    font-size: 14.5px; font-weight: 700; line-height: 1.55;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    font-size: 14px; font-weight: 700; line-height: 1.55;
     color: var(--text);
   }
-  .notice svg { flex: 0 0 auto; width: 21px; height: 21px; margin-top: 1px; color: var(--sky-strong); }
-  .notice b { color: var(--sky-strong); font-weight: 800; }
+  .notice svg { flex: 0 0 auto; width: 21px; height: 21px; margin-top: 1px; color: var(--accent); }
+  .notice b { color: var(--accent); font-weight: 800; }
 
-  /* ---------- steps ---------- */
+  /* 설치 순서 */
   .steps { list-style: none; margin: 0; padding: 0; }
-  .step {
-    position: relative;
-    display: grid; grid-template-columns: 34px 1fr; gap: 12px;
-    padding-bottom: 18px;
-  }
+  .step { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding-bottom: 18px; }
   .step:last-child { padding-bottom: 0; }
   .step:not(:last-child)::after {
     content: "";
     position: absolute; left: 16px; top: 36px; bottom: 4px;
-    width: 2px;
-    border-radius: 2px;
-    background: var(--border-strong);
+    width: 2px; border-radius: 2px;
+    background: var(--line-2);
   }
   .step-num {
     width: 34px; height: 34px;
@@ -362,353 +911,384 @@
     display: grid; place-items: center;
     font-size: 14.5px; font-weight: 800;
     color: #fff;
-    background: linear-gradient(140deg, #42a6ff, #1574e0);
-    box-shadow: 0 5px 12px rgba(21, 116, 224, 0.32);
+    background: var(--grad);
+    box-shadow: 0 5px 12px rgba(21, 116, 224, 0.30);
     position: relative; z-index: 1;
   }
-  .step-title {
-    margin: 4px 0 0;
-    font-size: 15px; font-weight: 800; line-height: 1.45;
-    color: var(--title);
-  }
-  .step-desc {
-    margin: 4px 0 0;
-    font-size: 13.5px; line-height: 1.55;
-    color: var(--text-2);
-  }
+  .step-title { margin: 4px 0 0; font-size: 15px; font-weight: 800; line-height: 1.45; color: var(--title); }
+  .step-desc { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
   .inline-chip {
     display: inline;
     padding: 1px 6px;
     border-radius: 6px;
-    background: var(--surface-3);
-    border: 1px solid var(--border);
+    background: var(--glass-2);
+    border: 1px solid var(--line);
     font-family: inherit;
     font-size: 0.94em; font-weight: 700;
     color: var(--title);
     white-space: nowrap;
   }
 
-  /* ---------- latest (update) ---------- */
-  .latest-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    margin-bottom: 12px;
-  }
+  /* ==================================================================
+     업데이트(update)
+  ================================================================== */
+  .latest-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
   .badge-latest {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
     color: #fff;
-    background: linear-gradient(135deg, #37a3ff, #1b7ff0);
-    box-shadow: 0 4px 10px rgba(27, 127, 240, 0.32);
+    background: var(--grad);
+    box-shadow: 0 4px 10px rgba(27, 127, 240, 0.30);
   }
-  .latest-date {
-    font-size: 13px; font-weight: 600;
-    color: var(--text-3);
-    font-variant-numeric: tabular-nums;
-  }
+  .latest-date { font-size: 13px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
   .latest-title-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 10px; }
-  .latest-version {
-    margin: 0;
-    font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
-    color: var(--title);
-    font-variant-numeric: tabular-nums;
-  }
-  .latest-code {
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--sky-soft);
-    font-size: 12.5px; font-weight: 700;
-    color: var(--sky-strong);
-    font-variant-numeric: tabular-nums;
-  }
+  .latest-version { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--title); font-variant-numeric: tabular-nums; }
+  .latest-code { padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); font-size: 12.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
   .latest-code[hidden] { display: none; }
-  .latest-summary {
-    margin: 10px 0 16px;
-    font-size: 16px; font-weight: 700; line-height: 1.5;
-    color: var(--text);
-  }
+  .latest-summary { margin: 10px 0 16px; font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--text); }
 
-  /* ---------- notes list ---------- */
-  .notes {
-    list-style: none;
-    display: grid; gap: 9px;
-    margin: 0 0 18px;
-    padding: 0;
-  }
+  .notes { list-style: none; display: grid; gap: 9px; margin: 0 0 18px; padding: 0; }
   .notes[hidden] { display: none; }
-  .notes li {
-    position: relative;
-    padding-left: 18px;
-    font-size: 14.5px; line-height: 1.6;
-    color: var(--text-2);
-  }
-  .notes li::before {
-    content: "";
-    position: absolute; left: 2px; top: 0.64em;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--sky);
-  }
+  .notes li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
+  .notes li::before { content: ""; position: absolute; left: 2px; top: 0.64em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   .notes-tight { margin: 0; gap: 7px; }
   .notes-tight li { font-size: 13.5px; }
 
-  /* ---------- history accordion ---------- */
   .history-list { display: grid; gap: 10px; }
   .history-list:empty { display: none; }
-  .history-item {
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    background: var(--surface-2);
-    overflow: hidden;
-  }
-  .history-item summary {
-    list-style: none;
-    display: flex; align-items: center; gap: 8px;
-    padding: 13px 14px;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
+  .history-item { border: 1px solid var(--line); border-radius: 15px; background: var(--glass-2); overflow: hidden; }
+  .history-item summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 13px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .history-item summary::-webkit-details-marker { display: none; }
   .history-item summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 15px; }
-  .h-ver {
-    font-size: 15px; font-weight: 800;
-    color: var(--title);
-    font-variant-numeric: tabular-nums;
-  }
-  .h-code {
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--sky-soft);
-    font-size: 11.5px; font-weight: 700;
-    color: var(--sky-strong);
-    font-variant-numeric: tabular-nums;
-  }
-  .h-date {
-    margin-left: auto;
-    font-size: 12.5px; font-weight: 600;
-    color: var(--text-3);
-    font-variant-numeric: tabular-nums;
-  }
-  .h-chevron {
-    flex: 0 0 auto;
-    width: 19px; height: 19px;
-    color: var(--text-3);
-    transition: transform 0.2s ease;
-  }
+  .h-ver { font-size: 15px; font-weight: 800; color: var(--title); font-variant-numeric: tabular-nums; }
+  .h-code { padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); font-size: 11.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .h-date { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .h-chevron { flex: 0 0 auto; width: 19px; height: 19px; color: var(--text-3); transition: transform 0.2s ease; }
   .history-item[open] .h-chevron { transform: rotate(180deg); }
-  .history-body {
-    padding: 12px 14px 14px;
-    border-top: 1px dashed var(--border-strong);
-  }
-  .empty-text {
-    margin: 0;
-    font-size: 13.5px; line-height: 1.55;
-    color: var(--text-3);
-  }
+  .history-body { padding: 12px 14px 14px; border-top: 1px dashed var(--line-2); }
+  .empty-text { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text-3); }
   .empty-text[hidden] { display: none; }
 
-  /* ---------- switch link & footer ---------- */
+  /* ---------- 링크 버튼 & 푸터 ---------- */
   .switch-line { margin: 6px 0 0; text-align: center; }
   .link-btn {
     appearance: none; border: 0; background: transparent;
     padding: 10px 8px;
     font-size: 14.5px; font-weight: 700;
-    color: var(--sky-strong);
+    color: var(--accent);
     cursor: pointer;
     text-decoration: underline;
     text-underline-offset: 4px;
     -webkit-tap-highlight-color: transparent;
   }
-  .footer {
-    margin-top: 22px;
-    text-align: center;
-    font-size: 12.5px; line-height: 1.7;
-    color: var(--text-3);
-  }
+  .link-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+  .footer { margin-top: 26px; text-align: center; font-size: 12.5px; line-height: 1.8; color: var(--text-3); }
   .footer p { margin: 0; }
-  .footer a {
-    font-weight: 700;
-    color: var(--text-2);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border-strong);
-  }
+  .footer a { font-weight: 700; color: var(--text-2); text-decoration: none; border-bottom: 1px solid var(--line-2); }
 
-  /* ---------- portfolio / tech stack (처음 설치하기 탭 전용) ---------- */
-  .portfolio {
-    --pf-gold: #c27a00;
-    --pf-gold-soft: rgba(232, 164, 0, 0.14);
-    --pf-gold-border: rgba(206, 144, 14, 0.36);
-    --pf-green: #0b8f55;
-    --pf-green-soft: rgba(18, 161, 96, 0.12);
-    --pf-violet: #5b4bd6;
-    --pf-violet-soft: rgba(99, 83, 217, 0.12);
-    --pf-line: rgba(15, 45, 95, 0.30);
-    --pf-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    --arch-gap: 10px;
-    margin-top: 30px;
+  /* ==================================================================
+     베타 신청(beta)
+  ================================================================== */
+  .beta-head { text-align: center; padding: 16px 6px 14px; }
+  .pill-beta { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); box-shadow: none; }
+  .beta-title { margin: 14px 0 0; font-size: clamp(26px, 4.4vw, 38px); font-weight: 900; letter-spacing: -0.032em; line-height: 1.2; color: var(--title); }
+  .beta-lead { max-width: 540px; margin: 12px auto 0; font-size: 15px; line-height: 1.66; color: var(--text-2); font-weight: 500; }
+  .beta-facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 20px 0 0; padding: 0; }
+  .beta-facts li {
+    background: var(--glass-2);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 12px 8px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
-  @media (prefers-color-scheme: dark) {
-    .portfolio {
-      --pf-gold: #ffcb52;
-      --pf-gold-soft: rgba(255, 203, 82, 0.14);
-      --pf-gold-border: rgba(255, 203, 82, 0.38);
-      --pf-green: #55dba0;
-      --pf-green-soft: rgba(85, 219, 160, 0.13);
-      --pf-violet: #aca2ff;
-      --pf-violet-soft: rgba(172, 162, 255, 0.14);
-      --pf-line: rgba(120, 170, 255, 0.44);
-    }
+  .beta-facts b { display: block; font-size: 13px; font-weight: 850; color: var(--title); }
+  .beta-facts span { display: block; margin-top: 3px; font-size: 11px; color: var(--text-3); }
+
+  /* 베타 상단 운영 안내 — 무료·우선 혜택 / 선정 기준 / 미사용 시 권한 회수 / 피드백 안내 */
+  .beta-notices { display: grid; gap: 8px; max-width: 640px; margin: 16px auto 14px; }
+  .beta-free {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    font-size: 13.5px; font-weight: 600; line-height: 1.62;
+    color: var(--text);
+    text-align: center;
   }
+  .beta-free b { color: var(--accent); font-weight: 850; }
+  .beta-criteria {
+    display: grid; gap: 8px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--glass-2);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .beta-criteria p { margin: 0; font-size: 13px; line-height: 1.62; color: var(--text-2); }
+  .beta-criteria b { color: var(--title); font-weight: 800; }
+  .beta-criteria .crit-label {
+    display: inline-block; margin-right: 4px; padding: 2px 8px;
+    border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+  .beta-feedback-line {
+    margin: 0; padding: 11px 14px;
+    border-radius: 16px;
+    background: var(--glass-2);
+    border: 1px dashed var(--line-2);
+    font-size: 12.5px; font-weight: 600; line-height: 1.6;
+    color: var(--text-2);
+    text-align: center;
+  }
+  .beta-feedback-line b { color: var(--accent); font-weight: 800; }
+  .consent-extra { margin: 10px 2px 0; font-size: 12.5px; font-weight: 500; line-height: 1.62; color: var(--text-3); }
+  .consent-extra b { color: var(--text-2); font-weight: 800; }
+
+  /* 피드백 폼 */
+  .pill-fb { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); box-shadow: none; }
+  .choices-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .choices-2 .choice { display: flex; }
+  .choices-2 .choice span { flex: 1; justify-content: flex-start; border-radius: 14px; padding: 12px 12px; }
+  .char-count { margin: 6px 2px 0; font-size: 11.5px; font-weight: 600; color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; }
+  .char-count.is-near { color: var(--warn); }
+  .char-count.is-over { color: var(--bad); font-weight: 800; }
+
+  .beta-card { padding: 24px 22px 22px; }
+  .form-alert {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--err-bg);
+    border: 1px solid var(--err-border);
+    color: var(--err-fg);
+    font-size: 13.5px; font-weight: 700; line-height: 1.55;
+  }
+  .field { margin: 0 0 20px; min-width: 0; }
+  .field-label {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    margin: 0 0 8px; padding: 0;
+    font-size: 14.5px; font-weight: 800; line-height: 1.45;
+    color: var(--title);
+  }
+  .req {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .req-opt { background: var(--glass-2); color: var(--text-3); }
+  .input, .textarea {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--field-bg);
+    border: 1.5px solid var(--line-2);
+    border-radius: 14px;
+    padding: 13px 14px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--text-3); opacity: 0.78; }
+  .input:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .input[aria-invalid="true"], .textarea[aria-invalid="true"] {
+    border-color: var(--bad);
+    box-shadow: 0 0 0 4px rgba(217, 63, 82, 0.12);
+  }
+  .textarea { min-height: 112px; resize: vertical; line-height: 1.58; }
+  .field-err { margin: 7px 2px 0; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--bad); }
+  .field-set { border: 0; padding: 0; margin: 0 0 20px; }
+  .field-set[aria-invalid="true"] .choices { outline: 2px solid var(--bad); outline-offset: 4px; border-radius: 14px; }
+  .field-set[aria-invalid="true"] .consent { border-color: var(--bad); }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choice { position: relative; display: inline-flex; }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .choice span {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 14px 10px 12px;
+    border-radius: 999px;
+    background: var(--field-bg);
+    border: 1.5px solid var(--line-2);
+    font-size: 13.5px; font-weight: 700; line-height: 1.35;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .choice span::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    opacity: 0.5;
+    transition: all 0.16s ease;
+  }
+  .choice input:checked + span {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .choice input:checked + span::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 3.5px var(--field-bg);
+    opacity: 1;
+  }
+  .choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .consent {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--field-bg);
+    border: 1.5px solid var(--line-2);
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .consent input { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+  .consent span { font-size: 13.5px; font-weight: 600; line-height: 1.62; color: var(--text-2); }
+  .consent:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .consent:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* honeypot — 사람에게는 보이지 않는 숨김 필드(도배 방지) */
+  .hp-field { position: absolute !important; left: -9999px !important; top: auto; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+
+  .beta-submit { margin-top: 4px; }
+  .beta-submit[aria-busy="true"] { filter: saturate(0.85); cursor: progress; }
+  .beta-submit[aria-busy="true"] svg { animation: sendpulse 0.9s ease-in-out infinite alternate; }
+  @keyframes sendpulse { from { transform: translateX(-2px); opacity: 0.6; } to { transform: translateX(2px); opacity: 1; } }
+  .form-note { margin: 12px 4px 0; font-size: 12px; line-height: 1.6; color: var(--text-3); text-align: center; }
+
+  /* 신청 완료 카드 */
+  .success-card { text-align: center; padding: 36px 22px 30px; }
+  .success-card:focus { outline: none; }
+  .success-ico {
+    width: 66px; height: 66px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--grad);
+    color: #fff;
+    box-shadow: 0 14px 30px rgba(22, 119, 232, 0.36);
+  }
+  .success-ico svg { width: 32px; height: 32px; }
+  .success-no { margin: 16px 0 0; font-size: 40px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .success-no:empty { display: none; }
+  .success-title { margin: 8px 0 0; font-size: 21px; font-weight: 850; letter-spacing: -0.02em; color: var(--title); }
+  .success-msg { max-width: 440px; margin: 10px auto 20px; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--text-2); }
+  .success-card .btn { width: auto; min-width: 210px; }
+  [data-kind="waitlist"] .success-ico { background: linear-gradient(135deg, #ffb020, #f08c00); box-shadow: 0 14px 30px rgba(240, 140, 0, 0.34); }
+  [data-kind="waitlist"] .success-no { color: var(--warn); }
+
+  /* ==================================================================
+     포트폴리오(기술 명세서) — 처음 설치하기 탭 하단
+  ================================================================== */
+  .portfolio { --pf-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace; --arch-gap: 10px; margin-top: 30px; }
   .pf-sep { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; }
   .pf-sep::before, .pf-sep::after { content: ""; flex: 1; height: 1px; }
-  .pf-sep::before { background: linear-gradient(90deg, transparent, var(--border-strong)); }
-  .pf-sep::after { background: linear-gradient(90deg, var(--border-strong), transparent); }
+  .pf-sep::before { background: linear-gradient(90deg, transparent, var(--line-2)); }
+  .pf-sep::after { background: linear-gradient(90deg, var(--line-2), transparent); }
   .pf-sep span {
     flex: 0 0 auto;
     padding: 4px 10px;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
+    border: 1px solid var(--line-2);
+    background: var(--glass-2);
     font-family: var(--pf-mono);
     font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em;
     color: var(--text-3);
   }
   .pf-head { text-align: center; margin: 0 0 18px; }
-  .pf-title {
-    margin: 0;
-    font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35;
-    color: var(--title);
-  }
-  .pf-title small {
-    display: block;
-    margin-top: 5px;
-    font-size: 13px; font-weight: 700; letter-spacing: 0;
-    color: var(--sky-strong);
-  }
-  .pf-sub {
-    margin: 10px auto 0;
-    max-width: 430px;
-    font-size: 13.5px; font-weight: 500; line-height: 1.6;
-    color: var(--text-2);
-  }
+  .pf-title { margin: 0; font-size: 21px; font-weight: 850; letter-spacing: -0.02em; line-height: 1.35; color: var(--title); }
+  .pf-title small { display: block; margin-top: 5px; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--accent); }
+  .pf-sub { margin: 10px auto 0; max-width: 440px; font-size: 13.5px; font-weight: 500; line-height: 1.6; color: var(--text-2); }
 
-  /* --- 한눈에 보는 숫자 --- */
   .pf-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .pf-stat {
     position: relative;
     padding: 14px 14px 13px;
     border-radius: 18px;
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
     box-shadow: var(--shadow-sm);
     overflow: hidden;
   }
-  .pf-stat::before {
-    content: "";
-    position: absolute; left: 0; top: 0; width: 100%; height: 3px;
-    background: linear-gradient(90deg, var(--stat-c, var(--sky)), transparent 88%);
-  }
-  .pf-stat.is-sky { --stat-c: var(--sky); }
+  .pf-stat::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--stat-c, var(--accent)), transparent 88%); }
+  .pf-stat.is-sky { --stat-c: var(--accent); }
   .pf-stat.is-gold { --stat-c: var(--pf-gold); }
   .pf-stat.is-green { --stat-c: var(--pf-green); }
   .pf-stat.is-violet { --stat-c: var(--pf-violet); }
   .pf-stat-label { margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--text-3); }
-  .pf-stat-value {
-    margin: 3px 0 0;
-    font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
-    color: var(--stat-c, var(--title));
-    font-variant-numeric: tabular-nums;
-  }
+  .pf-stat-value { margin: 3px 0 0; font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--stat-c, var(--title)); font-variant-numeric: tabular-nums; }
   .pf-stat-value span { margin-left: 2px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
   .pf-stat-desc { margin: 7px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--text-2); }
 
-  .pf-block-title {
-    display: flex; align-items: center; gap: 7px;
-    margin: 26px 2px 10px;
-    font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em;
-    color: var(--title);
-  }
+  .pf-block-title { display: flex; align-items: center; gap: 7px; margin: 26px 2px 10px; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--title); }
   .pf-block-title .ico { font-size: 15px; line-height: 1; }
 
   .pf-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
     border-radius: 22px;
     box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
     padding: 18px;
     margin-bottom: 10px;
   }
 
   /* --- 아키텍처 다이어그램 --- */
   .arch { display: grid; gap: 24px; }
-  .arch-lane {
-    position: relative;
-    padding: 25px 10px 12px;
-    border-radius: 16px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-  }
+  .arch-lane { position: relative; padding: 25px 10px 12px; border-radius: 16px; background: var(--glass-2); border: 1px solid var(--line); }
   .arch-lane-tag {
     position: absolute; top: -10px; left: 12px;
     padding: 3px 10px;
     border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--sky-soft-border);
+    background: var(--glass-3);
+    border: 1px solid var(--accent-line);
     font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
-    color: var(--sky-strong);
+    color: var(--accent);
   }
   .arch-lane-tag.is-push { color: var(--pf-gold); border-color: var(--pf-gold-border); }
   .arch-node {
     display: flex; align-items: center; gap: 10px;
     padding: 11px 12px;
     border-radius: 13px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
+    background: var(--glass);
+    border: 1px solid var(--line-2);
     box-shadow: var(--shadow-sm);
   }
-  .arch-node.is-hero { border-color: var(--sky-soft-border); }
+  .arch-node.is-hero { border-color: var(--accent-line); }
   .arch-node.is-accent { border-color: var(--pf-gold-border); }
-  .arch-ico {
-    flex: 0 0 auto;
-    width: 32px; height: 32px;
-    display: grid; place-items: center;
-    border-radius: 10px;
-    background: var(--surface-3);
-    font-size: 16px;
-  }
-  .arch-node.is-hero .arch-ico { background: var(--sky-soft); }
+  .arch-ico { flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--glass-2); font-size: 16px; }
+  .arch-node.is-hero .arch-ico { background: var(--accent-soft); }
   .arch-node.is-accent .arch-ico { background: var(--pf-gold-soft); }
   .arch-name { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.35; color: var(--title); }
   .arch-name span { font-weight: 700; color: var(--text-2); }
   .arch-meta { margin: 2px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--text-3); }
   .arch-link { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0 8px; }
-  .arch-link .arrow {
-    position: relative; display: block;
-    width: 2px; height: 15px;
-    border-radius: 2px;
-    background: var(--pf-line);
-  }
-  .arch-link .arrow::after {
-    content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%);
-    border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--pf-line);
-  }
-  .arch-link.is-bidi .arrow::before {
-    content: ""; position: absolute; left: 50%; top: -4px; transform: translateX(-50%);
-    border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 5px solid var(--pf-line);
-  }
+  .arch-link .arrow { position: relative; display: block; width: 2px; height: 15px; border-radius: 2px; background: var(--pf-line); }
+  .arch-link .arrow::after { content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--pf-line); }
+  .arch-link.is-bidi .arrow::before { content: ""; position: absolute; left: 50%; top: -4px; transform: translateX(-50%); border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 5px solid var(--pf-line); }
   .arch-link em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--text-3); }
   .arch-fork { position: relative; height: 28px; }
   .fork-stem { position: absolute; left: 50%; top: 0; width: 2px; height: 12px; transform: translateX(-50%); background: var(--pf-line); }
-  .fork-bar {
-    position: absolute; left: calc(25% - var(--arch-gap) / 4); right: calc(25% - var(--arch-gap) / 4);
-    top: 12px; height: 2px; background: var(--pf-line);
-  }
+  .fork-bar { position: absolute; left: calc(25% - var(--arch-gap) / 4); right: calc(25% - var(--arch-gap) / 4); top: 12px; height: 2px; background: var(--pf-line); }
   .fork-drop { position: absolute; top: 12px; width: 2px; height: 10px; background: var(--pf-line); }
-  .fork-drop::after {
-    content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%);
-    border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--pf-line);
-  }
+  .fork-drop::after { content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--pf-line); }
   .fork-drop.is-left { left: calc(25% - var(--arch-gap) / 4 - 1px); }
   .fork-drop.is-right { right: calc(25% - var(--arch-gap) / 4 - 1px); }
   .arch-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--arch-gap); }
@@ -721,7 +1301,7 @@
     display: inline-flex; align-items: center; gap: 5px;
     padding: 7px 11px;
     border-radius: 999px;
-    background: var(--surface);
+    background: var(--glass);
     border: 1px solid var(--pf-gold-border);
     box-shadow: var(--shadow-sm);
     font-size: 12px; font-weight: 800;
@@ -731,85 +1311,109 @@
 
   /* --- 기술 스택 배지 --- */
   .pf-stack { padding: 16px 16px 17px; }
-  .cat-android { --cat: var(--sky-strong); --cat-soft: var(--sky-soft); }
+  .cat-android { --cat: var(--accent); --cat-soft: var(--accent-soft); }
   .cat-push { --cat: var(--pf-gold); --cat-soft: var(--pf-gold-soft); }
   .cat-backend { --cat: var(--pf-green); --cat-soft: var(--pf-green-soft); }
   .cat-data { --cat: var(--pf-violet); --cat-soft: var(--pf-violet-soft); }
   .pf-stack-head { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
-  .pf-stack-ico {
-    flex: 0 0 auto;
-    width: 30px; height: 30px;
-    display: grid; place-items: center;
-    border-radius: 10px;
-    background: var(--cat-soft);
-    font-size: 15px;
-  }
+  .pf-stack-ico { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: var(--cat-soft); font-size: 15px; }
   .pf-stack-name { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--title); }
-  .pf-stack-count {
-    margin-left: auto;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--cat-soft);
-    font-family: var(--pf-mono);
-    font-size: 11px; font-weight: 800;
-    color: var(--cat);
-    font-variant-numeric: tabular-nums;
-  }
+  .pf-stack-count { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: var(--cat-soft); font-family: var(--pf-mono); font-size: 11px; font-weight: 800; color: var(--cat); font-variant-numeric: tabular-nums; }
   .pf-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .pf-badge {
-    padding: 5px 9px;
-    border-radius: 9px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    font-family: var(--pf-mono);
-    font-size: 11.5px; font-weight: 700; line-height: 1.35;
-    color: var(--text);
-  }
+  .pf-badge { padding: 5px 9px; border-radius: 9px; background: var(--glass-2); border: 1px solid var(--line); font-family: var(--pf-mono); font-size: 11.5px; font-weight: 700; line-height: 1.35; color: var(--text); }
 
   /* --- 핵심 엔지니어링 하이라이트 --- */
   .pf-hl-grid { display: grid; gap: 10px; }
-  .pf-hl {
-    padding: 15px 15px 14px;
-    border-radius: 18px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-  }
+  .pf-hl { padding: 15px 15px 14px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); }
   .pf-hl-head { display: flex; align-items: baseline; gap: 8px; }
-  .pf-hl-no {
-    flex: 0 0 auto;
-    font-family: var(--pf-mono);
-    font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
-    color: var(--sky-strong);
-  }
+  .pf-hl-no { flex: 0 0 auto; font-family: var(--pf-mono); font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--accent); }
   .pf-hl-title { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--title); }
   .pf-hl-desc { margin: 7px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-2); }
-  .pf-hl-quote {
-    margin: 10px 0 0;
-    padding: 8px 10px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    border: 1px dashed var(--border-strong);
-    font-size: 12px; line-height: 1.5; font-weight: 600;
-    color: var(--text-2);
-  }
-  .pf-hl-quote b { color: var(--sky-strong); font-weight: 800; }
+  .pf-hl-quote { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--glass-2); border: 1px dashed var(--line-2); font-size: 12px; line-height: 1.5; font-weight: 600; color: var(--text-2); }
+  .pf-hl-quote b { color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
   .pf-sign { margin: 16px 4px 0; text-align: center; font-size: 12.5px; line-height: 1.6; color: var(--text-3); }
 
+  /* ---------- 스크롤 리빌 (IntersectionObserver) ---------- */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--d, 0) * 70ms);
+  }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 980px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile-tracking { grid-column: span 2; grid-row: auto; }
+    .tile-transfer, .tile-widgets, .tile-offline, .tile-board, .tile-light { grid-column: span 1; }
+    .shots-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .about-hero { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 20px; padding: 14px 2px 20px; }
+    .about-headline { margin-left: auto; margin-right: auto; }
+    .about-lead { margin-left: auto; margin-right: auto; }
+    .about-cta { justify-content: center; }
+    .float-chip { display: none; }
+  }
+  @media (max-width: 760px) {
+    /* 상단 탭 5개: 모바일에서는 콤팩트 칩 가로 스크롤 */
+    .tabs { display: flex; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; scroll-snap-align: center; padding: 10px 14px; font-size: 12.5px; border-radius: 14px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { width: min(100% - 22px, 1120px); padding-top: 16px; }
+    .bento { grid-template-columns: 1fr; gap: 12px; }
+    .tile, .tile-tracking, .tile-transfer, .tile-widgets, .tile-offline, .tile-board, .tile-light { grid-column: auto; }
+    .tile { padding: 18px; min-height: 0; border-radius: 22px; }
+    .tracking-body { grid-template-columns: 1fr; gap: 14px; }
+    .tile-phone { max-width: 200px; margin: 0 auto; width: 100%; }
+    .card { padding: 18px; border-radius: 22px; }
+    .beta-card { padding: 20px 16px 18px; }
+    .about-cta .btn { width: 100%; flex: 1 1 100%; min-width: 0; }
+    .about-end { padding: 22px 14px; }
+    .pf-hl-grid { grid-template-columns: 1fr; }
+    .beta-facts { grid-template-columns: 1fr; }
+    .beta-facts li { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 9px 10px; }
+    .beta-facts span { margin-top: 0; }
+    .shots { padding: 18px 12px 14px; }
+    .shots-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -4px; padding: 2px 4px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .shots-row::-webkit-scrollbar { display: none; }
+    .shot-card { flex: 0 0 70%; scroll-snap-align: center; }
+    .shot-frame .shot-img { height: 420px; }
+    .roadmap { padding: 22px 14px 18px; }
+    .roadmap-grid { grid-template-columns: 1fr; }
+    .roadmap-callout { font-size: 14px; padding: 14px 14px 14px 18px; }
+    .choices-2 { grid-template-columns: 1fr; }
+    .theme-btn { width: 40px; height: 40px; }
+    .logo { width: 42px; height: 42px; border-radius: 14px; }
+  }
+  @media (max-width: 380px) {
+    .widgets { grid-template-rows: 44px 52px 40px; gap: 6px; }
+    .choice span { padding: 9px 11px 9px 10px; font-size: 13px; }
+    .choices-2 .choice span { font-size: 13px; }
+  }
   @media (min-width: 720px) {
-    .wrap { padding-top: 44px; }
-    .card { padding: 24px; }
-    h1 { font-size: 30px; }
+    .card { padding: 26px; }
     .latest-version { font-size: 38px; }
     .pf-title { font-size: 23px; }
     .pf-hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
+
+<!-- 은은한 오로라·메쉬 그라데이션 배경 (장식) -->
+<div class="mesh" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+
 <main class="wrap">
 
   <header class="hero">
@@ -822,12 +1426,19 @@
         <h1>MY FLIGHTS</h1>
       </div>
     </div>
-    <p class="hero-sub">박근수가 직접 깎아 만든 실시간 항공편 추적 앱</p>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="다크 모드로 전환" title="다크 모드로 전환">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
   </header>
+  <p class="hero-sub">실시간 항공편 추적 앱</p>
 
-  <nav class="tabs" role="tablist" aria-label="설치 및 업데이트 안내">
-    <button class="tab" type="button" role="tab" id="tab-install" data-tab="install" aria-controls="panel-install" aria-selected="true">처음 설치하기</button>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="MY FLIGHTS 안내">
+    <button class="tab" type="button" role="tab" id="tab-about" data-tab="about" aria-controls="panel-about" aria-selected="true">소개</button>
+    <button class="tab" type="button" role="tab" id="tab-install" data-tab="install" aria-controls="panel-install" aria-selected="false" tabindex="-1">처음 설치하기</button>
     <button class="tab" type="button" role="tab" id="tab-update" data-tab="update" aria-controls="panel-update" aria-selected="false" tabindex="-1">업데이트</button>
+    <button class="tab" type="button" role="tab" id="tab-beta" data-tab="beta" aria-controls="panel-beta" aria-selected="false" tabindex="-1">베타 신청</button>
+    <button class="tab" type="button" role="tab" id="tab-feedback" data-tab="feedback" aria-controls="panel-feedback" aria-selected="false" tabindex="-1">피드백</button>
   </nav>
 
   <div class="error-banner" id="error-banner" role="status" hidden>
@@ -835,20 +1446,256 @@
     <button class="retry-btn" type="button" id="retry-btn">다시 시도</button>
   </div>
 
-  <!-- ======================= 처음 설치하기 ======================= -->
-  <section class="panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install">
+  <!-- ======================= 소개 (기본 화면, ?mode=about) ======================= -->
+  <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
 
-    <article class="card intro-card">
+    <div class="about-hero reveal">
+      <div class="about-hero-copy">
+        <span class="pill"><i class="dot" aria-hidden="true"></i>2026 · MY FLIGHTS</span>
+        <h2 class="about-headline">공항에서 두리번거리지 마세요.<br><span class="grad-text">비행기의 모든 순간</span>을 실시간으로.</h2>
+        <p class="about-lead">지연·탑승구 변경·수하물 수취대까지, 출발 전부터 운항 종료까지 14단계 타임라인으로 알려주는 초경량 항공편 추적 앱.</p>
+        <div class="about-cta">
+          <a class="btn btn-primary" data-download-link href="https://github.com/parkgeunsu26/myflights-releases/releases/latest" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+            <span class="btn-text">
+              <span class="btn-main" data-download-label>APK 다운로드</span>
+              <span class="btn-sub" data-download-sub hidden></span>
+            </span>
+          </a>
+          <button class="btn btn-primary" type="button" data-download-disabled disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+            <span class="btn-text">
+              <span class="btn-main" data-download-label>APK 다운로드</span>
+              <span class="btn-sub" data-download-sub hidden></span>
+            </span>
+          </button>
+          <button class="btn btn-ghost" type="button" data-goto="beta">베타 신청하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="download-note" data-download-note>최신 APK가 곧 업로드돼요 — 새 버전을 준비 중이에요.</p>
+        <p class="about-meta"><span id="about-version">최신 버전 확인 중…</span> · Android 전용 · 무료 베타</p>
+      </div>
+      <div class="about-hero-stage">
+        <div class="hero-phone">
+          <img class="shot-img shot-light" src="assets/screens/home-light.webp" alt="MY FLIGHTS 홈 화면(라이트) — Now Brief와 TW669 이륙 실시간 카드" width="720" height="1560" decoding="async">
+          <img class="shot-img shot-dark" src="assets/screens/home-dark.webp" alt="MY FLIGHTS 홈 화면(다크) — Now Brief와 TW669 이륙 실시간 카드" width="720" height="1560" decoding="async">
+        </div>
+        <span class="float-chip chip-1"><i aria-hidden="true"></i>실시간 Now Brief</span>
+        <span class="float-chip chip-2">TW669 · 이륙 16:16</span>
+        <span class="float-chip chip-3">60초 자동 갱신</span>
+      </div>
+    </div>
+
+    <!-- 벤토 그리드: 핵심 기능 6가지 -->
+    <div class="bento">
+
+      <!-- 타일 1 — 실시간 지연·게이트/수하물 추적 (대형 · 실제 스크린샷) -->
+      <article class="tile tile-tracking reveal" style="--d:0">
+        <span class="tile-tag">REAL SCREEN</span>
+        <div class="tile-head">
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 9h-2.95a15.6 15.6 0 0 0-1.2-5.07A8.02 8.02 0 0 1 18.93 11zM12 4.05c.9 1.2 1.9 3.44 2.07 6.95h-4.14c.17-3.51 1.17-5.75 2.07-6.95zM5.07 13h2.95c.13 1.95.55 3.69 1.2 5.07A8.02 8.02 0 0 1 5.07 13zm2.95-2H5.07a8.02 8.02 0 0 1 4.15-5.07A15.6 15.6 0 0 0 8.02 11zM12 19.95c-.9-1.2-1.9-3.44-2.07-6.95h4.14c-.17 3.51-1.17 5.75-2.07 6.95zM14.22 18.07c.65-1.38 1.07-3.12 1.2-5.07h2.95a8.02 8.02 0 0 1-4.15 5.07z"/></svg></span>
+          <h3 class="tile-title">실시간 지연 · 게이트 · 수하물</h3>
+          <p class="tile-desc">공항 공공 API와 ADS-B를 합쳐 지연, 탑승구 변경, 수하물 수취대까지 한 화면에. 비행 중에는 실시간 속도·고도·방향까지 보여줘요.</p>
+        </div>
+        <div class="tracking-body">
+          <figure class="tile-phone">
+            <div class="tile-phone-screen">
+              <img class="shot-img shot-light" src="assets/screens/detail-gps-light.webp" alt="MY FLIGHTS 상세 화면(라이트) — 실시간 GPS 지도, 14단계 진행, 속도 303kt · 고도 9,600ft · 방향 152°" width="720" height="1560" loading="lazy" decoding="async">
+              <img class="shot-img shot-dark" src="assets/screens/detail-gps-dark.webp" alt="MY FLIGHTS 상세 화면(다크) — 실시간 GPS 지도, 14단계 진행, 속도 303kt · 고도 9,600ft · 방향 152°" width="720" height="1560" loading="lazy" decoding="async">
+            </div>
+          </figure>
+          <ul class="tracking-points">
+            <li><b>14단계 진행 타임라인</b><span>체크인 마감부터 게이트 도착·수하물까지 한 줄로</span></li>
+            <li><b>실시간 GPS · 303kt / 9,600ft / 152°</b><span>비행 중 속도·고도·방향을 지도 위에서</span></li>
+            <li><b>탑승구 · 수하물 수취대</b><span>공항 API가 알려주는 실제 게이트와 벨트 번호</span></li>
+            <li><b>60초 자동 갱신</b><span>출발이 임박할수록 더 자주 알아서 업데이트</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 타일 2 — 환승 여유 위험 계산 -->
+      <article class="tile tile-transfer reveal" style="--d:1">
+        <div class="tile-head">
+          <span class="tile-ico ico-violet" aria-hidden="true">⇄</span>
+          <h3 class="tile-title">환승 여유, 미리 계산</h3>
+          <p class="tile-desc">도착편과 다음 출발편을 자동으로 연결해 MCT + 30분 버퍼 기준으로 여유·보통·촉박·위험 4단계를 판정해요.</p>
+        </div>
+        <div class="meter-track" aria-hidden="true">
+          <span class="meter-seg seg-good">여유</span>
+          <span class="meter-seg seg-ok">보통</span>
+          <span class="meter-seg seg-tight is-on">촉박</span>
+          <span class="meter-seg seg-risk">위험</span>
+        </div>
+        <p class="meter-example">예: 15:20 도착 → 16:35 출발 · 터미널 이동 포함 <b>촉박</b></p>
+      </article>
+
+      <!-- 타일 3 — 홈 위젯 5종 -->
+      <article class="tile tile-widgets reveal" style="--d:2">
+        <div class="tile-head">
+          <span class="tile-ico" aria-hidden="true">▦</span>
+          <h3 class="tile-title">홈 화면 위젯 5종</h3>
+          <p class="tile-desc">4×2 · 4×1 · 2×2 · 2×1 · 1×2 — 크기마다 다른 레이아웃, 배경 투명도 0~100%.</p>
+        </div>
+        <!-- [SLOT: WIDGET-SHOT] 실제 위젯 스크린샷으로 교체할 때:
+             <div class="shot-slot"><img src="screenshots/widgets.png" alt="홈 화면 위젯 5종" loading="lazy"></div> -->
+        <div class="widgets" aria-hidden="true">
+          <div class="wd wd-42"><b>KE 705</b><i class="wd-bar"><em></em></i><span>탑승중 · GATE 28</span></div>
+          <div class="wd wd-22"><b>KE 705</b><span>14:25 · 탑승중</span></div>
+          <div class="wd wd-21"><span>GATE 28</span></div>
+          <div class="wd wd-12"><b>28</b><span>GATE</span></div>
+          <div class="wd wd-41"><b>KE 705</b><span>탑승 마감 24분 전</span></div>
+        </div>
+      </article>
+
+      <!-- 타일 4 — 오프라인 예측 알림 -->
+      <article class="tile tile-offline reveal" style="--d:3">
+        <div class="tile-head">
+          <span class="tile-ico ico-teal" aria-hidden="true">✈</span>
+          <h3 class="tile-title">오프라인 예측 알림</h3>
+          <p class="tile-desc">비행기 모드에서도 로컬 예측으로 타임라인과 남은 시간이 끊기지 않아요.</p>
+        </div>
+        <div class="offline-visual" aria-hidden="true">
+          <span class="off-chip">비행기 모드</span>
+          <div class="off-bar"><i></i></div>
+          <span class="off-cap">운항중 · 남은 시간 예측 유지</span>
+        </div>
+      </article>
+
+      <!-- 타일 5 — 공항 전광판 로딩 -->
+      <article class="tile tile-board reveal" style="--d:4">
+        <div class="tile-head">
+          <span class="tile-ico ico-amber" aria-hidden="true">▤</span>
+          <h3 class="tile-title">공항 전광판 로딩</h3>
+          <p class="tile-desc">출발·도착 전광판처럼 한눈에 읽히는 로딩 화면.</p>
+        </div>
+        <div class="flap" aria-hidden="true">
+          <span class="flap-row"><b>ICN</b><b>KE 705</b><b class="is-delay">15:25</b></span>
+          <span class="flap-row"><b>NRT</b><b>KE 706</b><b>19:40</b></span>
+        </div>
+      </article>
+
+      <!-- 타일 6 — 초경량 4.5MB -->
+      <article class="tile tile-light reveal" style="--d:5">
+        <div class="tile-head">
+          <span class="tile-ico ico-green" aria-hidden="true">⚡</span>
+          <h3 class="tile-title">초경량 <span data-app-size>4.52</span> MB</h3>
+          <p class="tile-desc">불필요한 프레임워크 없이 가볍고 빠르게.</p>
+        </div>
+        <p class="big-num"><span data-app-size>4.52</span><small>MB</small></p>
+        <p class="tile-foot">설치 파일 하나로 끝 · 서버비 $0</p>
+      </article>
+
+    </div>
+
+    <!-- 실제 앱 화면 갤러리 — 라이트/다크 스크린샷 자동 전환 -->
+    <section class="shots reveal" aria-labelledby="shots-title">
+      <header class="shots-head">
+        <span class="pill"><i class="dot" aria-hidden="true"></i>REAL SCREENS</span>
+        <h3 class="shots-title" id="shots-title">실제 앱 화면으로 미리 보기</h3>
+        <p class="shots-sub">라이트 모드에선 라이트 스크린샷, 다크 모드에선 다크 스크린샷이 자동으로 바뀝니다. 상단의 해·달 버튼으로 직접 바꿔 볼 수도 있어요.</p>
+      </header>
+      <div class="shots-row">
+        <figure class="shot-card reveal" style="--d:0">
+          <div class="shot-frame">
+            <img class="shot-img shot-light" src="assets/screens/home-light.webp" alt="홈 목록 화면(라이트) — Now Brief와 TW669 이륙 실시간 카드" width="720" height="1560" loading="lazy" decoding="async">
+            <img class="shot-img shot-dark" src="assets/screens/home-dark.webp" alt="홈 목록 화면(다크) — Now Brief와 TW669 이륙 실시간 카드" width="720" height="1560" loading="lazy" decoding="async">
+          </div>
+          <figcaption><b>홈 · 실시간 카드</b><span>Now Brief와 60초 자동 갱신</span></figcaption>
+        </figure>
+        <figure class="shot-card reveal" style="--d:1">
+          <div class="shot-frame">
+            <img class="shot-img shot-light" src="assets/screens/detail-gps-light.webp" alt="상세 화면(라이트) — 지도와 14단계, 실시간 속도·고도" width="720" height="1560" loading="lazy" decoding="async">
+            <img class="shot-img shot-dark" src="assets/screens/detail-gps-dark.webp" alt="상세 화면(다크) — 지도와 14단계, 실시간 속도·고도" width="720" height="1560" loading="lazy" decoding="async">
+          </div>
+          <figcaption><b>상세 · 지도와 14단계</b><span>이륙부터 착륙까지 실시간 위치</span></figcaption>
+        </figure>
+        <figure class="shot-card reveal" style="--d:2">
+          <div class="shot-frame">
+            <img class="shot-img shot-light" src="assets/screens/detail-full-light.webp" alt="상세 화면 아래쪽(라이트) — 환승 여유 카드, 운항 정보 변경 배너, 탑승구·수하물, 상세 타임라인" width="309" height="625" loading="lazy" decoding="async">
+            <img class="shot-img shot-dark" src="assets/screens/detail-full-dark.webp" alt="상세 화면 아래쪽(다크) — 환승 여유 카드, 운항 정보 변경 배너, 탑승구·수하물, 상세 타임라인" width="309" height="625" loading="lazy" decoding="async">
+          </div>
+          <figcaption><b>상세 · 환승부터 수하물까지</b><span>환승 여유·게이트·타임라인 한 화면</span></figcaption>
+        </figure>
+        <figure class="shot-card reveal" style="--d:3">
+          <div class="shot-frame">
+            <img class="shot-img shot-light" src="assets/screens/history-light.webp" alt="지난 비행 기록 화면(라이트) — TW286, ZG45 등 지난 13편" width="410" height="812" loading="lazy" decoding="async">
+            <img class="shot-img shot-dark" src="assets/screens/history-dark.webp" alt="지난 비행 기록 화면(다크) — TW286, ZG45 등 지난 13편" width="359" height="708" loading="lazy" decoding="async">
+          </div>
+          <figcaption><b>지난 비행 기록</b><span>탔던 비행도 자동으로 차곡차곡</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 베타 → 정식 버전 로드맵 -->
+    <section class="roadmap reveal" aria-labelledby="roadmap-title">
+      <header class="roadmap-head">
+        <span class="pill"><i class="dot" aria-hidden="true"></i>ROADMAP · 베타 → 정식</span>
+        <h3 class="roadmap-title" id="roadmap-title">베타 다음엔, 더 빠르고 똑똑하게</h3>
+        <blockquote class="roadmap-callout">현재 베타 기간 동안 <b>무료로 운영</b>되며, 향후 정식 버전 전환 시 <b>초기 베타 참여자분들께 우선 혜택</b>을 드릴 예정이에요.</blockquote>
+        <p class="roadmap-rule">베타 권한(선착순이 아닌 <b>우선 선발 포함</b>)은 <b>실제로 가까운 시일 내 항공 스케줄 사용 예정이 있는 분</b> 위주로 선정되며, 부여 후 실제 사용(항공편 등록·테스트)이 없으면 권한이 회수되어 다음 대기자에게 양도될 수 있어요.</p>
+        <p class="roadmap-rule">베타 기간 동안 버그 제보·기능 제안·불편 사항을 <b>피드백 탭</b>에서 상시 접수합니다. <button class="inline-btn" type="button" data-goto="feedback">피드백 보내기 →</button></p>
+      </header>
+      <div class="roadmap-grid">
+        <article class="rm-card">
+          <span class="rm-ico" aria-hidden="true">⚡</span>
+          <h4>전용 클라우드 서버 &amp; DB 전환</h4>
+          <p>시트 기반 구조에서 전용 DB·클라우드 서버로 옮겨, 많은 이용자가 동시에 열어도 <b>0.1~0.3초대 응답</b>과 안정적인 동기화를 제공합니다.</p>
+        </article>
+        <article class="rm-card is-violet">
+          <span class="rm-ico" aria-hidden="true">🌍</span>
+          <h4>전 세계 상용 항공 API 정식 연동</h4>
+          <p>국내·일본 공항을 넘어 동남아·미주·유럽 등 <b>전 세계 노선</b>의 실시간 지연·게이트·수하물·기체 추적 정확도를 끌어올립니다.</p>
+        </article>
+        <article class="rm-card is-amber">
+          <span class="rm-ico" aria-hidden="true">🔔</span>
+          <h4>초저지연 대량 알림 큐</h4>
+          <p>태풍·폭설처럼 지연 알림이 한꺼번에 몰리는 상황에서도 <b>누락·지연 없이</b> 병렬로 즉시 푸시를 보냅니다.</p>
+        </article>
+        <article class="rm-card is-teal">
+          <span class="rm-ico" aria-hidden="true">🗂️</span>
+          <h4>공용 캐시 &amp; 배터리·데이터 절감</h4>
+          <p>공항별 운항 현황을 캐시로 공유해 로딩은 훨씬 빨라지고, 폰의 <b>배터리와 모바일 데이터 소모</b>는 더 줄어듭니다.</p>
+        </article>
+        <article class="rm-card is-green">
+          <span class="rm-ico" aria-hidden="true">🛍️</span>
+          <h4>Play 스토어 정식 출시 &amp; 자동 업데이트</h4>
+          <p>수동 APK 설치 없이 스토어에서 <b>원터치 설치·자동 업데이트</b>되며, <b>삼성 실시간 정보(Now Bar)</b> 정식 연동도 추진합니다.</p>
+        </article>
+        <article class="rm-card is-violet">
+          <span class="rm-ico" aria-hidden="true">🧭</span>
+          <h4>테일넘버 지연 예측 · 자동 등록 · iOS 검토</h4>
+          <p>탑승할 항공기의 <b>이전 비행 지연 추적</b>, 캘린더·예약 메일 <b>항공편 자동 등록</b>, 다중 기기 동기화와 iOS 버전 확장을 준비합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="about-end reveal">
+      <p>지금 바로 설치하거나, 베타 테스터로 먼저 써 보세요.</p>
+      <div class="about-cta">
+        <button class="btn btn-ghost" type="button" data-goto="install">처음 설치 안내 보기</button>
+        <button class="btn btn-primary" type="button" data-goto="beta">베타 신청하기</button>
+        <button class="btn btn-ghost" type="button" data-goto="feedback">피드백 보내기</button>
+      </div>
+      <p class="about-fb-note">베타 기간 동안 버그 제보·기능 제안·불편 사항을 <b>피드백 탭</b>에서 상시 접수합니다.</p>
+    </div>
+
+  </section>
+
+  <!-- ======================= 처음 설치하기 (?mode=install) ======================= -->
+  <section class="panel panel-narrow" id="panel-install" role="tabpanel" aria-labelledby="tab-install" hidden>
+
+    <article class="card intro-card reveal">
       <div class="intro-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
       </div>
       <div class="intro-text">
         <p class="intro-title">실시간 항공편 추적 · 게이트/수하물/착륙 딩동 알림 · 상시 고정 알림 · 위젯</p>
-        <p class="intro-sub">공항에서 두리번거리지 말라고 박근수가 직접 깎아 만든 앱이에요.</p>
+        <p class="intro-sub">공항에서 두리번거리지 않도록 만든 실시간 항공편 추적 앱이에요.</p>
       </div>
     </article>
 
-    <article class="card">
+    <article class="card reveal">
       <div class="download-block">
         <a class="btn btn-primary" data-download-link href="https://github.com/parkgeunsu26/myflights-releases/releases/latest" target="_blank" rel="noopener" hidden>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
@@ -864,13 +1711,13 @@
             <span class="btn-sub" data-download-sub hidden></span>
           </span>
         </button>
-        <p class="download-note" data-download-note>최신 APK가 곧 업로드돼요 — 박근수가 막 구워서 여기 올려둘 예정이에요.</p>
+        <p class="download-note" data-download-note>최신 APK가 곧 업로드돼요 — 새 버전을 준비 중이에요.</p>
       </div>
       <p class="version-chip" id="install-latest" hidden></p>
     </article>
 
-    <article class="card">
-      <h2 class="section-title">설치 순서 (5분이면 끝나요, 진짜로)</h2>
+    <article class="card reveal">
+      <h2 class="section-title">설치 순서 <small>5분이면 끝나요, 진짜로</small></h2>
       <ol class="steps">
         <li class="step">
           <span class="step-num" aria-hidden="true">1</span>
@@ -890,34 +1737,34 @@
           <span class="step-num" aria-hidden="true">3</span>
           <div>
             <p class="step-title">"출처를 알 수 없는 앱 설치" 허용</p>
-            <p class="step-desc">바이러스 아니고 박근수가 만든 거예요. 믿고 허용!</p>
+            <p class="step-desc">바이러스 아니고 직접 만든 앱이에요. 믿고 허용!</p>
           </div>
         </li>
         <li class="step">
           <span class="step-num" aria-hidden="true">4</span>
           <div>
-            <p class="step-title"><code class="inline-chip">"박근수님한테 받은 토큰값"</code> 입력해 로그인</p>
-            <p class="step-desc">아무나 못 들어오는 VIP(?) 전용 문이에요. 받은 토큰만 넣으면 바로 입장!</p>
+            <p class="step-title"><code class="inline-chip">"발급받은 초대 토큰"</code> 입력해 로그인</p>
+            <p class="step-desc">아무나 못 들어오는 VIP(?) 전용 문이에요. 초대받은 분께 드린 토큰만 넣으면 바로 입장!</p>
           </div>
         </li>
         <li class="step">
           <span class="step-num" aria-hidden="true">5</span>
           <div>
             <p class="step-title">알림 허용 &amp; 배터리 <code class="inline-chip">"제한 없음"</code> 권장</p>
-            <p class="step-desc">박근수가 가라사대… 배터리 "제한 없음"으로 풀어줘야 착륙 알림이 제때 딩동 울려요!</p>
+            <p class="step-desc">배터리를 "제한 없음"으로 풀어줘야 착륙 알림이 제때 딩동 울려요!</p>
           </div>
         </li>
       </ol>
     </article>
 
-    <!-- ============ 개발자 포트폴리오: 기술 스택 & 아키텍처 (처음 설치하기 탭 전용) ============ -->
+    <!-- ============ 기술 명세서: 기술 스택 & 아키텍처 (처음 설치하기 탭 전용) ============ -->
     <section class="portfolio" id="tech-stack" aria-labelledby="pf-title">
 
       <div class="pf-sep" aria-hidden="true"><span>APP SPEC SHEET</span></div>
 
       <header class="pf-head">
         <h2 class="pf-title" id="pf-title">🛠️ 어떻게 만들었나요?<small>(Tech Stack &amp; Architecture)</small></h2>
-        <p class="pf-sub">서버비 $0로 굴러가는 풀스택 항공편 추적기 — 박근수가 직접 깎은 기술 명세서</p>
+        <p class="pf-sub">서버비 $0로 굴러가는 풀스택 항공편 추적기 — 직접 만든 기술 명세서</p>
       </header>
 
       <!-- 1) 한눈에 보는 숫자 -->
@@ -934,8 +1781,8 @@
         </div>
         <div class="pf-stat is-green" role="listitem">
           <p class="pf-stat-label">멀티유저</p>
-          <p class="pf-stat-value">5<span>슬롯</span></p>
-          <p class="pf-stat-desc">개인별 일정·토큰 분리</p>
+          <p class="pf-stat-value">16<span>슬롯</span></p>
+          <p class="pf-stat-desc">기존 6슬롯 + 베타 10슬롯 · 개인별 분리</p>
         </div>
         <div class="pf-stat is-violet" role="listitem">
           <p class="pf-stat-label">항공 데이터</p>
@@ -985,7 +1832,7 @@
                 <span class="arch-ico" aria-hidden="true">🗄️</span>
                 <div>
                   <p class="arch-name">Google Sheets</p>
-                  <p class="arch-meta">DB · 5슬롯 분리</p>
+                  <p class="arch-meta">DB · 16슬롯 분리</p>
                 </div>
               </div>
               <div class="arch-node is-compact">
@@ -1117,7 +1964,7 @@
             <h4 class="pf-hl-title">🛬 무중단 실시간 &amp; 오프라인</h4>
           </div>
           <p class="pf-hl-desc">온라인에선 60초 ADS-B 추적, 비행기 모드에선 로컬 예측으로 이어 달리기.</p>
-          <p class="pf-hl-quote"><b>박근수 가라사대</b> — “비행기 모드라고 앱까지 비행기 모드일 순 없다.”</p>
+          <p class="pf-hl-quote"><b>DESIGN NOTE</b> — “온라인이든 비행기 모드든, 타임라인은 끊기지 않는다.”</p>
         </div>
         <div class="pf-hl">
           <div class="pf-hl-head">
@@ -1125,7 +1972,7 @@
             <h4 class="pf-hl-title">🗓️ 날짜 혼선·오탐 이중 방어</h4>
           </div>
           <p class="pf-hl-desc">UTC ±6시간 엄격 매칭 + 다구간 선택 UI로 같은 편명 다른 날짜 덮어쓰기 원천 차단.</p>
-          <p class="pf-hl-quote"><b>박근수 가라사대</b> — “같은 편명, 다른 날짜. 덮어쓰기 사고는 미연에 차단.”</p>
+          <p class="pf-hl-quote"><b>DESIGN NOTE</b> — “같은 편명, 다른 날짜. 덮어쓰기 사고는 미리 막는다.”</p>
         </div>
         <div class="pf-hl">
           <div class="pf-hl-head">
@@ -1133,7 +1980,7 @@
             <h4 class="pf-hl-title">🔔 알람 절대 사수</h4>
           </div>
           <p class="pf-hl-desc">FCM data-only + 동기 타임아웃 + 단계별 ID 분리 + 실패 시 쿨다운 즉시 재시도.</p>
-          <p class="pf-hl-quote"><b>박근수 가라사대</b> — “알람은 약속이다. 안 울리면 그건 알람이 아니다.”</p>
+          <p class="pf-hl-quote"><b>DESIGN NOTE</b> — “알림은 약속이다. 제때 울리지 않으면 알림이 아니다.”</p>
         </div>
         <div class="pf-hl">
           <div class="pf-hl-head">
@@ -1141,20 +1988,20 @@
             <h4 class="pf-hl-title">🔐 보안 &amp; 배포 자동화</h4>
           </div>
           <p class="pf-hl-desc">Keystore AES/GCM 암호화, 로그 토큰 마스킹, 서버비 0원 GitHub Pages 인앱 업데이트/강제 업데이트.</p>
-          <p class="pf-hl-quote"><b>박근수 가라사대</b> — “서버비는 0원, 할 일은 하나도 빠짐없이.”</p>
+          <p class="pf-hl-quote"><b>DESIGN NOTE</b> — “서버비는 0원, 필요한 기능은 하나도 빠짐없이.”</p>
         </div>
       </div>
 
-      <p class="pf-sign">— 박근수 가라사대, “밤새 깎아 만든 앱이니 알람 하나는 제대로 울려야 한다.”</p>
+      <p class="pf-sign">— MY FLIGHTS, “한 번 탑승하면 끝까지 책임지는 항공편 추적기.”</p>
 
     </section>
 
   </section>
 
-  <!-- ======================= 업데이트 ======================= -->
-  <section class="panel" id="panel-update" role="tabpanel" aria-labelledby="tab-update" hidden>
+  <!-- ======================= 업데이트 (?mode=update) ======================= -->
+  <section class="panel panel-narrow" id="panel-update" role="tabpanel" aria-labelledby="tab-update" hidden>
 
-    <article class="card latest-card">
+    <article class="card latest-card reveal">
       <div class="latest-head">
         <span class="badge-latest">LATEST</span>
         <time class="latest-date" id="latest-date" hidden></time>
@@ -1181,7 +2028,7 @@
             <span class="btn-sub" data-download-sub hidden></span>
           </span>
         </button>
-        <p class="download-note" data-download-note>최신 APK가 곧 업로드돼요 — 박근수가 막 구워서 여기 올려둘 예정이에요.</p>
+        <p class="download-note" data-download-note>최신 APK가 곧 업로드돼요 — 새 버전을 준비 중이에요.</p>
       </div>
 
       <div class="notice">
@@ -1190,8 +2037,8 @@
       </div>
     </article>
 
-    <article class="card">
-      <h2 class="section-title">지금까지 고친 것들 (박근수의 밤샘 기록)</h2>
+    <article class="card reveal">
+      <h2 class="section-title">업데이트 기록</h2>
       <div class="history-list" id="history-list"></div>
       <p class="empty-text" id="history-empty">업데이트 기록을 불러오는 중…</p>
     </article>
@@ -1202,8 +2049,196 @@
 
   </section>
 
+  <!-- ======================= 베타 신청 (?mode=beta) ======================= -->
+  <section class="panel panel-narrow" id="panel-beta" role="tabpanel" aria-labelledby="tab-beta" hidden>
+
+    <div class="beta-head reveal">
+      <span class="pill pill-beta"><i class="dot" aria-hidden="true"></i>BETA · 선착순 10명</span>
+      <h2 class="beta-title">베타 테스터를 모십니다</h2>
+      <p class="beta-lead">1~2개월 안에 탑승할 비행기가 있다면 신청해 주세요. 확인 후 초대 토큰과 설치 안내를 개별적으로 드려요.</p>
+      <ul class="beta-facts">
+        <li><b>선착순 10명</b><span>전용 초대 토큰 발급</span></li>
+        <li><b>Android 전용</b><span>APK 직접 설치</span></li>
+        <li><b>언제든 중단</b><span>삭제 요청 시 즉시 파기</span></li>
+      </ul>
+    </div>
+
+    <div class="beta-notices reveal">
+      <p class="beta-free">현재 베타 기간 동안 <b>무료로 운영</b>되며, 정식 버전 전환 시 <b>초기 베타 참여자분들께 우선 혜택</b>을 드릴 예정이에요.</p>
+      <div class="beta-criteria">
+        <p><span class="crit-label">선정 기준</span>베타 권한(선착순이 아닌 <b>우선 선발 포함</b>)은 <b>실제로 가까운 시일 내 항공 스케줄 사용 예정이 있는 분</b> 위주로 선정돼요.</p>
+        <p><span class="crit-label">미사용 안내</span>베타 권한을 부여받은 뒤 <b>실제 사용(항공편 등록·테스트)이 없는 경우</b>, 권한이 회수되어 다음 대기자에게 양도될 수 있어요.</p>
+      </div>
+      <p class="beta-feedback-line">베타 기간 동안 버그 제보·기능 제안·불편 사항을 <b>피드백 탭</b>에서 상시 접수합니다. <button class="inline-btn" type="button" data-goto="feedback">피드백 보내기 →</button></p>
+    </div>
+
+    <article class="card beta-card reveal" id="beta-form-card">
+      <form id="beta-form" novalidate>
+        <div class="form-alert" id="beta-alert" role="alert" hidden></div>
+
+        <div class="field">
+          <label class="field-label" for="beta-nickname">1. 닉네임 (또는 호칭) <span class="req">필수</span></label>
+          <input class="input" id="beta-nickname" name="nickname" type="text" maxlength="500" autocomplete="nickname" placeholder="예: 하늘길나그네" required>
+          <p class="field-err" id="err-nickname" data-err-for="nickname" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="beta-contact">2. 연락 받으실 곳 <span class="req">필수</span></label>
+          <input class="input" id="beta-contact" name="contact" type="text" maxlength="500" autocomplete="email" placeholder="이메일 또는 카카오톡 오픈채팅 링크/ID" required>
+          <p class="field-err" id="err-contact" data-err-for="contact" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="beta-device">3. 사용 중인 스마트폰 기종 및 Android 버전 <span class="req">필수</span></label>
+          <input class="input" id="beta-device" name="device" type="text" maxlength="500" placeholder="예: 갤럭시 S25 울트라 / Android 16" required>
+          <p class="field-err" id="err-device" data-err-for="device" hidden></p>
+        </div>
+
+        <fieldset class="field-set field" id="beta-routes" data-field="routes">
+          <legend class="field-label">4. 1~2개월 내 탑승 예정 노선 <span class="req">필수 · 복수 선택</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="routes" value="국내선"><span>국내선</span></label>
+            <label class="choice"><input type="checkbox" name="routes" value="일본 노선"><span>일본 노선</span></label>
+            <label class="choice"><input type="checkbox" name="routes" value="기타 해외 노선"><span>기타 해외 노선</span></label>
+            <label class="choice"><input type="checkbox" name="routes" value="아직 확정 일정은 없으나 미리 써보고 싶어요"><span>아직 확정 일정은 없으나 미리 써보고 싶어요</span></label>
+          </div>
+          <p class="field-err" id="err-routes" data-err-for="routes" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="beta-schedule">5. 예정된 출발 시기 / 주요 항공사 <span class="req req-opt">선택</span></label>
+          <input class="input" id="beta-schedule" name="schedule" type="text" maxlength="500" placeholder="예: 1월 중순 · 대한항공 / 제주항공">
+          <p class="field-err" id="err-schedule" data-err-for="schedule" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="beta-feedback">6. 평소 항공편 앱에서 아쉬웠던 점이나 기대하는 기능 <span class="req req-opt">선택</span></label>
+          <textarea class="textarea" id="beta-feedback" name="feedback" maxlength="500" placeholder="예: 수하물이 나오는 벨트 번호가 자주 바뀌어요. 알림이 제때 왔으면 좋겠어요."></textarea>
+          <p class="field-err" id="err-feedback" data-err-for="feedback" hidden></p>
+        </div>
+
+        <fieldset class="field-set field" id="beta-consent-field" data-field="consent">
+          <legend class="field-label">7. 베타 운영 및 개인정보 저장 안내 동의 <span class="req">필수</span></legend>
+          <label class="consent">
+            <input type="checkbox" id="beta-consent" name="consent" value="true">
+            <span>비공식 개인 개발 베타 앱이며, 연락처와 등록 항공편 정보는 서비스 운영 목적 시트에 저장됩니다. 참여 중단 및 삭제 요청 시 즉시 파기합니다.</span>
+          </label>
+          <p class="consent-extra"><b>운영 기준 안내</b> — 베타 권한은 <b>실제로 가까운 시일 내 항공 스케줄 사용 예정이 있는 분</b> 위주로 선정되며(우선 선발 포함), 부여 후 <b>실제 사용(항공편 등록·테스트)이 없으면</b> 권한이 회수되어 다음 대기자에게 양도될 수 있습니다.</p>
+          <p class="field-err" id="err-consent" data-err-for="consent" hidden></p>
+        </fieldset>
+
+        <!-- honeypot: 사람에게는 보이지 않는 숨김 필드. 채워져 있으면 서버가 스팸으로 차단한다. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="beta-website">Website</label>
+          <input id="beta-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="btn btn-primary beta-submit" id="beta-submit" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          <span class="btn-text">
+            <span class="btn-main" data-beta-submit-label>베타 신청 보내기</span>
+          </span>
+        </button>
+        <p class="form-note">보내기를 누르면 위 7번 안내에 동의한 것으로 봅니다. 신청 내용은 베타 운영 목적으로만 사용해요.</p>
+      </form>
+    </article>
+
+    <article class="card success-card reveal" id="beta-success" role="status" tabindex="-1" hidden>
+      <div class="success-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <p class="success-no" id="beta-success-no"></p>
+      <h2 class="success-title" id="beta-success-title">신청이 접수됐어요</h2>
+      <p class="success-msg" id="beta-success-msg"></p>
+      <button class="btn btn-ghost" type="button" data-goto="about">소개 페이지로 돌아가기</button>
+    </article>
+
+  </section>
+
+  <!-- ======================= 피드백 (?mode=feedback) ======================= -->
+  <section class="panel panel-narrow" id="panel-feedback" role="tabpanel" aria-labelledby="tab-feedback" hidden>
+
+    <div class="beta-head reveal">
+      <span class="pill pill-fb"><i class="dot" aria-hidden="true"></i>FEEDBACK · 상시 접수</span>
+      <h2 class="beta-title">어떤 점이든 들려주세요</h2>
+      <p class="beta-lead">버그 제보, 기능 제안, 불편 사항, 응원의 한마디까지 — 베타 기간 동안 피드백을 상시 접수합니다. 확인 후 빠르게 반영할게요.</p>
+      <ul class="beta-facts">
+        <li><b>🐞 버그 제보</b><span>화면과 상황을 함께 알려주세요</span></li>
+        <li><b>💡 기능 제안</b><span>있으면 좋을 기능 아이디어</span></li>
+        <li><b>😥 불편 사항</b><span>작은 불편도 환영이에요</span></li>
+      </ul>
+    </div>
+
+    <article class="card beta-card reveal" id="feedback-form-card">
+      <form id="feedback-form" novalidate>
+        <div class="form-alert" id="feedback-alert" role="alert" hidden></div>
+
+        <fieldset class="field-set field" id="feedback-category-field" data-field="category">
+          <legend class="field-label">1. 어떤 이야기인가요? <span class="req">필수 · 하나 선택</span></legend>
+          <div class="choices choices-2">
+            <label class="choice"><input type="radio" name="category" value="버그 제보"><span>🐞 버그 제보</span></label>
+            <label class="choice"><input type="radio" name="category" value="기능 제안"><span>💡 기능 제안</span></label>
+            <label class="choice"><input type="radio" name="category" value="불편 사항"><span>😥 불편 사항</span></label>
+            <label class="choice"><input type="radio" name="category" value="응원·후기"><span>❤️ 응원·후기</span></label>
+          </div>
+          <p class="field-err" id="err-category" data-err-for="category" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="feedback-flightno">2. 관련 항공편명 · 노선 <span class="req req-opt">선택</span></label>
+          <input class="input" id="feedback-flightno" name="flightNo" type="text" maxlength="60" placeholder="예: TW669 / ICN→RMQ">
+          <p class="field-err" id="err-flightNo" data-err-for="flightNo" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="feedback-device">3. 사용 기종 / 앱 버전 <span class="req req-opt">선택</span></label>
+          <input class="input" id="feedback-device" name="deviceVersion" type="text" maxlength="100" placeholder="예: 갤럭시 S25 울트라 / v1.29.15">
+          <p class="field-err" id="err-deviceVersion" data-err-for="deviceVersion" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="feedback-message">4. 상세 내용 <span class="req">필수</span></label>
+          <textarea class="textarea" id="feedback-message" name="message" maxlength="1000" placeholder="어떤 상황이었는지, 기대한 동작은 무엇이었는지 적어 주시면 큰 도움이 돼요." required></textarea>
+          <p class="char-count" id="feedback-count" aria-live="off">0 / 1000</p>
+          <p class="field-err" id="err-message" data-err-for="message" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="feedback-contact">5. 답변 받을 연락처 <span class="req req-opt">선택</span></label>
+          <input class="input" id="feedback-contact" name="contact" type="text" maxlength="200" autocomplete="email" placeholder="이메일 또는 오픈카톡 ID (답변이 필요할 때만)">
+          <p class="field-err" id="err-feedback-contact" data-err-for="contact" hidden></p>
+        </div>
+
+        <!-- honeypot: 사람에게는 보이지 않는 숨김 필드. 채워져 있으면 서버가 스팸으로 차단한다. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="feedback-website">Website</label>
+          <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="btn btn-primary beta-submit" id="feedback-submit" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          <span class="btn-text">
+            <span class="btn-main" data-feedback-submit-label>피드백 보내기</span>
+          </span>
+        </button>
+        <p class="form-note">보내주신 내용은 서비스 개선 목적으로만 사용해요. 답변용 연락처를 남기시면 확인 후 연락드릴게요.</p>
+      </form>
+    </article>
+
+    <article class="card success-card reveal" id="feedback-success" role="status" tabindex="-1" hidden>
+      <div class="success-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <p class="success-no" id="feedback-success-no"></p>
+      <h2 class="success-title" id="feedback-success-title">피드백이 접수됐어요</h2>
+      <p class="success-msg" id="feedback-success-msg"></p>
+      <button class="btn btn-ghost" type="button" data-goto="about">소개 페이지로 돌아가기</button>
+    </article>
+
+  </section>
+
   <footer class="footer">
-    <p>MY FLIGHTS · 박근수가 직접 깎아 만든 내 항공 탑승정보</p>
+    <p>MY FLIGHTS · 실시간 항공편 추적 앱</p>
     <p><a href="https://github.com/parkgeunsu26/myflights-releases/releases" data-release-link target="_blank" rel="noopener">GitHub Releases ↗</a></p>
   </footer>
 
@@ -1220,8 +2255,23 @@
   var VERSION_URL = 'version.json';
   var DEFAULT_DOWNLOAD_URL = 'https://github.com/parkgeunsu26/myflights-releases/releases/latest';
   var DEFAULT_RELEASE_URL = 'https://github.com/parkgeunsu26/myflights-releases/releases';
-  var NOTE_NOT_READY = '최신 APK가 곧 업로드돼요 — 박근수가 막 구워서 여기 올려둘 예정이에요.';
+  var NOTE_NOT_READY = '최신 APK가 곧 업로드돼요 — 새 버전을 준비 중이에요.';
   var NOTE_FALLBACK = '최신 APK 정보를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.';
+
+  /* 베타 신청 접수 (Apps Script v98 · JSONP GET — CORS 없이 응답을 읽는다) */
+  var BETA_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxXXtpyZGeTKNGHEBIildlQH0T3EKuUnQLzk4LpM6GSh0lJnCHHim8DpCuyWw2Qnw25-g/exec';
+  var BETA_CALLBACK = 'onBetaSubmit';
+  var BETA_TIMEOUT_MS = 15000;
+
+  var THEME_KEY = 'mf_site_theme';
+  var VALID_MODES = { about: 1, install: 1, update: 1, beta: 1, feedback: 1 };
+  var MODE_TITLES = {
+    about: 'MY FLIGHTS · 실시간 항공편 추적',
+    install: 'MY FLIGHTS · 처음 설치하기',
+    update: 'MY FLIGHTS · 업데이트',
+    beta: 'MY FLIGHTS · 베타 신청',
+    feedback: 'MY FLIGHTS · 피드백'
+  };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -1230,7 +2280,9 @@
   function setText(sel, text) { var el = $(sel); if (el) el.textContent = text; }
   function hide(sel) { var el = $(sel); if (el) el.hidden = true; }
   function show(sel) { var el = $(sel); if (el) el.hidden = false; }
-
+  function prefersReducedMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
   function formatDate(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(toText(s));
     if (!m) return toText(s);
@@ -1238,21 +2290,87 @@
   }
 
   /* ------------------------------------------------------------------
-     탭 전환 ( ?mode=update → 업데이트 / ?mode=install 또는 없음 → 처음 설치하기 )
+     테마 — 기본은 시스템 설정(자동), 토글을 누르면 라이트/다크를 고정한다.
   ------------------------------------------------------------------ */
-  var tablist = $('.tabs');
-  var tabs = $$('.tab');
-  var panels = { install: $('#panel-install'), update: $('#panel-update') };
-  var currentMode = null;
+  function readStoredTheme() {
+    try {
+      var v = localStorage.getItem(THEME_KEY);
+      return (v === 'light' || v === 'dark') ? v : null;
+    } catch (e) { return null; }
+  }
+  function systemPrefersDark() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; }
+  }
+  function effectiveTheme() {
+    var stored = readStoredTheme();
+    if (stored) return stored;
+    return systemPrefersDark() ? 'dark' : 'light';
+  }
+  function updateThemeButton() {
+    var btn = $('#theme-toggle');
+    if (!btn) return;
+    var isDark = effectiveTheme() === 'dark';
+    var label = isDark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  }
+  function applyTheme(theme) {
+    var root = document.documentElement;
+    if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+    else root.removeAttribute('data-theme');
+    updateThemeButton();
+  }
+  var themeBtn = $('#theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyTheme(next);
+    });
+  }
+  try {
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (!readStoredTheme()) updateThemeButton(); });
+  } catch (e) {}
+  applyTheme(readStoredTheme());
 
-  function readMode() {
-    var m = null;
-    try { m = new URLSearchParams(window.location.search).get('mode'); } catch (e) { m = null; }
-    return m === 'update' ? 'update' : 'install';
+  /* ------------------------------------------------------------------
+     탭 전환 (?mode=about|install|update|beta · 기본은 about)
+     · 기존 ?mode=install · ?mode=update 링크는 그대로 동작한다.
+  ------------------------------------------------------------------ */
+  function readQueryParam(search, name) {
+    var s = String(search || '').replace(/^\?/, '');
+    var parts = s ? s.split('&') : [];
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split('=');
+      var k = kv[0] || '';
+      try { k = decodeURIComponent(k.replace(/\+/g, ' ')); } catch (e) { k = kv[0] || ''; }
+      if (k === name) {
+        var raw = kv.slice(1).join('=');
+        try { return decodeURIComponent(raw.replace(/\+/g, ' ')); } catch (e2) { return raw; }
+      }
+    }
+    return null;
+  }
+  function parseModeFromSearch(search) {
+    var m = readQueryParam(search, 'mode');
+    return (m && VALID_MODES[m]) ? m : 'about';
   }
 
+  var tablist = $('.tabs');
+  var tabs = $$('.tab');
+  var panels = {
+    about: $('#panel-about'),
+    install: $('#panel-install'),
+    update: $('#panel-update'),
+    beta: $('#panel-beta'),
+    feedback: $('#panel-feedback')
+  };
+  var currentMode = null;
+
   function setTab(mode, syncUrl) {
-    if (mode !== 'update') mode = 'install';
+    if (!VALID_MODES[mode]) mode = 'about';
     var changed = currentMode !== null && currentMode !== mode;
     currentMode = mode;
 
@@ -1264,6 +2382,24 @@
     Object.keys(panels).forEach(function (k) {
       if (panels[k]) panels[k].hidden = (k !== mode);
     });
+    if (MODE_TITLES[mode]) document.title = MODE_TITLES[mode];
+    // 모바일 가로 스크롤 탭: 선택한 칩이 가운데에 오도록 스크롤한다.
+    try {
+      if (tablist && tablist.scrollWidth > tablist.clientWidth + 4) {
+        var activeTab = null;
+        for (var ti = 0; ti < tabs.length; ti++) {
+          if (tabs[ti].getAttribute('data-tab') === mode) { activeTab = tabs[ti]; break; }
+        }
+        if (activeTab) {
+          var targetLeft = activeTab.offsetLeft - (tablist.clientWidth - activeTab.offsetWidth) / 2;
+          if (typeof tablist.scrollTo === 'function') {
+            tablist.scrollTo({ left: Math.max(0, targetLeft), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          } else {
+            tablist.scrollLeft = Math.max(0, targetLeft);
+          }
+        }
+      }
+    } catch (e) {}
     if (syncUrl) {
       try {
         var url = new URL(window.location.href);
@@ -1299,10 +2435,32 @@
     btn.addEventListener('click', function () { setTab(btn.getAttribute('data-goto'), true); });
   });
 
-  window.addEventListener('popstate', function () { setTab(readMode(), false); });
+  window.addEventListener('popstate', function () { setTab(parseModeFromSearch(window.location.search), false); });
 
   /* ------------------------------------------------------------------
-     다운로드 버튼 (apkReady 에 따라 활성/대기)
+     스크롤 리빌 — IntersectionObserver 로 카드가 하나씩 펼쳐진다.
+     prefers-reduced-motion 이면 즉시 표시.
+  ------------------------------------------------------------------ */
+  function initReveal() {
+    var els = $$('.reveal');
+    if (!els.length) return;
+    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ------------------------------------------------------------------
+     다운로드 버튼 (apkReady 에 따라 활성/대기 · 2단 문구 유지)
   ------------------------------------------------------------------ */
   function formatApkSize(sizeBytes) {
     // version.json 의 sizeBytes(바이트)를 "4.52 MB" 형태로 바꾼다. 값이 없거나 이상하면 빈 문자열.
@@ -1312,7 +2470,7 @@
   }
 
   function setDownloadText(btn, subText) {
-    // 1줄은 항상 "APK 다운로드", 2줄은 "v1.29.8 · 4.52 MB"(용량 없으면 "v1.29.8"만, 버전도 없으면 2줄 숨김)
+    // 1줄은 항상 "APK 다운로드", 2줄은 "v1.29.13 · 4.52 MB"(용량 없으면 "v1.29.13"만, 버전도 없으면 2줄 숨김)
     var main = $('[data-download-label]', btn);
     if (main) main.textContent = 'APK 다운로드';
     var sub = $('[data-download-sub]', btn);
@@ -1325,7 +2483,6 @@
   function setDownload(ready, versionName, url, sizeBytes) {
     var href = url || DEFAULT_DOWNLOAD_URL;
     var sizeLabel = formatApkSize(sizeBytes);
-    // 버튼 2단 문구: 1줄 "APK 다운로드" + 2줄 "v1.29.8 · 4.52 MB" (모든 탭 공통)
     var subText = versionName ? ('v' + versionName + (sizeLabel ? ' · ' + sizeLabel : '')) : '';
     $$('[data-download-link]').forEach(function (a) {
       if (ready) {
@@ -1342,6 +2499,13 @@
       b.disabled = true;
     });
     $$('[data-download-note]').forEach(function (p) { p.hidden = ready; });
+  }
+
+  function setAppSizeText(data) {
+    var sizeLabel = formatApkSize(data && data.sizeBytes);
+    var sizeNum = sizeLabel ? sizeLabel.replace(/\s*MB$/, '') : '';
+    if (!sizeNum) return;
+    $$('[data-app-size]').forEach(function (el) { el.textContent = sizeNum; });
   }
 
   /* ------------------------------------------------------------------
@@ -1386,6 +2550,8 @@
 
     var chip = $('#install-latest');
     if (chip) chip.hidden = true;
+    var aboutVer = $('#about-version');
+    if (aboutVer) aboutVer.textContent = '최신 버전 확인 실패';
 
     var list = $('#history-list');
     if (list) clearNode(list);
@@ -1446,15 +2612,17 @@
     /* 다운로드 버튼 (모든 탭 공통) */
     setDownload(ready, name, downloadUrl, data.sizeBytes);
     $$('[data-download-note]').forEach(function (p) { p.textContent = NOTE_NOT_READY; });
+    setAppSizeText(data);
 
-    /* 처음 설치 탭: 최신 버전 칩 */
+    /* 처음 설치 탭 · 소개 탭: 최신 버전 칩 */
+    var chipText = name ? ('최신 버전 v' + name + (date ? ' · ' + formatDate(date) : '')) : '';
     var chip = $('#install-latest');
     if (chip) {
-      if (name) {
-        chip.textContent = '최신 버전 v' + name + (date ? ' · ' + formatDate(date) : '');
-        chip.hidden = false;
-      } else chip.hidden = true;
+      if (name) { chip.textContent = chipText; chip.hidden = false; }
+      else chip.hidden = true;
     }
+    var aboutVer = $('#about-version');
+    if (aboutVer) aboutVer.textContent = chipText || '최신 버전 준비 중';
 
     /* 지난 업데이트 기록 */
     var list = $('#history-list');
@@ -1508,7 +2676,7 @@
 
       if (empty) {
         empty.hidden = count > 0;
-        if (count === 0) empty.textContent = '아직 기록이 없어요. 박근수가 아직 밤을 안 샌 모양이에요.';
+        if (count === 0) empty.textContent = '아직 업데이트 기록이 없어요.';
       }
     }
 
@@ -1541,7 +2709,526 @@
 
   if (retryBtn) retryBtn.addEventListener('click', loadVersion);
 
-  setTab(readMode(), false);
+  /* ==================================================================
+     베타 신청 폼 (?mode=beta)
+     · Apps Script v98 action=submitBetaApplication (JSONP GET)
+     · 클라이언트 검증 → 15초 타임아웃 → 응답 코드별 한국어 안내
+  ================================================================== */
+
+  var BETA_FIELD_MAX_LEN = 500;
+  var BETA_ERROR_IDS = ['nickname', 'contact', 'device', 'routes', 'schedule', 'feedback', 'consent'];
+
+  /* 폼 값 읽기 (순수 함수 — 테스트 가능) */
+  function validateBetaForm(values) {
+    var v = values || {};
+    var errors = {};
+    var nickname = toText(v.nickname).trim();
+    var contact = toText(v.contact).trim();
+    var device = toText(v.device).trim();
+    var schedule = toText(v.schedule).trim();
+    var feedback = toText(v.feedback).trim();
+    var routes = Array.isArray(v.routes) ? v.routes : [];
+
+    if (!nickname) errors.nickname = '닉네임을 입력해 주세요.';
+    else if (nickname.length > BETA_FIELD_MAX_LEN) errors.nickname = '닉네임은 500자 이하로 입력해 주세요.';
+
+    if (!contact) errors.contact = '연락 받으실 곳을 입력해 주세요.';
+    else if (contact.length > BETA_FIELD_MAX_LEN) errors.contact = '연락처는 500자 이하로 입력해 주세요.';
+
+    if (!device) errors.device = '스마트폰 기종과 Android 버전을 입력해 주세요.';
+    else if (device.length > BETA_FIELD_MAX_LEN) errors.device = '기기 정보는 500자 이하로 입력해 주세요.';
+
+    if (!routes.length) errors.routes = '탑승 예정 노선을 하나 이상 선택해 주세요.';
+
+    if (schedule.length > BETA_FIELD_MAX_LEN) errors.schedule = '예정된 출발 시기는 500자 이하로 입력해 주세요.';
+    if (feedback.length > BETA_FIELD_MAX_LEN) errors.feedback = '아쉬웠던 점은 500자 이하로 입력해 주세요.';
+
+    if (v.consent !== true) errors.consent = '베타 운영 및 개인정보 저장 안내에 동의해 주세요.';
+
+    return { ok: Object.keys(errors).length === 0, errors: errors };
+  }
+
+  /* JSONP 요청 URL 만들기 (순수 함수 — 테스트 가능) */
+  function buildBetaUrl(endpoint, values, callbackName) {
+    var v = values || {};
+    var routes = Array.isArray(v.routes) ? v.routes.join(',') : toText(v.routes);
+    var params = [
+      ['action', 'submitBetaApplication'],
+      ['nickname', toText(v.nickname).trim()],
+      ['contact', toText(v.contact).trim()],
+      ['device', toText(v.device).trim()],
+      ['routes', routes],
+      ['schedule', toText(v.schedule).trim()],
+      ['feedback', toText(v.feedback).trim()],
+      ['consent', v.consent === true ? 'true' : 'false'],
+      ['honeypot', toText(v.honeypot).trim()],
+      ['callback', callbackName || BETA_CALLBACK]
+    ];
+    var qs = params.map(function (p) {
+      return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]);
+    }).join('&');
+    return endpoint + (endpoint.indexOf('?') >= 0 ? '&' : '?') + qs;
+  }
+
+  /* 서버 응답 → 화면 문구 (순수 함수 — 테스트 가능) */
+  function mapBetaResponse(res) {
+    if (!res || typeof res !== 'object') {
+      return { kind: 'error', code: 'INTERNAL', message: '신청 결과를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.' };
+    }
+    if (res.ok === true) {
+      var no = (typeof res.applicantNo === 'number' && isFinite(res.applicantNo)) ? res.applicantNo : null;
+      var noText = no === null ? '' : String(no);
+      if (res.waitlist === true) {
+        return {
+          kind: 'waitlist',
+          applicantNo: no,
+          title: '대기자로 등록됐어요',
+          message: '신청 완료! 선착순 10명 정원이 차서 대기자 #' + noText + '번으로 등록됐어요.'
+        };
+      }
+      return {
+        kind: 'success',
+        applicantNo: no,
+        title: '신청이 접수됐어요',
+        message: '신청 완료! 대기 순번 #' + noText + '번이에요. 확인 후 개별적으로 초대 토큰과 설치 안내를 드릴게요.'
+      };
+    }
+    var err = res.error || {};
+    var code = toText(err.code).toUpperCase() || 'INTERNAL';
+    var serverMsg = toText(err.message).trim();
+    var messages = {
+      VALIDATION: serverMsg || '입력 내용을 다시 확인해 주세요.',
+      DUPLICATE: '이미 같은 연락처로 신청하셨어요. 연락처를 다시 확인해 주세요.',
+      SPAM: '잘못된 요청으로 접수되지 않았어요. 새로고침 후 다시 시도해 주세요.',
+      BUSY: '지금 신청이 잠시 몰리고 있어요. 잠시 후 다시 시도해 주세요.',
+      STORAGE: '지금은 신청을 받을 수 없어요. 잠시 후 다시 시도해 주세요.',
+      TIMEOUT: '응답이 오지 않았어요. 잠시 후 다시 시도해 주세요. 같은 연락처로 다시 신청했을 때 중복 안내가 나오면 접수된 것이에요.',
+      NETWORK: '네트워크 연결을 확인한 뒤 다시 시도해 주세요.',
+      INTERNAL: '신청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.'
+    };
+    return { kind: 'error', code: code, message: messages[code] || serverMsg || messages.INTERNAL };
+  }
+
+  var betaForm = $('#beta-form');
+  var betaPending = null;   // 진행 중인 JSONP 요청
+  var betaSeq = 0;
+
+  function valOf(sel) {
+    var el = $(sel);
+    return el ? toText(el.value).trim() : '';
+  }
+
+  function collectBetaForm() {
+    var routes = $$('input[name="routes"]:checked').map(function (el) { return toText(el.value); });
+    var consentEl = $('#beta-consent');
+    return {
+      nickname: valOf('#beta-nickname'),
+      contact: valOf('#beta-contact'),
+      device: valOf('#beta-device'),
+      routes: routes,
+      schedule: valOf('#beta-schedule'),
+      feedback: valOf('#beta-feedback'),
+      consent: !!(consentEl && consentEl.checked),
+      honeypot: valOf('#beta-website')
+    };
+  }
+
+  function fieldControl(name) {
+    if (name === 'routes') return $('#beta-routes');
+    if (name === 'consent') return $('#beta-consent-field');
+    return document.getElementById('beta-' + name);
+  }
+
+  function clearFieldError(name) {
+    if (!name) return;
+    var msg = $('[data-err-for="' + name + '"]');
+    if (msg) { msg.hidden = true; msg.textContent = ''; }
+    var el = fieldControl(name);
+    if (el) el.removeAttribute('aria-invalid');
+    // routes 는 체크박스에 aria-invalid 를 따로 붙이지 않는다 (fieldset 으로 표시).
+  }
+
+  function clearAllBetaErrors() {
+    BETA_ERROR_IDS.forEach(clearFieldError);
+  }
+
+  function showBetaErrors(errors) {
+    clearAllBetaErrors();
+    var first = null;
+    BETA_ERROR_IDS.forEach(function (name) {
+      var msgText = errors && errors[name];
+      if (!msgText) return;
+      var msg = $('[data-err-for="' + name + '"]');
+      if (msg) { msg.textContent = msgText; msg.hidden = false; }
+      var el = fieldControl(name);
+      if (el) el.setAttribute('aria-invalid', 'true');
+      if (!first && el) first = el;
+    });
+    if (first) {
+      try { first.focus({ preventScroll: false }); } catch (e) { try { first.focus(); } catch (e2) {} }
+    }
+  }
+
+  function showBetaAlert(message) {
+    var box = $('#beta-alert');
+    if (!box) return;
+    if (!message) { box.hidden = true; box.textContent = ''; return; }
+    box.textContent = message;
+    box.hidden = false;
+    try { box.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+  }
+
+  function setBetaBusy(busy) {
+    var btn = $('#beta-submit');
+    if (!btn) return;
+    btn.disabled = !!busy;
+    btn.setAttribute('aria-busy', busy ? 'true' : 'false');
+    var label = $('[data-beta-submit-label]', btn);
+    if (label) label.textContent = busy ? '신청 중…' : '베타 신청 보내기';
+  }
+
+  function handleBetaResult(res) {
+    setBetaBusy(false);
+    var m = mapBetaResponse(res);
+    if (m.kind === 'success' || m.kind === 'waitlist') {
+      showBetaAlert('');
+      var formCard = $('#beta-form-card');
+      var success = $('#beta-success');
+      if (formCard) formCard.hidden = true;
+      if (success) {
+        success.hidden = false;
+        success.setAttribute('data-kind', m.kind);
+        setText('#beta-success-no', m.applicantNo !== null && m.applicantNo !== undefined ? '#' + m.applicantNo : '');
+        setText('#beta-success-title', m.title);
+        setText('#beta-success-msg', m.message);
+        try { success.focus({ preventScroll: true }); } catch (e) {}
+        try { success.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e2) {}
+      }
+    } else {
+      showBetaAlert(m.message);
+    }
+  }
+
+  /* JSONP 콜백 — 서버가 onBetaSubmit({...}); 를 실행하면 여기로 들어온다. */
+  window.onBetaSubmit = function (res) {
+    var pending = betaPending;
+    if (pending && typeof pending.finish === 'function') pending.finish(res);
+  };
+
+  /* 공용 JSONP 요청기 — <script> 태그로 GET 요청을 보내고 콜백 응답을 받는다.
+     · 15초 타임아웃 · 네트워크 오류 · 콜백 없는 로드까지 모두 오류로 정리한다. */
+  function runJsonp(url, onDone) {
+    var script = document.createElement('script');
+    var pending = { script: script, timer: null, settled: false, finish: null };
+    pending.finish = function (res) {
+      if (pending.settled) return;
+      pending.settled = true;
+      if (pending.timer) { clearTimeout(pending.timer); pending.timer = null; }
+      try { if (script.parentNode) script.parentNode.removeChild(script); } catch (e) {}
+      onDone(res);
+    };
+    pending.timer = setTimeout(function () {
+      pending.finish({ ok: false, error: { code: 'TIMEOUT', message: '' } });
+    }, BETA_TIMEOUT_MS);
+    script.async = true;
+    script.onerror = function () {
+      pending.finish({ ok: false, error: { code: 'NETWORK', message: '' } });
+    };
+    script.onload = function () {
+      // 콜백이 실행됐으면 콜백 안에서 이미 정리됐다. 콜백 없이 로드가 끝난 경우만 오류 처리.
+      if (!pending.settled) pending.finish({ ok: false, error: { code: 'INTERNAL', message: '' } });
+    };
+    script.src = url;
+    (document.head || document.body || document.documentElement).appendChild(script);
+    return pending;
+  }
+
+  function submitBeta(values) {
+    if (betaPending) return;   // 중복 제출 방지
+    var url = buildBetaUrl(BETA_ENDPOINT, values, BETA_CALLBACK);
+    betaPending = runJsonp(url, function (res) {
+      betaPending = null;
+      handleBetaResult(res);
+    });
+  }
+
+  if (betaForm) {
+    betaForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (betaPending) return;
+      var values = collectBetaForm();
+      var v = validateBetaForm(values);
+      if (!v.ok) {
+        showBetaAlert('');
+        showBetaErrors(v.errors);
+        return;
+      }
+      clearAllBetaErrors();
+      showBetaAlert('');
+      setBetaBusy(true);
+      submitBeta(values);
+    });
+
+    // 입력을 고치면 그 칸의 오류 표시를 즉시 지운다.
+    betaForm.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t && t.name) clearFieldError(t.name);
+    });
+    betaForm.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t && t.name) clearFieldError(t.name);
+    });
+  }
+
+  /* ==================================================================
+     피드백 폼 (?mode=feedback)
+     · Apps Script v99 action=submitFeedback (JSONP GET)
+     · 유형(필수) · 항공편명·노선(선택) · 기종·앱 버전(선택) · 상세 내용(필수, 1000자) · 연락처(선택)
+  ================================================================== */
+
+  var FEEDBACK_CALLBACK = 'onFeedbackSubmit';
+  var FEEDBACK_LIMITS = { category: 40, flightNo: 60, deviceVersion: 100, message: 1000, contact: 200 };
+  var FEEDBACK_FIELDS = ['category', 'flightNo', 'deviceVersion', 'message', 'contact'];
+
+  /* 폼 값 검증 (순수 함수 — 테스트 가능) */
+  function validateFeedbackForm(values) {
+    var v = values || {};
+    var errors = {};
+    var category = toText(v.category).trim();
+    var flightNo = toText(v.flightNo).trim();
+    var deviceVersion = toText(v.deviceVersion).trim();
+    var message = toText(v.message).trim();
+    var contact = toText(v.contact).trim();
+
+    if (!category) errors.category = '이야기 유형을 하나 선택해 주세요.';
+    else if (category.length > FEEDBACK_LIMITS.category) errors.category = '유형은 40자 이하로 입력해 주세요.';
+
+    if (flightNo.length > FEEDBACK_LIMITS.flightNo) errors.flightNo = '항공편명·노선은 60자 이하로 입력해 주세요.';
+    if (deviceVersion.length > FEEDBACK_LIMITS.deviceVersion) errors.deviceVersion = '기종·앱 버전은 100자 이하로 입력해 주세요.';
+
+    if (!message) errors.message = '상세 내용을 입력해 주세요.';
+    else if (message.length > FEEDBACK_LIMITS.message) errors.message = '상세 내용은 1000자 이하로 입력해 주세요.';
+
+    if (contact.length > FEEDBACK_LIMITS.contact) errors.contact = '연락처는 200자 이하로 입력해 주세요.';
+
+    return { ok: Object.keys(errors).length === 0, errors: errors };
+  }
+
+  /* JSONP 요청 URL 만들기 (순수 함수 — 테스트 가능) */
+  function buildFeedbackUrl(endpoint, values, callbackName) {
+    var v = values || {};
+    var params = [
+      ['action', 'submitFeedback'],
+      ['category', toText(v.category).trim()],
+      ['flightNo', toText(v.flightNo).trim()],
+      ['deviceVersion', toText(v.deviceVersion).trim()],
+      ['message', toText(v.message).trim()],
+      ['contact', toText(v.contact).trim()],
+      ['honeypot', toText(v.honeypot).trim()],
+      ['callback', callbackName || FEEDBACK_CALLBACK]
+    ];
+    var qs = params.map(function (p) {
+      return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]);
+    }).join('&');
+    return endpoint + (endpoint.indexOf('?') >= 0 ? '&' : '?') + qs;
+  }
+
+  /* 서버 응답 → 화면 문구 (순수 함수 — 테스트 가능) */
+  function mapFeedbackResponse(res) {
+    if (!res || typeof res !== 'object') {
+      return { kind: 'error', code: 'INTERNAL', message: '피드백 결과를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.' };
+    }
+    if (res.ok === true) {
+      var no = (typeof res.feedbackNo === 'number' && isFinite(res.feedbackNo)) ? res.feedbackNo : null;
+      return {
+        kind: 'success',
+        feedbackNo: no,
+        title: '피드백이 접수됐어요',
+        message: '소중한 피드백 #' + (no === null ? '' : String(no)) + '번 감사합니다! 확인 후 빠르게 반영할게요.'
+      };
+    }
+    var err = res.error || {};
+    var code = toText(err.code).toUpperCase() || 'INTERNAL';
+    var serverMsg = toText(err.message).trim();
+    var messages = {
+      VALIDATION: serverMsg || '입력 내용을 다시 확인해 주세요.',
+      SPAM: '잘못된 요청으로 접수되지 않았어요. 새로고침 후 다시 시도해 주세요.',
+      BUSY: '지금 접수가 잠시 몰리고 있어요. 잠시 후 다시 시도해 주세요.',
+      STORAGE: '지금은 피드백을 받을 수 없어요. 잠시 후 다시 시도해 주세요.',
+      TIMEOUT: '응답이 오지 않았어요. 잠시 후 다시 시도해 주세요.',
+      NETWORK: '네트워크 연결을 확인한 뒤 다시 시도해 주세요.',
+      INTERNAL: '피드백을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.'
+    };
+    return { kind: 'error', code: code, message: messages[code] || serverMsg || messages.INTERNAL };
+  }
+
+  var feedbackForm = $('#feedback-form');
+  var feedbackPending = null;
+
+  function feedbackControl(name) {
+    if (name === 'category') return $('#feedback-category-field');
+    if (name === 'message') return $('#feedback-message');
+    if (name === 'contact') return $('#feedback-contact');
+    if (name === 'flightNo') return $('#feedback-flightno');
+    if (name === 'deviceVersion') return $('#feedback-device');
+    return null;
+  }
+
+  function collectFeedbackForm() {
+    var catEl = $('input[name="category"]:checked');
+    var msgEl = $('#feedback-message');
+    return {
+      category: catEl ? toText(catEl.value) : '',
+      flightNo: valOf('#feedback-flightno'),
+      deviceVersion: valOf('#feedback-device'),
+      message: msgEl ? toText(msgEl.value).trim() : '',
+      contact: valOf('#feedback-contact'),
+      honeypot: valOf('#feedback-website')
+    };
+  }
+
+  function clearFeedbackFieldError(name) {
+    if (!name) return;
+    var msg = $('[data-err-for="' + name + '"]');
+    if (msg) { msg.hidden = true; msg.textContent = ''; }
+    var el = feedbackControl(name);
+    if (el) el.removeAttribute('aria-invalid');
+  }
+
+  function clearAllFeedbackErrors() {
+    FEEDBACK_FIELDS.forEach(clearFeedbackFieldError);
+  }
+
+  function showFeedbackErrors(errors) {
+    clearAllFeedbackErrors();
+    var first = null;
+    FEEDBACK_FIELDS.forEach(function (name) {
+      var msgText = errors && errors[name];
+      if (!msgText) return;
+      var msg = $('[data-err-for="' + name + '"]');
+      if (msg) { msg.textContent = msgText; msg.hidden = false; }
+      var el = feedbackControl(name);
+      if (el) el.setAttribute('aria-invalid', 'true');
+      if (!first && el) first = el;
+    });
+    if (first) {
+      try { first.focus({ preventScroll: false }); } catch (e) { try { first.focus(); } catch (e2) {} }
+    }
+  }
+
+  function showFeedbackAlert(message) {
+    var box = $('#feedback-alert');
+    if (!box) return;
+    if (!message) { box.hidden = true; box.textContent = ''; return; }
+    box.textContent = message;
+    box.hidden = false;
+    try { box.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+  }
+
+  function setFeedbackBusy(busy) {
+    var btn = $('#feedback-submit');
+    if (!btn) return;
+    btn.disabled = !!busy;
+    btn.setAttribute('aria-busy', busy ? 'true' : 'false');
+    var label = $('[data-feedback-submit-label]', btn);
+    if (label) label.textContent = busy ? '보내는 중…' : '피드백 보내기';
+  }
+
+  function handleFeedbackResult(res) {
+    setFeedbackBusy(false);
+    var m = mapFeedbackResponse(res);
+    if (m.kind === 'success') {
+      showFeedbackAlert('');
+      var formCard = $('#feedback-form-card');
+      var success = $('#feedback-success');
+      if (formCard) formCard.hidden = true;
+      if (success) {
+        success.hidden = false;
+        setText('#feedback-success-no', m.feedbackNo !== null && m.feedbackNo !== undefined ? '#' + m.feedbackNo : '');
+        setText('#feedback-success-title', m.title);
+        setText('#feedback-success-msg', m.message);
+        try { success.focus({ preventScroll: true }); } catch (e) {}
+        try { success.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e2) {}
+      }
+    } else {
+      showFeedbackAlert(m.message);
+    }
+  }
+
+  window.onFeedbackSubmit = function (res) {
+    var pending = feedbackPending;
+    if (pending && typeof pending.finish === 'function') pending.finish(res);
+  };
+
+  function submitFeedback(values) {
+    if (feedbackPending) return;
+    var url = buildFeedbackUrl(BETA_ENDPOINT, values, FEEDBACK_CALLBACK);
+    feedbackPending = runJsonp(url, function (res) {
+      feedbackPending = null;
+      handleFeedbackResult(res);
+    });
+  }
+
+  function updateFeedbackCount() {
+    var el = $('#feedback-message');
+    var count = $('#feedback-count');
+    if (!el || !count) return;
+    var len = toText(el.value).length;
+    count.textContent = len + ' / ' + FEEDBACK_LIMITS.message;
+    count.classList.toggle('is-near', len >= 900 && len <= FEEDBACK_LIMITS.message);
+    count.classList.toggle('is-over', len > FEEDBACK_LIMITS.message);
+  }
+
+  if (feedbackForm) {
+    feedbackForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (feedbackPending) return;
+      var values = collectFeedbackForm();
+      var v = validateFeedbackForm(values);
+      if (!v.ok) {
+        showFeedbackAlert('');
+        showFeedbackErrors(v.errors);
+        return;
+      }
+      clearAllFeedbackErrors();
+      showFeedbackAlert('');
+      setFeedbackBusy(true);
+      submitFeedback(values);
+    });
+    feedbackForm.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t && t.name) clearFeedbackFieldError(t.name);
+      if (t && t.id === 'feedback-message') updateFeedbackCount();
+    });
+    feedbackForm.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t && t.name) clearFeedbackFieldError(t.name);
+    });
+    updateFeedbackCount();
+  }
+
+  /* 테스트 전용 훅 — 페이지에서는 아무 것도 노출하지 않는다(quickjs 단위 테스트에서만 사용). */
+  if (typeof window !== 'undefined' && window.__MF_TEST__) {
+    window.__MFCore = {
+      parseModeFromSearch: parseModeFromSearch,
+      formatApkSize: formatApkSize,
+      validateBetaForm: validateBetaForm,
+      buildBetaUrl: buildBetaUrl,
+      mapBetaResponse: mapBetaResponse,
+      validateFeedbackForm: validateFeedbackForm,
+      buildFeedbackUrl: buildFeedbackUrl,
+      mapFeedbackResponse: mapFeedbackResponse,
+      BETA_ENDPOINT: BETA_ENDPOINT,
+      BETA_CALLBACK: BETA_CALLBACK,
+      FEEDBACK_CALLBACK: FEEDBACK_CALLBACK,
+      BETA_TIMEOUT_MS: BETA_TIMEOUT_MS,
+      FEEDBACK_LIMITS: FEEDBACK_LIMITS
+    };
+  }
+
+  /* 초기화 */
+  setTab(parseModeFromSearch(window.location.search), false);
+  initReveal();
   loadVersion();
 })();
 </script>
