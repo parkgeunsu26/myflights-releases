@@ -1,23 +1,33 @@
 {
-  "latestVersionCode": 61,
-  "latestVersionName": "1.29.19",
-  "minVersionCode": 61,
+  "latestVersionCode": 62,
+  "latestVersionName": "1.29.20",
+  "minVersionCode": 62,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.19/MY_FLIGHTS_v1.29.19.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.19",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.19",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.20/MY_FLIGHTS_v1.29.20.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.20",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.20",
   "apkReady": true,
-  "sha256": "943c73b95bdf0dd45a4912fb6f250c6d0ca90666eb4351687852bfe1204958c5",
-  "sizeBytes": 4791722,
-  "summary": "실시간 도착 지연 계산 기준과 상단 카운트다운·배너 문구를 통일했어요. 활주로 착륙 예정 취소선도 함께 표시돼요.",
+  "sha256": "ba11b981347d1028cada1a44e2354e5c71c9641d4147e67a9cb435db0fa39be6",
+  "sizeBytes": 4791718,
+  "summary": "항공편 삭제가 누르는 즉시 반영될 만큼 훨씬 빨라졌어요. 출발·도착 시각 변경 알림도 이제 실제 바뀐 시각으로 정확하게 알려줘요.",
   "notes": [
-    "도착 지연 계산을 예정 시각(STA) 기준으로 통일해 실시간 추정과 변경 배너의 분수가 딱 맞아요.",
-    "상단 카운트다운을 타임라인 활주로 착륙 시각과 맞추고, 착륙 기준·게이트 기준을 분명히 적었어요.",
-    "활주로 착륙 시간이 예정보다 5분 이상 달라지면 원래 시각 취소선이 함께 표시돼요."
+    "항공편을 지우면 이제 로딩을 기다리지 않고 누르는 즉시 목록에서 사라져요. 여러 편을 한 번에 지워도 한 번의 요청으로 처리해 훨씬 빨라요.",
+    "삭제가 실패한 항공편은 원래 자리와 환승 연결 그대로 자동으로 되돌려 놓아요.",
+    "출발·도착 시각이 바뀌었을 때 '19:35 → 19:35'처럼 같은 시각이 두 번 보이거나 분수가 안 맞던 알림을 고쳐, 이제 '20:30 → 19:35 · 55분 빨라졌어요'처럼 정확하게 알려줘요."
   ],
   "history": [
+    {
+      "versionName": "1.29.20",
+      "versionCode": 62,
+      "date": "2026-12-27",
+      "changes": [
+        "항공편을 지우면 이제 로딩을 기다리지 않고 누르는 즉시 목록에서 사라져요. 여러 편을 한 번에 지워도 한 번의 요청으로 처리해 훨씬 빨라요.",
+        "삭제가 실패한 항공편은 원래 자리와 환승 연결 그대로 자동으로 되돌려 놓아요.",
+        "출발·도착 시각이 바뀌었을 때 '19:35 → 19:35'처럼 같은 시각이 두 번 보이거나 분수가 안 맞던 알림을 고쳐, 이제 '20:30 → 19:35 · 55분 빨라졌어요'처럼 정확하게 알려줘요."
+      ]
+    },
     {
       "versionName": "1.29.19",
       "versionCode": 61,
