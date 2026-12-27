@@ -1,20 +1,43 @@
 {
-  "latestVersionCode": 37,
-  "latestVersionName": "1.24.0",
-  "minVersionCode": 37,
+  "latestVersionCode": 40,
+  "latestVersionName": "1.27.0",
+  "minVersionCode": 40,
   "forceUpdate": true,
-  "updatedAt": "2026-12-26",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.24.0/MY_FLIGHTS_v1.24.0.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.24.0",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.24.0",
+  "updatedAt": "2026-12-27",
+  "releasedAt": "2026-12-27",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.27.0/MY_FLIGHTS_v1.27.0.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.27.0",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.27.0",
   "apkReady": true,
-  "summary": "새 위젯 3종·미리보기·투명도 조절 · 도착 타임라인 오류 수정",
+  "sha256": "863a83c7e390e849575067fc1cdcd0ca50d3b5286998d1039e660a457bca0e89",
+  "sizeBytes": 8046074,
+  "summary": "회항 전용 안내·수하물 수취대·공항 한글화·공항 변경 환승 (v1.25.0~v1.27.0 통합)",
   "notes": [
-    "홈 화면 위젯이 4×1·4×2에 더해 2×2·2×1·1×2까지 총 5종으로 늘었고, 위젯 고를 때도 빈 흰 네모 대신 실제 비행 카드 미리보기가 보여요.",
-    "앱 상단 더보기 메뉴에서 위젯 배경 투명도(0%~100%)를 내 맘대로 조절할 수 있어요. 글씨와 로고는 항상 또렷하게 유지됩니다.",
-    "비행기가 아직 하늘에 있는데 상세 타임라인에 옛날 시각이나 이미 지난 착륙 시각이 뜨던 오류를 바로잡았어요."
+    "회항한 비행기를 '결항'이라고 오해하지 않게 전용 안내와 바뀐 도착 공항을 바로 보여 드려요.",
+    "게이트 도착 뒤엔 진행 바를 치우고 '수하물 수취대 N번'을 시원하게 띄워 드려요.",
+    "'ICN' 대신 '인천공항'처럼 전세계 공항 이름을 한글로 편하게 읽어 드려요.",
+    "같은 편 푸시 알림이 쌓이지 않게 항상 최신 상태 1개만 깔끔하게 남겨요.",
+    "예측 시간에는 '예상'을 붙여서 헷갈리지 않게 정리했어요.",
+    "로딩 화면을 공항 출도착 전광판(플립보드) 느낌으로 바꿨어요.",
+    "김포↔인천, 하네다↔나리타처럼 다른 공항으로 옮겨 타는 환승도 이동 시간·거리를 같이 알려 드려요.",
+    "연결편(이전 항공편) 지연 영향 판정 준비도 함께 넣었어요."
   ],
   "history": [
+    {
+      "versionName": "1.27.0",
+      "versionCode": 40,
+      "date": "2026-12-27",
+      "changes": [
+        "회항한 비행기를 '결항'이라고 오해하지 않게 전용 안내와 바뀐 도착 공항을 바로 보여 드려요.",
+        "게이트 도착 뒤엔 진행 바를 치우고 '수하물 수취대 N번'을 시원하게 띄워 드려요.",
+        "'ICN' 대신 '인천공항'처럼 전세계 공항 이름을 한글로 편하게 읽어 드려요.",
+        "같은 편 푸시 알림이 쌓이지 않게 항상 최신 상태 1개만 깔끔하게 남겨요.",
+        "예측 시간에는 '예상'을 붙여서 헷갈리지 않게 정리했어요.",
+        "로딩 화면을 공항 출도착 전광판(플립보드) 느낌으로 바꿨어요.",
+        "김포↔인천, 하네다↔나리타처럼 다른 공항으로 옮겨 타는 환승도 이동 시간·거리를 같이 알려 드려요.",
+        "연결편(이전 항공편) 지연 영향 판정 준비도 함께 넣었어요."
+      ]
+    },
     {
       "versionName": "1.24.0",
       "versionCode": 37,
