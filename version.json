@@ -1,23 +1,33 @@
 {
-  "latestVersionCode": 52,
-  "latestVersionName": "1.29.10",
-  "minVersionCode": 52,
+  "latestVersionCode": 54,
+  "latestVersionName": "1.29.12",
+  "minVersionCode": 54,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.10/MY_FLIGHTS_v1.29.10.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.10",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.10",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.12/MY_FLIGHTS_v1.29.12.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.12",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.12",
   "apkReady": true,
-  "sha256": "4ec0b4a28d3c4f65ec60f4e1a04f866057277bb55267e4c555bd61753057dfe1",
-  "sizeBytes": 4742194,
-  "summary": "타임라인이 확 깔끔해졌어요! 변경된 시각은 취소선으로 한눈에, 현재 단계 테두리도 부드럽게 숨 쉬어요.",
+  "sha256": "a9ed07bdf2817846ce4166be8982d0292d2951ff36280e3d23df28a27d92b17e",
+  "sizeBytes": 4742330,
+  "summary": "위젯 5종이 훨씬 선명하고 꽉 차게 바뀌었어요! 환승 여유 문구와 운항 변경 배너도 깔끔하게 다듬었어요.",
   "notes": [
-    "지연되거나 빨라진 일정은 기존 시각에 취소선을 긋고 바로 아래에 바뀐 시각을 보여 줘서, 중복 줄 없이 한눈에 볼 수 있어요.",
-    "똑같은 시각으로 두 번 뜨던 '예정·예상 출발/도착' 줄을 깔끔하게 합쳐 타임라인이 훨씬 간결해졌어요.",
-    "현재 진행 중인 단계 카드의 테두리와 점이 앱을 볼 때만 부드럽게 숨 쉬듯 반짝여요 (배터리 부담 거의 없음)."
+    "홈 화면 위젯 5종을 진한 딥 네이비 기본 배경(95%)으로 통일하고, 여백·정렬·연결선·항공사 로고를 프리뷰처럼 깔끔하게 다듬었어요.",
+    "출발 전(탑승중)에 4×2 위젯 진행 바가 이미 60% 날아간 것처럼 보이던 오류를 고쳐 이제 출발 전엔 0%에서 대기해요.",
+    "환승 카드의 총 간격 문구를 '환승 여유'로 명확히 구분하고, 노란 운항 변경 배너에도 실제 보정된 도착 시각이 보이게 고쳤어요."
   ],
   "history": [
+    {
+      "versionName": "1.29.12",
+      "versionCode": 54,
+      "date": "2026-12-27",
+      "changes": [
+        "홈 화면 위젯 5종을 진한 딥 네이비 기본 배경(95%)으로 통일하고, 여백·정렬·연결선·항공사 로고를 프리뷰처럼 깔끔하게 다듬었어요.",
+        "출발 전(탑승중)에 4×2 위젯 진행 바가 이미 60% 날아간 것처럼 보이던 오류를 고쳐 이제 출발 전엔 0%에서 대기해요.",
+        "환승 카드의 총 간격 문구를 '환승 여유'로 명확히 구분하고, 노란 운항 변경 배너에도 실제 보정된 도착 시각이 보이게 고쳤어요."
+      ]
+    },
     {
       "versionName": "1.29.10",
       "versionCode": 52,
