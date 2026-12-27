@@ -1,23 +1,33 @@
 {
-  "latestVersionCode": 50,
-  "latestVersionName": "1.29.8",
-  "minVersionCode": 50,
+  "latestVersionCode": 51,
+  "latestVersionName": "1.29.9",
+  "minVersionCode": 51,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.8/MY_FLIGHTS_v1.29.8.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.8",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.8",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.9/MY_FLIGHTS_v1.29.9.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.9",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.9",
   "apkReady": true,
-  "sha256": "fb00622ab38dc767a924d44719abf7e0dc5d92c270efd401facc4c477c54a636",
+  "sha256": "f4179953c9d9c1c2c5f30902e8b5cee478936c83a1d2d4d93cf067195547dbbf",
   "sizeBytes": 4742190,
-  "summary": "출발이 지연됐는데 도착 시간이 오히려 앞당겨지던 오류를 잡았어요!",
+  "summary": "지연된 비행기의 체크인·탑승 마감 시각을 실제 출발 예정 시각 기준으로 고쳤어요!",
   "notes": [
-    "출발이 지연됐는데도 도착 예정 시각이 낡은 정보 때문에 물리적으로 불가능한 시간(오히려 단축)으로 보이던 오류를 막았어요.",
-    "아직 출발 전 지연 편은 '지연 출발 시각 + 예정 비행시간'으로 현실적인 도착 예상 시각을 보여 줘요.",
-    "정시 출발 편의 소폭 조기 도착이나 비행 중 실시간 추정·실제 도착 시각은 그대로 정확하게 유지해요."
+    "출발이 지연됐는데 체크인·탑승 마감이 원래 시각 기준으로 닫히던 오류를 고쳤어요.",
+    "이제 공항 공식 안내가 마감으로 바뀌지 않은 지연 편은 바뀐 출발 예정 시각 기준으로 마감 남은 시간을 정확히 보여 줘요.",
+    "활주로 이륙·착륙 줄에 택싱 시간이 섞여 보이던 헷갈리는 지연 표기도 깔끔하게 정리했어요."
   ],
   "history": [
+    {
+      "versionName": "1.29.9",
+      "versionCode": 51,
+      "date": "2026-12-27",
+      "changes": [
+        "출발이 지연됐는데 체크인·탑승 마감이 원래 시각 기준으로 닫히던 오류를 고쳤어요.",
+        "이제 공항 공식 안내가 마감으로 바뀌지 않은 지연 편은 바뀐 출발 예정 시각 기준으로 마감 남은 시간을 정확히 보여 줘요.",
+        "활주로 이륙·착륙 줄에 택싱 시간이 섞여 보이던 헷갈리는 지연 표기도 깔끔하게 정리했어요."
+      ]
+    },
     {
       "versionName": "1.29.8",
       "versionCode": 50,
