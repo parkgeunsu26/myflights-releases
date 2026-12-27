@@ -1,23 +1,33 @@
 {
-  "latestVersionCode": 51,
-  "latestVersionName": "1.29.9",
-  "minVersionCode": 51,
+  "latestVersionCode": 52,
+  "latestVersionName": "1.29.10",
+  "minVersionCode": 52,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.9/MY_FLIGHTS_v1.29.9.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.9",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.9",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.10/MY_FLIGHTS_v1.29.10.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.10",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.10",
   "apkReady": true,
-  "sha256": "f4179953c9d9c1c2c5f30902e8b5cee478936c83a1d2d4d93cf067195547dbbf",
-  "sizeBytes": 4742190,
-  "summary": "지연된 비행기의 체크인·탑승 마감 시각을 실제 출발 예정 시각 기준으로 고쳤어요!",
+  "sha256": "4ec0b4a28d3c4f65ec60f4e1a04f866057277bb55267e4c555bd61753057dfe1",
+  "sizeBytes": 4742194,
+  "summary": "타임라인이 확 깔끔해졌어요! 변경된 시각은 취소선으로 한눈에, 현재 단계 테두리도 부드럽게 숨 쉬어요.",
   "notes": [
-    "출발이 지연됐는데 체크인·탑승 마감이 원래 시각 기준으로 닫히던 오류를 고쳤어요.",
-    "이제 공항 공식 안내가 마감으로 바뀌지 않은 지연 편은 바뀐 출발 예정 시각 기준으로 마감 남은 시간을 정확히 보여 줘요.",
-    "활주로 이륙·착륙 줄에 택싱 시간이 섞여 보이던 헷갈리는 지연 표기도 깔끔하게 정리했어요."
+    "지연되거나 빨라진 일정은 기존 시각에 취소선을 긋고 바로 아래에 바뀐 시각을 보여 줘서, 중복 줄 없이 한눈에 볼 수 있어요.",
+    "똑같은 시각으로 두 번 뜨던 '예정·예상 출발/도착' 줄을 깔끔하게 합쳐 타임라인이 훨씬 간결해졌어요.",
+    "현재 진행 중인 단계 카드의 테두리와 점이 앱을 볼 때만 부드럽게 숨 쉬듯 반짝여요 (배터리 부담 거의 없음)."
   ],
   "history": [
+    {
+      "versionName": "1.29.10",
+      "versionCode": 52,
+      "date": "2026-12-27",
+      "changes": [
+        "지연되거나 빨라진 일정은 기존 시각에 취소선을 긋고 바로 아래에 바뀐 시각을 보여 줘서, 중복 줄 없이 한눈에 볼 수 있어요.",
+        "똑같은 시각으로 두 번 뜨던 '예정·예상 출발/도착' 줄을 깔끔하게 합쳐 타임라인이 훨씬 간결해졌어요.",
+        "현재 진행 중인 단계 카드의 테두리와 점이 앱을 볼 때만 부드럽게 숨 쉬듯 반짝여요 (배터리 부담 거의 없음)."
+      ]
+    },
     {
       "versionName": "1.29.9",
       "versionCode": 51,
