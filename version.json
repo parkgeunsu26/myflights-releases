@@ -1,28 +1,35 @@
 {
-  "latestVersionCode": 40,
-  "latestVersionName": "1.27.0",
-  "minVersionCode": 40,
+  "latestVersionCode": 44,
+  "latestVersionName": "1.29.2",
+  "minVersionCode": 44,
   "forceUpdate": true,
   "updatedAt": "2026-12-27",
   "releasedAt": "2026-12-27",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.27.0/MY_FLIGHTS_v1.27.0.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.27.0",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.27.0",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.2/MY_FLIGHTS_v1.29.2.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.2",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.2",
   "apkReady": true,
-  "sha256": "863a83c7e390e849575067fc1cdcd0ca50d3b5286998d1039e660a457bca0e89",
-  "sizeBytes": 8046074,
-  "summary": "회항 전용 안내·수하물 수취대·공항 한글화·공항 변경 환승 (v1.25.0~v1.27.0 통합)",
+  "sha256": "8c6a744de2a58c5238cd904e69eaac6028107fc430b2d069fbcfbb76c8766ef5",
+  "sizeBytes": 4742190,
+  "summary": "앱 용량이 거의 절반(7.7→4.5MB)으로 가벼워졌어요! 오프라인 예측·환승·운항 종료 알림까지 싹 챙겼습니다.",
   "notes": [
-    "회항한 비행기를 '결항'이라고 오해하지 않게 전용 안내와 바뀐 도착 공항을 바로 보여 드려요.",
-    "게이트 도착 뒤엔 진행 바를 치우고 '수하물 수취대 N번'을 시원하게 띄워 드려요.",
-    "'ICN' 대신 '인천공항'처럼 전세계 공항 이름을 한글로 편하게 읽어 드려요.",
-    "같은 편 푸시 알림이 쌓이지 않게 항상 최신 상태 1개만 깔끔하게 남겨요.",
-    "예측 시간에는 '예상'을 붙여서 헷갈리지 않게 정리했어요.",
-    "로딩 화면을 공항 출도착 전광판(플립보드) 느낌으로 바꿨어요.",
-    "김포↔인천, 하네다↔나리타처럼 다른 공항으로 옮겨 타는 환승도 이동 시간·거리를 같이 알려 드려요.",
-    "연결편(이전 항공편) 지연 영향 판정 준비도 함께 넣었어요."
+    "확 가벼워지고 오래가요: 글씨체·알림음은 똑같이 두고 군살만 빼서 용량 41% 감량(4.5MB), 배터리 아끼는 스마트 갱신까지 넣었어요.",
+    "비행기 모드에서도 든든하게: 마지막 저장 시각 기준으로 출발 전·착륙준비·도착 예정 알림을 [오프라인 예측] 표시로 챙겨 드려요.",
+    "환승 알림 온·오프라인 완비: 촉박·위험하거나 공항 이동이 필요할 때, 앞 편이 결항·회항됐을 때 바로 알려 드려요.",
+    "읽기 편해진 알림들: '도착 예정이 A → B로 변경 / N분 빨라졌어요·늦어졌어요', 수하물 벨트 2줄 분리(없으면 생략), '착륙준비를 시작했어요', '운항 종료' 마지막 인사 푸시(v88·v89 서버 연동)."
   ],
   "history": [
+    {
+      "versionName": "1.29.2",
+      "versionCode": 44,
+      "date": "2026-12-27",
+      "changes": [
+        "확 가벼워지고 오래가요: 글씨체·알림음은 똑같이 두고 군살만 빼서 용량 41% 감량(4.5MB), 배터리 아끼는 스마트 갱신까지 넣었어요.",
+        "비행기 모드에서도 든든하게: 마지막 저장 시각 기준으로 출발 전·착륙준비·도착 예정 알림을 [오프라인 예측] 표시로 챙겨 드려요.",
+        "환승 알림 온·오프라인 완비: 촉박·위험하거나 공항 이동이 필요할 때, 앞 편이 결항·회항됐을 때 바로 알려 드려요.",
+        "읽기 편해진 알림들: '도착 예정이 A → B로 변경 / N분 빨라졌어요·늦어졌어요', 수하물 벨트 2줄 분리(없으면 생략), '착륙준비를 시작했어요', '운항 종료' 마지막 인사 푸시(v88·v89 서버 연동)."
+      ]
+    },
     {
       "versionName": "1.27.0",
       "versionCode": 40,
