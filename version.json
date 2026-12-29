@@ -1,23 +1,35 @@
 {
-  "latestVersionCode": 71,
-  "latestVersionName": "1.29.29",
-  "minVersionCode": 71,
+  "latestVersionCode": 72,
+  "latestVersionName": "1.29.30",
+  "minVersionCode": 72,
   "forceUpdate": true,
   "updatedAt": "2026-12-29",
   "releasedAt": "2026-12-29",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.29/MY_FLIGHTS_v1.29.29.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.29",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.29",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.30/MY_FLIGHTS_v1.29.30.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.30",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.30",
   "apkReady": true,
-  "sha256": "4e0dc93eb3c25f09b38e507cca9dadccb42e4163a824076a9469dd16be525e6a",
-  "sizeBytes": 4808102,
-  "summary": "도착시간 변경 알림에 도착 공항명이 함께 뜨도록 개선하고 오프라인 알림 문구도 서버와 통일했어요.",
+  "sha256": "787740118975656596c155bc236ab063ba0cff7e71813c8ff7bd1717c64a575f",
+  "sizeBytes": 4808106,
+  "summary": "착륙 직후 게이트 도착 오표기 수정, 미확인 표시 통일, 국내선 체크인·탑승 절차 복구",
   "notes": [
-    "🔔 알림 문구 개선",
-    "도착시간 변경 알림에 도착 공항명이 함께 표시되도록 변경했어요 (예: \"오키나와공항에 도착하는 시간이 3:11 PM으로 변경되었어요\")",
-    "오프라인 및 폴백 알림 문구도 서버 알림과 동일하게 통일했어요"
+    "🛠 운항 상태 · 미확인 표시 개선",
+    "착륙 직후 게이트로 이동 중일 때 게이트 도착으로 조기 표시되던 오류를 수정했어요 (실제 게이트 도착 확인 전까지 착륙완료 유지).",
+    "터미널·게이트·수하물 등 아직 확인되지 않은 정보의 -, 배정 전, 공백 표시를 미확인으로 통일했어요.",
+    "예정 출발 시각(STD)이 비어 있는 국내선(예: ZE277)도 예상 출발 시각(ETD) 기준으로 체크인·탑승 절차가 타임라인에 표시되도록 수정했어요."
   ],
   "history": [
+    {
+      "versionName": "1.29.30",
+      "versionCode": 72,
+      "date": "2026-12-29",
+      "changes": [
+        "🛠 운항 상태 · 미확인 표시 개선",
+        "착륙 직후 게이트로 이동 중일 때 게이트 도착으로 조기 표시되던 오류를 수정했어요 (실제 게이트 도착 확인 전까지 착륙완료 유지).",
+        "터미널·게이트·수하물 등 아직 확인되지 않은 정보의 -, 배정 전, 공백 표시를 미확인으로 통일했어요.",
+        "예정 출발 시각(STD)이 비어 있는 국내선(예: ZE277)도 예상 출발 시각(ETD) 기준으로 체크인·탑승 절차가 타임라인에 표시되도록 수정했어요."
+      ]
+    },
     {
       "versionName": "1.29.29",
       "versionCode": 71,
