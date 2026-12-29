@@ -1,24 +1,45 @@
 {
-  "latestVersionCode": 72,
-  "latestVersionName": "1.29.30",
+  "latestVersionCode": 73,
+  "latestVersionName": "1.29.31",
   "minVersionCode": 72,
-  "forceUpdate": true,
+  "forceUpdate": false,
   "updatedAt": "2026-12-29",
   "releasedAt": "2026-12-29",
-  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.30/MY_FLIGHTS_v1.29.30.apk",
-  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.30",
-  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.30",
+  "downloadUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/download/v1.29.31/MY_FLIGHTS_v1.29.31.apk",
+  "releasePageUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.31",
+  "releaseUrl": "https://github.com/parkgeunsu26/myflights-releases/releases/tag/v1.29.31",
   "apkReady": true,
-  "sha256": "787740118975656596c155bc236ab063ba0cff7e71813c8ff7bd1717c64a575f",
+  "sha256": "01d7ba9f622405a411f594ebdf9a0fec1d33012f552d0f6bfde041b63b01e192",
   "sizeBytes": 4808106,
-  "summary": "착륙 직후 게이트 도착 오표기 수정, 미확인 표시 통일, 국내선 체크인·탑승 절차 복구",
+  "summary": "수하물 알림 중복·택싱 예상 시간 오류 수정, 비행 경과·착륙 예정 시각 표시 통일, 영문 공항명·출구 표기 정리",
   "notes": [
-    "🛠 운항 상태 · 미확인 표시 개선",
-    "착륙 직후 게이트로 이동 중일 때 게이트 도착으로 조기 표시되던 오류를 수정했어요 (실제 게이트 도착 확인 전까지 착륙완료 유지).",
-    "터미널·게이트·수하물 등 아직 확인되지 않은 정보의 -, 배정 전, 공백 표시를 미확인으로 통일했어요.",
-    "예정 출발 시각(STD)이 비어 있는 국내선(예: ZE277)도 예상 출발 시각(ETD) 기준으로 체크인·탑승 절차가 타임라인에 표시되도록 수정했어요."
+    "🛠 알림·표시 정확도 개선",
+    "수하물 시작·종료 알림이 두 번씩 울리던 중복을 수정했어요 (bagStart / bagEnd 단일화).",
+    "착륙 직후 과대한 택싱 예상 시간(예: 31분)이 붙던 폴백을 제거하고, 게이트로 이동 중이에요로 표시해요.",
+    "비행 중 비행시간 칩이 경과 시간과 남은 시간의 합계와 일치하도록 수정했어요.",
+    "실제 이륙 시각이 확정되면 비행 경과, 게이트 출발 기준이면 출발 후 라벨로 자동 분기돼요.",
+    "상단 헤더·타임라인 우측 시각·카운트다운 3곳을 착륙 예정 시각(landingMs) 기준으로 통일했어요.",
+    "✨ 문구·표기 통일",
+    "운항정보변경 안내의 영문 공항명(예: Niigata)을 한글 공항명(예: 니가타공항)으로 통일했어요.",
+    "출구 표기 중복(출구 A번 출구)을 A번 출구로 깔끔하게 수정했어요."
   ],
   "history": [
+    {
+      "versionName": "1.29.31",
+      "versionCode": 73,
+      "date": "2026-12-29",
+      "changes": [
+        "🛠 알림·표시 정확도 개선",
+        "수하물 시작·종료 알림이 두 번씩 울리던 중복을 수정했어요 (bagStart / bagEnd 단일화).",
+        "착륙 직후 과대한 택싱 예상 시간(예: 31분)이 붙던 폴백을 제거하고, 게이트로 이동 중이에요로 표시해요.",
+        "비행 중 비행시간 칩이 경과 시간과 남은 시간의 합계와 일치하도록 수정했어요.",
+        "실제 이륙 시각이 확정되면 비행 경과, 게이트 출발 기준이면 출발 후 라벨로 자동 분기돼요.",
+        "상단 헤더·타임라인 우측 시각·카운트다운 3곳을 착륙 예정 시각(landingMs) 기준으로 통일했어요.",
+        "✨ 문구·표기 통일",
+        "운항정보변경 안내의 영문 공항명(예: Niigata)을 한글 공항명(예: 니가타공항)으로 통일했어요.",
+        "출구 표기 중복(출구 A번 출구)을 A번 출구로 깔끔하게 수정했어요."
+      ]
+    },
     {
       "versionName": "1.29.30",
       "versionCode": 72,
