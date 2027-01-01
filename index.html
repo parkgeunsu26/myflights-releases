@@ -2478,13 +2478,21 @@
   var NOTE_NOT_READY = '최신 APK가 곧 업로드돼요 — 새 버전을 준비 중이에요.';
   var NOTE_FALLBACK = '최신 APK 정보를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.';
 
-  /* 베타 신청 접수 (Apps Script v98 · JSONP GET — CORS 없이 응답을 읽는다) */
-  var BETA_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxXXtpyZGeTKNGHEBIildlQH0T3EKuUnQLzk4LpM6GSh0lJnCHHim8DpCuyWw2Qnw25-g/exec';
+  /* 베타 신청·피드백 접수 (Beelink API · JSONP GET — CORS 없이 응답을 읽는다)
+     [2027-01-01 P0] 구 Apps Script /exec URL 제거 → https://api.myflights-kr.com/api (action=submitBetaApplication · submitFeedback) */
+  var BETA_ENDPOINT = 'https://api.myflights-kr.com/api';
   var BETA_CALLBACK = 'onBetaSubmit';
   var BETA_TIMEOUT_MS = 15000;
 
   var THEME_KEY = 'mf_site_theme';
   var VALID_MODES = { about: 1, install: 1, update: 1, beta: 1, feedback: 1 };
+  /* 프로토타입 키(constructor·__proto__ 등)를 탭 이름으로 받지 않는다 */
+  function isValidMode(m) { return typeof m === 'string' && Object.prototype.hasOwnProperty.call(VALID_MODES, m); }
+  /* version.json 의 링크는 https:// 만 허용하고 아니면 기본값으로 되돌린다 */
+  function safeHttpsUrl(v, fallback) {
+    var s = toText(v).trim();
+    return /^https:\/\/[^\s]+$/i.test(s) ? s : fallback;
+  }
   var MODE_TITLES = {
     about: 'MY FLIGHTS · 실시간 항공편 추적',
     install: 'MY FLIGHTS · 처음 설치하기',
@@ -2575,7 +2583,7 @@
   }
   function parseModeFromSearch(search) {
     var m = readQueryParam(search, 'mode');
-    return (m && VALID_MODES[m]) ? m : 'about';
+    return isValidMode(m) ? m : 'about';
   }
 
   var tablist = $('.tabs');
@@ -2590,7 +2598,7 @@
   var currentMode = null;
 
   function setTab(mode, syncUrl) {
-    if (!VALID_MODES[mode]) mode = 'about';
+    if (!isValidMode(mode)) mode = 'about';
     var changed = currentMode !== null && currentMode !== mode;
     currentMode = mode;
 
@@ -2893,8 +2901,8 @@
     var notes = Array.isArray(data.notes) ? data.notes.filter(function (n) { return toText(n).trim() !== ''; }) : [];
     var history = Array.isArray(data.history) ? data.history : [];
     var ready = data.apkReady === true;
-    var downloadUrl = toText(data.downloadUrl).trim() || DEFAULT_DOWNLOAD_URL;
-    var releaseUrl = toText(data.releasePageUrl).trim() || DEFAULT_RELEASE_URL;
+    var downloadUrl = safeHttpsUrl(data.downloadUrl, DEFAULT_DOWNLOAD_URL);
+    var releaseUrl = safeHttpsUrl(data.releasePageUrl, DEFAULT_RELEASE_URL);
 
     /* 최신 버전 히어로 카드 */
     setText('#latest-version', name ? 'v' + name : 'MY FLIGHTS');
